@@ -7,6 +7,12 @@
 <meta name="apple-mobile-web-app-title" content="Nthlkeys">
 <meta name="theme-color" content="#110e20">
 <title>Nthlkeys</title>
+<meta name="description" content="Réviser entre deux cours de piano : les leçons, des exercices à jouer sur ton piano et un clavier.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nthlkeys">
+<meta property="og:title" content="Nthlkeys, tes cours de piano">
+<meta property="og:description" content="Les leçons, des exercices à jouer sur ton piano et un clavier pour réviser entre deux cours.">
+<meta property="og:image" content="https://nth-l.github.io/nthlkeys/images/partage.png">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <script>
@@ -265,6 +271,10 @@ svg.nsym .fill{fill:currentColor} svg.nsym .hollow{fill:none;stroke:currentColor
 .bar-box{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 6px;display:flex;flex-direction:column;gap:8px;align-items:center}
 .bar-box b{font-family:var(--f-display);font-size:24px}
 .bar-box.on{border-color:var(--accent);background:var(--accent-soft)}
+button.bar-box{color:inherit;background:var(--surface);cursor:pointer;min-width:0}
+button.bar-box:hover{border-color:var(--accent)}
+button.bar-box.on{background:var(--accent-soft)}
+button.bar-box[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .dots{display:flex;gap:6px}
 .dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
 .dots i.play{background:var(--muted)}
@@ -285,7 +295,7 @@ svg.nsym .fill{fill:currentColor} svg.nsym .hollow{fill:none;stroke:currentColor
 .tt.half{color:var(--accent);font-weight:700}
 @media (max-width:600px){
   .kb-fit .kb-inner{min-width:calc(var(--n) * 16px)}
-  .kb-fit .key .lbl{font-size:9px}
+  .kb-fit .key .lbl{font-size:10px}
   .arp-notes .ode-n b{font-size:13px}
   .scale-notes .ode-n{min-width:2.3em}
 }
@@ -303,12 +313,12 @@ svg.nsym .fill{fill:currentColor} svg.nsym .hollow{fill:none;stroke:currentColor
 @media (max-width:600px){
   .wrap{padding-inline:16px;gap:16px}
   .card{padding:14px}
-  .kb-inner{min-width:calc(var(--n) * 22px)}
+  .kb-inner{min-width:calc(var(--n) * 20px)}
   .exercise{padding:12px}
   .key .hint,.kbd-tip{display:none}
   .key .lbl{font-size:11px}
   .seg{flex-wrap:nowrap;max-width:100%}
-  .seg button{padding:8px 10px}
+  .seg button{padding:8px 10px;min-width:44px}
   .strip .n{font-size:20px}
   .lesson-head h3{font-size:22px}
   .rotate-tip{display:block}
@@ -347,9 +357,8 @@ footer{color:var(--muted);font-size:13px}
 @media (min-width:900px){
   .home{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;align-items:start}
   .home-hello{grid-column:1 / -1}
-  .continue{grid-column:1;grid-row:2 / span 2;min-height:220px;justify-content:flex-end}
-  .home-sub{grid-column:2;grid-row:2;margin-top:0}
-  .course-list{grid-column:2;grid-row:3}
+  .continue{min-height:180px;justify-content:flex-end}
+  .home-sub{margin-top:0}
 }
 .course-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .course{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:14px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
@@ -366,6 +375,45 @@ footer{color:var(--muted);font-size:13px}
 .tag .ico{width:14px;height:14px}
 .tag.done{background:var(--good-soft);color:var(--good)}
 .tag.new{background:var(--accent);color:var(--accent-ink)}
+
+/* ---------- À travailler et semaine (accueil) ---------- */
+.home-left,.home-right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.home-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:8px}
+.home-card h3{font-size:18px}
+.home-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.home-card .todo{margin:0;display:flex;flex-direction:column}
+.home-card .todo label{min-height:44px;padding-block:9px}
+.home-card .todo li + li{border-top:1px solid var(--line)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.week li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.week i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--accent-ink)}
+.week .played i{background:var(--accent);border-color:var(--accent)}
+.week .today{color:var(--ink);font-weight:700}
+.week .today i{border-color:var(--accent)}
+.week .ico{width:16px;height:16px}
+
+/* ---------- Mode pupitre : pendant l'exercice, un petit écran ne montre que ce qu'il faut jouer ---------- */
+.nb{display:inline-block}
+.stop-bar{display:none}
+@media (max-width:600px),(max-height:500px){
+  body.playing .player-top, body.playing .player-nav, body.playing .l-text, body.playing .lesson .row.between{display:none}
+  body.playing .stop-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:26;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  .stop-bar .btn{width:100%;display:block}
+  body.playing .player{padding-bottom:84px}
+  body.playing .kb-fit .kb-inner{--kh:clamp(170px,calc(100dvh - 400px),320px)}
+}
+@media (max-height:500px){
+  body.playing .wrap{padding-block:8px}
+  body.playing .player{padding-bottom:64px}
+  body.playing .l-practice{gap:6px}
+  body.playing .bigcount{font-size:28px}
+  body.playing .bar-box{flex-direction:row;justify-content:center;padding:4px 8px}
+  body.playing .bar-box b{font-size:18px}
+  body.playing .arp-notes .ode-n{flex-direction:row;justify-content:center;gap:6px;padding:4px 2px}
+  body.playing .stop-bar{padding-block:6px}
+  body.playing .stop-bar .btn{min-height:44px;padding-block:6px}
+  body.playing .kb-fit .kb-inner{--kh:clamp(110px,calc(100dvh - 215px),220px)}
+}
 
 /* ---------- Lecteur de cours : une étape par écran ---------- */
 body.in-player header.top, body.in-player nav.tabs, body.in-player .sound-bar, body.in-player footer{display:none}
@@ -458,16 +506,22 @@ body.in-player{--tabbar-h:0px}
     </nav>
     <button type="button" class="theme-btn" id="theme-btn"></button>
   </header>
-  <div class="sound-tip sound-bar" id="sound-bar"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><p><b>Pas de son ?</b> Désactive le mode silencieux et monte le volume.</p><button type="button" class="close-tip" id="sound-close" aria-label="Fermer ce message">×</button></div>
+  <div class="sound-tip sound-bar" id="sound-bar"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><p><b>Pas de son&nbsp;?</b> Désactive le mode silencieux et monte le volume.</p><button type="button" class="close-tip" id="sound-close" aria-label="Fermer ce message">×</button></div>
 
   <!-- COURS -->
   <section class="panel" id="cours" role="tabpanel" aria-labelledby="tab-cours">
     <!-- Accueil : reprendre là où on s'était arrêté, puis la liste des cours -->
     <div class="home" id="home">
-      <div class="home-hello"><p class="home-kicker">Bonjour</p><h2>On révise ?</h2></div>
-      <button type="button" class="continue" id="home-continue"></button>
-      <h3 class="home-sub">Tes cours</h3>
-      <ul class="course-list" id="course-list"></ul>
+      <div class="home-hello"><p class="home-kicker">Bonjour</p><h2>On révise&nbsp;?</h2></div>
+      <div class="home-left">
+        <button type="button" class="continue" id="home-continue"></button>
+        <section class="home-card" id="home-work" aria-labelledby="home-work-t"></section>
+        <section class="home-card" id="home-week" aria-labelledby="home-week-t"></section>
+      </div>
+      <div class="home-right">
+        <h3 class="home-sub">Tes cours</h3>
+        <ul class="course-list" id="course-list"></ul>
+      </div>
     </div>
 
     <!-- Lecteur de cours : une étape par écran -->
@@ -482,23 +536,23 @@ body.in-player{--tabbar-h:0px}
     <div class="panel-head intro">
       <div>
         <h2>Premier cours&nbsp;: le clavier et les accords</h2>
-        <p>Quatre étapes : te repérer sur le clavier, placer tes doigts, construire un accord majeur, puis un accord mineur. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
+        <p>Quatre étapes&nbsp;: te repérer sur le clavier, placer tes doigts, construire un accord majeur, puis un accord mineur. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
       </div>
     </div>
 
     <article class="card lesson" id="c1">
-      <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>Où sont les notes sur le clavier ?</h3></div>
+      <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>Où sont les notes sur le clavier&nbsp;?</h3></div>
       <div class="lesson-grid">
         <div class="stack">
-          <p>Le clavier répète toujours le même motif : <b>7 touches blanches et 5 touches noires</b>. Les touches noires sont rangées par groupes de <b>2</b> et de <b>3</b>. Ce sont elles qui servent de repères.</p>
+          <p>Le clavier répète toujours le même motif&nbsp;: <b>7 touches blanches et 5 touches noires</b>. Les touches noires sont rangées par groupes de <b>2</b> et de <b>3</b>. Ce sont elles qui servent de repères.</p>
           <ul>
             <li><b>Do</b> est la touche blanche juste à gauche du groupe de 2 touches noires.</li>
             <li><b>Fa</b> est la touche blanche juste à gauche du groupe de 3 touches noires.</li>
-            <li>Les touches blanches se suivent dans l'ordre : Do, Ré, Mi, Fa, Sol, La, Si, puis on recommence à Do.</li>
+            <li>Les touches blanches se suivent dans l'ordre&nbsp;: Do, Ré, Mi, Fa, Sol, La, Si, puis on recommence à Do.</li>
             <li>Vers la gauche, le son devient plus grave. Vers la droite, il devient plus aigu.</li>
             <li>Le <b>Do central</b> est le Do le plus proche du milieu du piano, en général face à la marque.</li>
           </ul>
-          <p class="callout"><b>Et les touches noires ?</b> Elles prennent le nom d'une touche blanche voisine, avec un signe. <b>♯ (dièse)</b> veut dire « juste à droite » et <b>♭ (bémol)</b> veut dire « juste à gauche ». La touche noire entre Do et Ré s'appelle donc <b>Do♯</b> ou <b>Ré♭</b> : c'est la même touche.</p>
+          <p class="callout"><b>Et les touches noires&nbsp;?</b> Elles prennent le nom d'une touche blanche voisine, avec un signe. <b>♯ (dièse)</b> veut dire «&nbsp;juste à droite&nbsp;» et <b>♭ (bémol)</b> veut dire «&nbsp;juste à gauche&nbsp;». La touche noire entre Do et Ré s'appelle donc <b>Do♯</b> ou <b>Ré♭</b>&nbsp;: c'est la même touche.</p>
         </div>
         <div class="stack">
           <span class="label">Montrer sur le clavier</span>
@@ -539,7 +593,7 @@ body.in-player{--tabbar-h:0px}
           <div class="finger-names">
             <div><b>1</b>pouce</div><div><b>2</b>index</div><div><b>3</b>majeur</div><div><b>4</b>annulaire</div><div><b>5</b>auriculaire</div>
           </div>
-          <p class="callout">Bonne posture : assis au milieu du clavier, avant-bras à hauteur des touches, poignets souples, <b>doigts arrondis</b> comme si la main tenait une balle. On joue avec le bout du doigt.</p>
+          <p class="callout">Bonne posture&nbsp;: assis au milieu du clavier, avant-bras à hauteur des touches, poignets souples, <b>doigts arrondis</b> comme si la main tenait une balle. On joue avec le bout du doigt.</p>
         </div>
         <div class="stack stack-sm">
           <svg class="hands" id="hands" viewBox="0 0 520 250" role="group" aria-label="Les deux mains, doigts numérotés"></svg>
@@ -548,8 +602,8 @@ body.in-player{--tabbar-h:0px}
       </div>
       <div class="stack">
         <h4 class="h4">La position de Do</h4>
-        <p><b>Main droite</b> : le pouce (1) se pose sur le Do central, puis un doigt par touche blanche : 1 Do, 2 Ré, 3 Mi, 4 Fa, 5 Sol.<br>
-        <b>Main gauche</b> : l'auriculaire (5) se pose sur le premier Do que tu trouves en partant du Do central vers la gauche, puis 4 Ré, 3 Mi, 2 Fa, et le pouce (1) sur Sol.</p>
+        <p><b>Main droite</b>&nbsp;: le pouce (1) se pose sur le Do central, puis un doigt par touche blanche&nbsp;: 1 Do, 2 Ré, 3 Mi, 4 Fa, 5 Sol.<br>
+        <b>Main gauche</b>&nbsp;: l'auriculaire (5) se pose sur le premier Do que tu trouves en partant du Do central vers la gauche, puis 4 Ré, 3 Mi, 2 Fa, et le pouce (1) sur Sol.</p>
         <div class="row">
           <div class="seg" id="c2-hand" role="group" aria-label="Main">
             <button type="button" data-v="rh" aria-pressed="true">Main droite</button>
@@ -564,13 +618,13 @@ body.in-player{--tabbar-h:0px}
 
     <article class="card lesson" id="c3">
       <div class="lesson-head"><span class="step-tag">Étape 3</span><h3>Construire un accord majeur</h3></div>
-      <p>Un accord, ce sont <b>trois notes jouées ensemble</b>. On part de la <b>fondamentale</b> : c'est la note de départ, celle qui donne son nom à l'accord. Dans « Do majeur », la fondamentale est Do. Ensuite, on avance vers la droite en comptant <b>toutes les touches, blanches et noires</b>.</p>
+      <p>Un accord, ce sont <b>trois notes jouées ensemble</b>. On part de la <b>fondamentale</b>&nbsp;: c'est la note de départ, celle qui donne son nom à l'accord. Dans «&nbsp;Do majeur&nbsp;», la fondamentale est Do. Ensuite, on avance vers la droite en comptant <b>toutes les touches, blanches et noires</b>.</p>
       <div class="recipe">
         <h4>La recette de l'accord majeur</h4>
         <div class="formula"><span class="n">fondamentale</span><span class="gap">+ 4 notes</span><span class="gap">+ 3 notes</span></div>
-        <p class="note-muted">Son lumineux, joyeux. Doigté : main droite <b>1 – 3 – 5</b>, main gauche <b>5 – 3 – 1</b>.</p>
+        <p class="note-muted">Son lumineux, joyeux. Doigté&nbsp;: main droite <b>1 – 3 – 5</b>, main gauche <b>5 – 3 – 1</b>.</p>
       </div>
-      <p class="callout"><b>Attention : on ne compte pas la touche de départ.</b> « + 4 notes », c'est avancer de 4 touches. Depuis Do : Do♯ (1), Ré (2), Ré♯ (3), <b>Mi (4)</b>. Puis depuis Mi : Fa (1), Fa♯ (2), <b>Sol (3)</b>. Do, Mi, Sol : voilà l'accord de Do majeur.</p>
+      <p class="callout"><b>Attention&nbsp;: on ne compte pas la touche de départ.</b> «&nbsp;+ 4 notes&nbsp;», c'est avancer de 4 touches. Depuis Do&nbsp;: Do♯ (1), Ré (2), Ré♯ (3), <b>Mi (4)</b>. Puis depuis Mi&nbsp;: Fa (1), Fa♯ (2), <b>Sol (3)</b>. Do, Mi, Sol&nbsp;: voilà l'accord de Do majeur.</p>
       <div class="row between">
         <span class="label">Clique sur une touche pour choisir la fondamentale</span>
         <button type="button" class="btn primary" id="c3-play">Écouter</button>
@@ -581,13 +635,13 @@ body.in-player{--tabbar-h:0px}
 
     <article class="card lesson" id="c3m">
       <div class="lesson-head"><span class="step-tag">Étape 4</span><h3>Construire un accord mineur</h3></div>
-      <p>Même méthode que pour l'accord majeur, mais les deux nombres sont <b>inversés</b> : on avance de 3 notes, puis de 4.</p>
+      <p>Même méthode que pour l'accord majeur, mais les deux nombres sont <b>inversés</b>&nbsp;: on avance de 3 notes, puis de 4.</p>
       <div class="recipe">
         <h4>La recette de l'accord mineur</h4>
         <div class="formula"><span class="n">fondamentale</span><span class="gap">+ 3 notes</span><span class="gap">+ 4 notes</span></div>
-        <p class="note-muted">Son plus sombre, mélancolique. Même doigté : <b>1 – 3 – 5</b> à droite, <b>5 – 3 – 1</b> à gauche.</p>
+        <p class="note-muted">Son plus sombre, mélancolique. Même doigté&nbsp;: <b>1 – 3 – 5</b> à droite, <b>5 – 3 – 1</b> à gauche.</p>
       </div>
-      <p class="callout">Entre Do majeur (Do, Mi, Sol) et Do mineur (Do, Mi♭, Sol), <b>seule la note du milieu change</b> : elle descend d'une touche, vers la gauche. Appuie sur « Comparer » pour entendre la différence.</p>
+      <p class="callout">Entre Do majeur (Do, Mi, Sol) et Do mineur (Do, Mi♭, Sol), <b>seule la note du milieu change</b>&nbsp;: elle descend d'une touche, vers la gauche. Appuie sur «&nbsp;Comparer&nbsp;» pour entendre la différence.</p>
       <div class="row between">
         <span class="label">Clique sur une touche pour choisir la fondamentale</span>
         <div class="row">
@@ -598,7 +652,7 @@ body.in-player{--tabbar-h:0px}
       <div id="kb-c3m" class="kb-mid"></div>
       <div class="strip" id="c3m-strip" aria-live="polite"></div>
       <div class="exercise">
-        <span class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>À toi de jouer : majeur ou mineur</span>
+        <span class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>À toi de jouer&nbsp;: majeur ou mineur</span>
         <div class="seg" id="c3-pool" role="group" aria-label="Accords proposés">
           <button type="button" data-v="nat" aria-pressed="true">Sans ♯ ni ♭</button>
           <button type="button" data-v="all" aria-pressed="false">Avec ♯ et ♭</button>
@@ -614,12 +668,12 @@ body.in-player{--tabbar-h:0px}
         <div class="ex-msg" id="c3-msg" aria-live="polite">Clique sur trois touches pour former l'accord, puis appuie sur Vérifier.</div>
       </div>
       <details class="exercise more">
-        <summary>Pour aller plus loin : les tons et les demi-tons</summary>
-        <p>Compter « 4 notes » ou « 3 notes » est la façon la plus simple de construire un accord. En théorie musicale, on dit la même chose avec les <b>tons</b> et les <b>demi-tons</b>.</p>
+        <summary>Pour aller plus loin&nbsp;: les tons et les demi-tons</summary>
+        <p>Compter «&nbsp;4 notes&nbsp;» ou «&nbsp;3 notes&nbsp;» est la façon la plus simple de construire un accord. En théorie musicale, on dit la même chose avec les <b>tons</b> et les <b>demi-tons</b>.</p>
         <ul>
-          <li><b>1 demi-ton</b> : on passe d'une touche à la touche juste à côté, blanche ou noire. Compter 1 note, c'est avancer d'un demi-ton.</li>
+          <li><b>1 demi-ton</b>&nbsp;: on passe d'une touche à la touche juste à côté, blanche ou noire. Compter 1 note, c'est avancer d'un demi-ton.</li>
           <li><b>1 ton</b> = 2 demi-tons. Par exemple, de Do à Ré, il y a 1 ton, car on passe par la touche noire entre les deux.</li>
-          <li>Entre <b>Mi et Fa</b> et entre <b>Si et Do</b>, il n'y a pas de touche noire : ces touches blanches ne sont séparées que d'un demi-ton.</li>
+          <li>Entre <b>Mi et Fa</b> et entre <b>Si et Do</b>, il n'y a pas de touche noire&nbsp;: ces touches blanches ne sont séparées que d'un demi-ton.</li>
         </ul>
         <div class="recipes">
           <div class="recipe">
@@ -641,8 +695,8 @@ body.in-player{--tabbar-h:0px}
           <h4>À retenir</h4>
           <ul>
             <li><b>Do</b> est juste à gauche des 2 touches noires. <b>Fa</b> est juste à gauche des 3 touches noires.</li>
-            <li><b>♯ dièse</b> : la touche juste à droite. <b>♭ bémol</b> : la touche juste à gauche.</li>
-            <li>Les doigts : pouce 1, index 2, majeur 3, annulaire 4, auriculaire 5.</li>
+            <li><b>♯ dièse</b>&nbsp;: la touche juste à droite. <b>♭ bémol</b>&nbsp;: la touche juste à gauche.</li>
+            <li>Les doigts&nbsp;: pouce 1, index 2, majeur 3, annulaire 4, auriculaire 5.</li>
             <li><b>Accord majeur</b> = fondamentale + 4 notes + 3 notes.</li>
             <li><b>Accord mineur</b> = fondamentale + 3 notes + 4 notes.</li>
             <li>On ne compte jamais la touche de départ.</li>
@@ -652,12 +706,12 @@ body.in-player{--tabbar-h:0px}
           <h4>À travailler avant le prochain cours</h4>
           <ul class="todo">
             <li><label><input type="checkbox" id="todo1"><span>Trouver tous les Do de ton piano, puis tous les Fa.</span></label></li>
-            <li><label><input type="checkbox" id="todo2"><span>Main droite en position de Do : jouer Do Ré Mi Fa Sol en montant puis en descendant, 5 fois.</span></label></li>
+            <li><label><input type="checkbox" id="todo2"><span>Main droite en position de Do&nbsp;: jouer Do Ré Mi Fa Sol en montant puis en descendant, 5 fois.</span></label></li>
             <li><label><input type="checkbox" id="todo3"><span>Pareil avec la main gauche.</span></label></li>
             <li><label><input type="checkbox" id="todo4"><span>Jouer Do majeur puis Do mineur, et écouter la différence.</span></label></li>
             <li><label><input type="checkbox" id="todo5"><span>Construire et jouer Fa majeur, Sol majeur, La mineur et Ré mineur.</span></label></li>
           </ul>
-          <p class="note-muted">Coche ce que tu as fait : ta liste reste enregistrée sur cet appareil.</p>
+          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée sur cet appareil.</p>
         </div>
       </div>
     </article>
@@ -668,18 +722,18 @@ body.in-player{--tabbar-h:0px}
     <div class="panel-head intro">
       <div>
         <h2>Deuxième cours&nbsp;: les arpèges et les gammes</h2>
-        <p>Trois étapes : jouer un accord en arpège, enchaîner Do – Sol – La m – Fa avec les deux mains, puis retrouver les tons et les demi-tons dans une gamme. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
-        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre : le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
+        <p>Trois étapes&nbsp;: jouer un accord en arpège, enchaîner Do – Sol – La m – Fa avec les deux mains, puis retrouver les tons et les demi-tons dans une gamme. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
+        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre&nbsp;: le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
       </div>
     </div>
 
     <article class="card lesson" id="a1">
-      <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>L'arpège : un accord note par note</h3></div>
+      <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>L'arpège&nbsp;: un accord note par note</h3></div>
       <p>Au premier cours, tu jouais les trois notes d'un accord <b>ensemble</b>. Dans un <b>arpège</b>, on joue les mêmes notes <b>l'une après l'autre</b>. C'est toujours le même accord, mais le son devient plus doux et plus fluide.</p>
       <ul>
-        <li><b>On monte</b> : <b>Do – Mi – Sol</b>.</li>
-        <li><b>On redescend</b> : <b>Mi – Do</b>.</li>
-        <li><b>Doigts de la main droite</b> : 1 – 3 – 5 – 3 – 1 (pouce, majeur, auriculaire). La main ne bouge pas : elle reste posée comme pour l'accord.</li>
+        <li><b>On monte</b>&nbsp;: <b>Do – Mi – Sol</b>.</li>
+        <li><b>On redescend</b>&nbsp;: <b>Mi – Do</b>.</li>
+        <li><b>Doigts de la main droite</b>&nbsp;: 1 – 3 – 5 – 3 – 1 (pouce, majeur, auriculaire). La main ne bouge pas&nbsp;: elle reste posée comme pour l'accord.</li>
       </ul>
       <p class="callout">Ça marche sur <b>tous les accords</b>, majeurs et mineurs. Clique sur une touche pour choisir la fondamentale, puis écoute l'arpège.</p>
       <div class="row">
@@ -697,11 +751,11 @@ body.in-player{--tabbar-h:0px}
     </article>
 
     <article class="card lesson" id="a2">
-      <div class="lesson-head"><span class="step-tag">Étape 2</span><h3>Ton exercice : Do – Sol – La m – Fa</h3></div>
+      <div class="lesson-head"><span class="step-tag">Étape 2</span><h3>Ton exercice&nbsp;: <span class="nb">Do – Sol – La m – Fa</span></h3></div>
       <p>Chaque accord se joue <b>deux fois</b> en arpège, puis on passe au suivant. Après Fa, on recommence la grille depuis Do.</p>
       <ul>
-        <li><b>Main gauche</b> : avant chaque arpège, elle joue la <b>basse</b>, c'est-à-dire la fondamentale de l'accord, <b>seule, sur un temps</b>, avec le doigt 5. Elle la tient pendant l'arpège.</li>
-        <li><b>Main droite</b> : au temps suivant, l'arpège en montant puis en descendant. On fait tout cela deux fois : basse, arpège, basse, arpège.</li>
+        <li><b>Main gauche</b>&nbsp;: avant chaque arpège, elle joue la <b>basse</b>, c'est-à-dire la fondamentale de l'accord, <b>seule, sur un temps</b>, avec le doigt 5. Elle la tient pendant l'arpège.</li>
+        <li><b>Main droite</b>&nbsp;: au temps suivant, l'arpège en montant puis en descendant. On fait tout cela deux fois&nbsp;: basse, arpège, basse, arpège.</li>
       </ul>
       <ul class="arp-list">
         <li><b>Do</b><span>Do – Mi – Sol – Mi – Do</span></li>
@@ -710,14 +764,14 @@ body.in-player{--tabbar-h:0px}
         <li><b>Fa</b><span>Fa – La – Do – La – Fa</span></li>
       </ul>
       <p class="callout">Commence lentement, à 50. Accélère seulement quand tu enchaînes les 4 accords sans t'arrêter. Pendant les deux dernières notes d'un accord, pense déjà au suivant.</p>
-      <p><b>Jouer sur mon piano</b> : tu n'entends que la pulsation, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b> : le site joue l'exercice pour que tu entendes le résultat.</p>
+      <p><b>Jouer sur mon piano</b>&nbsp;: tu n'entends que la pulsation, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b>&nbsp;: le site joue l'exercice pour que tu entendes le résultat.</p>
       <div class="row between">
         <div class="seg" id="a2-hands" role="group" aria-label="Mains">
           <button type="button" data-v="2" aria-pressed="true">Les deux mains</button>
           <button type="button" data-v="1" aria-pressed="false">Main droite seule</button>
         </div>
         <div class="row">
-          <div class="seg" id="a2-tempo" role="group" aria-label="Tempo">
+          <span class="label" aria-hidden="true">Tempo</span><div class="seg" id="a2-tempo" role="group" aria-label="Tempo">
             <button type="button" data-v="50" aria-pressed="true">50</button>
             <button type="button" data-v="60" aria-pressed="false">60</button>
             <button type="button" data-v="70" aria-pressed="false">70</button>
@@ -727,7 +781,7 @@ body.in-player{--tabbar-h:0px}
           <button type="button" class="btn primary" id="a2-play">Jouer sur mon piano</button>
         </div>
       </div>
-      <div class="row"><span class="bigcount" id="a2-count" aria-hidden="true"></span><span class="note-muted" id="a2-cap" aria-live="polite">Appuie sur « Jouer sur mon piano » : une mesure de décompte, puis c'est parti.</span></div>
+      <div class="row"><span class="bigcount" id="a2-count" aria-hidden="true"></span><span class="note-muted" id="a2-cap" aria-live="polite">Appuie sur «&nbsp;Jouer sur mon piano&nbsp;»&nbsp;: une mesure de décompte, puis c'est parti. Un accord te résiste&nbsp;? Touche-le ci-dessous pour le répéter en boucle.</span></div>
       <div class="grille" id="a2-grille"></div>
       <div class="strip arp-notes" id="a2-notes"></div>
       <div id="kb-a2" class="kb-mid kb-fit"></div>
@@ -737,13 +791,13 @@ body.in-player{--tabbar-h:0px}
       <div class="lesson-head"><span class="step-tag">Étape 3</span><h3>Les tons et les demi-tons dans une gamme</h3></div>
       <p>Un <b>demi-ton</b>, c'est l'écart entre deux touches voisines, blanches ou noires. Un <b>ton</b>, c'est 2 demi-tons.</p>
       <ul>
-        <li>Entre Do et Ré, il y a une touche noire : c'est un <b>ton</b>.</li>
-        <li>Entre <b>Mi et Fa</b>, et entre <b>Si et Do</b>, il n'y a pas de touche noire : c'est un <b>demi-ton</b>.</li>
+        <li>Entre Do et Ré, il y a une touche noire&nbsp;: c'est un <b>ton</b>.</li>
+        <li>Entre <b>Mi et Fa</b>, et entre <b>Si et Do</b>, il n'y a pas de touche noire&nbsp;: c'est un <b>demi-ton</b>.</li>
       </ul>
-      <p>Une <b>gamme</b>, ce sont les notes rangées dans l'ordre, d'une note jusqu'à la même note une octave plus haut. Toutes les gammes majeures suivent la même formule :</p>
+      <p>Une <b>gamme</b>, ce sont les notes rangées dans l'ordre, d'une note jusqu'à la même note une octave plus haut. Toutes les gammes majeures suivent la même formule&nbsp;:</p>
       <div class="formula"><span class="n">ton</span><span class="n">ton</span><span class="n">½</span><span class="n">ton</span><span class="n">ton</span><span class="n">ton</span><span class="n">½</span></div>
-      <p class="note-muted">En comptant les notes comme pour les accords : +2 +2 +1 +2 +2 +2 +1.</p>
-      <p class="callout">La gamme de Do majeur, ce sont toutes les touches blanches de Do à Do : les deux demi-tons tombent pile sur Mi – Fa et Si – Do. Sur une autre note, la formule fait apparaître des touches noires. Écoute les 12 gammes majeures : elles ont toutes la même couleur, seule la hauteur change.</p>
+      <p class="note-muted">En comptant les notes comme pour les accords&nbsp;: +2 +2 +1 +2 +2 +2 +1.</p>
+      <p class="callout">La gamme de Do majeur, ce sont toutes les touches blanches de Do à Do&nbsp;: les deux demi-tons tombent pile sur Mi – Fa et Si – Do. Sur une autre note, la formule fait apparaître des touches noires. Écoute les 12 gammes majeures&nbsp;: elles ont toutes la même couleur, seule la hauteur change.</p>
       <div class="row">
         <span class="label">Choisis une gamme majeure et écoute-la</span>
         <div class="scale-pick" id="a3-start" role="group" aria-label="Note de départ de la gamme">
@@ -765,7 +819,7 @@ body.in-player{--tabbar-h:0px}
       <div class="strip scale-notes" id="a3-scale"></div>
       <div id="kb-a3" class="kb-mid"></div>
       <div class="exercise">
-        <span class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>À toi de jouer : ton ou demi-ton ?</span>
+        <span class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>À toi de jouer&nbsp;: ton ou demi-ton&nbsp;?</span>
         <p id="a3-q" style="font-size:18px"></p>
         <div id="kb-a3q" class="kb-small"></div>
         <div class="row ex-actions">
@@ -773,7 +827,7 @@ body.in-player{--tabbar-h:0px}
           <button type="button" class="btn" id="a3-demi">Un demi-ton</button>
           <button type="button" class="btn" id="a3-next">Question suivante</button>
         </div>
-        <div class="ex-msg" id="a3-msg" aria-live="polite">Regarde les deux touches sur le clavier : y a-t-il une touche entre elles ? Quand ta réponse est juste, la question suivante arrive toute seule.</div>
+        <div class="ex-msg" id="a3-msg" aria-live="polite">Regarde les deux touches sur le clavier&nbsp;: y a-t-il une touche entre elles&nbsp;? Quand ta réponse est juste, la question suivante arrive toute seule.</div>
       </div>
     </article>
 
@@ -784,22 +838,22 @@ body.in-player{--tabbar-h:0px}
           <h4>À retenir</h4>
           <ul>
             <li>Un <b>arpège</b>, ce sont les notes d'un accord jouées l'une après l'autre.</li>
-            <li>Arpège de Do : <b>Do – Mi – Sol</b> en montant, <b>Mi – Do</b> en redescendant. Doigts 1 – 3 – 5 – 3 – 1.</li>
+            <li>Arpège de Do&nbsp;: <b>Do – Mi – Sol</b> en montant, <b>Mi – Do</b> en redescendant. Doigts 1 – 3 – 5 – 3 – 1.</li>
             <li>La main gauche joue la <b>basse</b>, la fondamentale de l'accord, un temps avant chaque arpège, et la tient.</li>
             <li><b>Demi-ton</b> = touche voisine. <b>Ton</b> = 2 demi-tons.</li>
-            <li>Gamme majeure : ton, ton, demi-ton, ton, ton, ton, demi-ton (+2 +2 +1 +2 +2 +2 +1).</li>
+            <li>Gamme majeure&nbsp;: ton, ton, demi-ton, ton, ton, ton, demi-ton (+2 +2 +1 +2 +2 +2 +1).</li>
           </ul>
         </div>
         <div class="recipe">
           <h4>À travailler avant le prochain cours</h4>
           <ul class="todo">
-            <li><label><input type="checkbox" id="c2atodo1"><span>Chaque jour, à ton piano : l'arpège de Do à la main droite, en montant et en descendant, jusqu'à ce qu'il soit régulier.</span></label></li>
-            <li><label><input type="checkbox" id="c2atodo2"><span>Do – Sol – La m – Fa en arpèges, main droite seule, avec « Jouer sur mon piano » à 50.</span></label></li>
+            <li><label><input type="checkbox" id="c2atodo1"><span>Chaque jour, à ton piano&nbsp;: l'arpège de Do à la main droite, en montant et en descendant, jusqu'à ce qu'il soit régulier.</span></label></li>
+            <li><label><input type="checkbox" id="c2atodo2"><span>Do – Sol – La m – Fa en arpèges, main droite seule, avec «&nbsp;Jouer sur mon piano&nbsp;» à 50.</span></label></li>
             <li><label><input type="checkbox" id="c2atodo3"><span>Le même exercice avec la basse à la main gauche.</span></label></li>
             <li><label><input type="checkbox" id="c2atodo4"><span>Quand tu enchaînes sans t'arrêter, passe à 60.</span></label></li>
-            <li><label><input type="checkbox" id="c2atodo5"><span>Joue la gamme de Do en disant à voix haute « ton » ou « demi-ton » entre chaque note.</span></label></li>
+            <li><label><input type="checkbox" id="c2atodo5"><span>Joue la gamme de Do en disant à voix haute «&nbsp;ton&nbsp;» ou «&nbsp;demi-ton&nbsp;» entre chaque note.</span></label></li>
           </ul>
-          <p class="note-muted">Coche ce que tu as fait : ta liste reste enregistrée sur cet appareil.</p>
+          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée sur cet appareil.</p>
         </div>
       </div>
     </article>
@@ -810,20 +864,20 @@ body.in-player{--tabbar-h:0px}
     <div class="panel-head intro">
       <div>
         <h2>Troisième cours&nbsp;: le 1er renversement</h2>
-        <p>Deux étapes : comprendre ce qu'est un renversement, puis reprendre ton exercice Do – Sol – La m – Fa en 1er renversement. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
-        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre : le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
+        <p>Deux étapes&nbsp;: comprendre ce qu'est un renversement, puis reprendre ton exercice Do – Sol – La m – Fa en 1er renversement. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
+        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre&nbsp;: le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
       </div>
     </div>
 
     <article class="card lesson" id="b1">
       <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>Un accord, plusieurs positions</h3></div>
-      <p>On peut jouer les notes d'un accord dans un autre ordre : ce sont toujours les mêmes notes, et c'est toujours le même accord. On appelle ça un <b>renversement</b>.</p>
+      <p>On peut jouer les notes d'un accord dans un autre ordre&nbsp;: ce sont toujours les mêmes notes, et c'est toujours le même accord. On appelle ça un <b>renversement</b>.</p>
       <ul>
-        <li><b>Position fondamentale</b> : la fondamentale est en bas. <b>Do – Mi – Sol</b>, comme au cours 2.</li>
-        <li><b>1er renversement</b> : la fondamentale passe en haut, une octave plus haut. Do – Mi – Sol devient <b>Mi – Sol – Do</b>.</li>
-        <li><b>Doigts de la main droite</b> pour le 1er renversement : 1 – 2 – 5 (pouce, index, auriculaire).</li>
+        <li><b>Position fondamentale</b>&nbsp;: la fondamentale est en bas. <b>Do – Mi – Sol</b>, comme au cours 2.</li>
+        <li><b>1er renversement</b>&nbsp;: la fondamentale passe en haut, une octave plus haut. Do – Mi – Sol devient <b>Mi – Sol – Do</b>.</li>
+        <li><b>Doigts de la main droite</b> pour le 1er renversement&nbsp;: 1 – 2 – 5 (pouce, index, auriculaire).</li>
       </ul>
-      <p class="callout">Le truc : pars de l'accord en position fondamentale, puis monte seulement la note du bas d'une octave. La basse à la main gauche ne change pas : c'est toujours la fondamentale.</p>
+      <p class="callout">Le truc&nbsp;: pars de l'accord en position fondamentale, puis monte seulement la note du bas d'une octave. La basse à la main gauche ne change pas&nbsp;: c'est toujours la fondamentale.</p>
       <div class="row">
         <div class="seg" id="b1-type" role="group" aria-label="Majeur ou mineur">
           <button type="button" data-v="M" aria-pressed="true">Majeur</button>
@@ -844,22 +898,22 @@ body.in-player{--tabbar-h:0px}
 
     <article class="card lesson" id="b2">
       <div class="lesson-head"><span class="step-tag">Étape 2</span><h3>Ton exercice en 1er renversement</h3></div>
-      <p>Le même exercice qu'au cours 2, mais la main droite joue chaque accord en <b>1er renversement</b>. La main gauche ne change pas : une basse avant chaque arpège, et tu la tiens.</p>
+      <p>Le même exercice qu'au cours 2, mais la main droite joue chaque accord en <b>1er renversement</b>. La main gauche ne change pas&nbsp;: une basse avant chaque arpège, et tu la tiens.</p>
       <ul class="arp-list">
         <li><b>Do</b><span>Mi – Sol – Do – Sol – Mi</span></li>
         <li><b>Sol</b><span>Si – Ré – Sol – Ré – Si</span></li>
         <li><b>La m</b><span>Do – Mi – La – Mi – Do</span></li>
         <li><b>Fa</b><span>La – Do – Fa – Do – La</span></li>
       </ul>
-      <p class="callout">Doigts : 1 – 2 – 5 – 2 – 1. Commence à 50. Si tu hésites, révise d'abord l'exercice du cours 2 en position fondamentale.</p>
-      <p><b>Jouer sur mon piano</b> : tu n'entends que la pulsation, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b> : le site joue l'exercice pour que tu entendes le résultat.</p>
+      <p class="callout">Doigts&nbsp;: 1 – 2 – 5 – 2 – 1. Commence à 50. Si tu hésites, révise d'abord l'exercice du cours 2 en position fondamentale.</p>
+      <p><b>Jouer sur mon piano</b>&nbsp;: tu n'entends que la pulsation, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b>&nbsp;: le site joue l'exercice pour que tu entendes le résultat.</p>
       <div class="row between">
         <div class="seg" id="b2-hands" role="group" aria-label="Mains">
           <button type="button" data-v="2" aria-pressed="true">Les deux mains</button>
           <button type="button" data-v="1" aria-pressed="false">Main droite seule</button>
         </div>
         <div class="row">
-          <div class="seg" id="b2-tempo" role="group" aria-label="Tempo">
+          <span class="label" aria-hidden="true">Tempo</span><div class="seg" id="b2-tempo" role="group" aria-label="Tempo">
             <button type="button" data-v="50" aria-pressed="true">50</button>
             <button type="button" data-v="60" aria-pressed="false">60</button>
             <button type="button" data-v="70" aria-pressed="false">70</button>
@@ -869,7 +923,7 @@ body.in-player{--tabbar-h:0px}
           <button type="button" class="btn primary" id="b2-play">Jouer sur mon piano</button>
         </div>
       </div>
-      <div class="row"><span class="bigcount" id="b2-count" aria-hidden="true"></span><span class="note-muted" id="b2-cap" aria-live="polite">Appuie sur « Jouer sur mon piano » : une mesure de décompte, puis c'est parti.</span></div>
+      <div class="row"><span class="bigcount" id="b2-count" aria-hidden="true"></span><span class="note-muted" id="b2-cap" aria-live="polite">Appuie sur «&nbsp;Jouer sur mon piano&nbsp;»&nbsp;: une mesure de décompte, puis c'est parti. Un accord te résiste&nbsp;? Touche-le ci-dessous pour le répéter en boucle.</span></div>
       <div class="grille" id="b2-grille"></div>
       <div class="strip arp-notes" id="b2-notes"></div>
       <div id="kb-b2" class="kb-mid kb-fit"></div>
@@ -882,8 +936,8 @@ body.in-player{--tabbar-h:0px}
           <h4>À retenir</h4>
           <ul>
             <li>Un <b>renversement</b>, ce sont les mêmes notes de l'accord dans un autre ordre.</li>
-            <li><b>1er renversement</b> : la fondamentale passe en haut. Do – Mi – Sol devient Mi – Sol – Do.</li>
-            <li>Doigts du 1er renversement : 1 – 2 – 5.</li>
+            <li><b>1er renversement</b>&nbsp;: la fondamentale passe en haut. Do – Mi – Sol devient Mi – Sol – Do.</li>
+            <li>Doigts du 1er renversement&nbsp;: 1 – 2 – 5.</li>
             <li>La basse à la main gauche reste la fondamentale.</li>
           </ul>
         </div>
@@ -891,11 +945,11 @@ body.in-player{--tabbar-h:0px}
           <h4>À travailler avant le prochain cours</h4>
           <ul class="todo">
             <li><label><input type="checkbox" id="c3todo1"><span>Trouver le 1er renversement de Do, Sol, La m et Fa sur ton piano, en accord plaqué.</span></label></li>
-            <li><label><input type="checkbox" id="c3todo2"><span>L'exercice en 1er renversement, main droite seule, avec « Jouer sur mon piano » à 50.</span></label></li>
+            <li><label><input type="checkbox" id="c3todo2"><span>L'exercice en 1er renversement, main droite seule, avec «&nbsp;Jouer sur mon piano&nbsp;» à 50.</span></label></li>
             <li><label><input type="checkbox" id="c3todo3"><span>Le même exercice avec la basse à la main gauche.</span></label></li>
             <li><label><input type="checkbox" id="c3todo4"><span>Réviser l'exercice du cours 2 en position fondamentale.</span></label></li>
           </ul>
-          <p class="note-muted">Coche ce que tu as fait : ta liste reste enregistrée sur cet appareil.</p>
+          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée sur cet appareil.</p>
         </div>
       </div>
     </article>
@@ -906,20 +960,20 @@ body.in-player{--tabbar-h:0px}
     <div class="panel-head intro">
       <div>
         <h2>Quatrième cours&nbsp;: le 2e renversement</h2>
-        <p>Trois étapes : le 2e renversement, ton exercice dans cette position, puis enchaîner les accords sans sauter grâce aux renversements. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
-        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre : le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
+        <p>Trois étapes&nbsp;: le 2e renversement, ton exercice dans cette position, puis enchaîner les accords sans sauter grâce aux renversements. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
+        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre&nbsp;: le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
       </div>
     </div>
 
     <article class="card lesson" id="d1">
       <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>Le 2e renversement</h3></div>
-      <p>Tu connais la position fondamentale et le 1er renversement. Il reste une dernière position : le <b>2e renversement</b>.</p>
+      <p>Tu connais la position fondamentale et le 1er renversement. Il reste une dernière position&nbsp;: le <b>2e renversement</b>.</p>
       <ul>
-        <li>On repart du 1er renversement (Mi – Sol – Do) et on monte encore la note du bas d'une octave : <b>Sol – Do – Mi</b>.</li>
+        <li>On repart du 1er renversement (Mi – Sol – Do) et on monte encore la note du bas d'une octave&nbsp;: <b>Sol – Do – Mi</b>.</li>
         <li>Cette fois, la fondamentale est au milieu.</li>
-        <li><b>Doigts de la main droite</b> : 1 – 3 – 5 (pouce, majeur, auriculaire).</li>
+        <li><b>Doigts de la main droite</b>&nbsp;: 1 – 3 – 5 (pouce, majeur, auriculaire).</li>
       </ul>
-      <p class="callout">Un accord de 3 notes a donc 3 positions : chaque note peut se retrouver en bas. La basse à la main gauche reste la fondamentale.</p>
+      <p class="callout">Un accord de 3 notes a donc 3 positions&nbsp;: chaque note peut se retrouver en bas. La basse à la main gauche reste la fondamentale.</p>
       <div class="row">
         <div class="seg" id="d1-type" role="group" aria-label="Majeur ou mineur">
           <button type="button" data-v="M" aria-pressed="true">Majeur</button>
@@ -941,22 +995,22 @@ body.in-player{--tabbar-h:0px}
 
     <article class="card lesson" id="d2">
       <div class="lesson-head"><span class="step-tag">Étape 2</span><h3>Ton exercice en 2e renversement</h3></div>
-      <p>Toujours le même exercice, cette fois en <b>2e renversement</b>. La main gauche ne change pas : une basse avant chaque arpège, et tu la tiens.</p>
+      <p>Toujours le même exercice, cette fois en <b>2e renversement</b>. La main gauche ne change pas&nbsp;: une basse avant chaque arpège, et tu la tiens.</p>
       <ul class="arp-list">
         <li><b>Do</b><span>Sol – Do – Mi – Do – Sol</span></li>
         <li><b>Sol</b><span>Ré – Sol – Si – Sol – Ré</span></li>
         <li><b>La m</b><span>Mi – La – Do – La – Mi</span></li>
         <li><b>Fa</b><span>Do – Fa – La – Fa – Do</span></li>
       </ul>
-      <p class="callout">Doigts : 1 – 3 – 5 – 3 – 1. Commence à 50.</p>
-      <p><b>Jouer sur mon piano</b> : tu n'entends que la pulsation, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b> : le site joue l'exercice pour que tu entendes le résultat.</p>
+      <p class="callout">Doigts&nbsp;: 1 – 3 – 5 – 3 – 1. Commence à 50.</p>
+      <p><b>Jouer sur mon piano</b>&nbsp;: tu n'entends que la pulsation, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b>&nbsp;: le site joue l'exercice pour que tu entendes le résultat.</p>
       <div class="row between">
         <div class="seg" id="d2-hands" role="group" aria-label="Mains">
           <button type="button" data-v="2" aria-pressed="true">Les deux mains</button>
           <button type="button" data-v="1" aria-pressed="false">Main droite seule</button>
         </div>
         <div class="row">
-          <div class="seg" id="d2-tempo" role="group" aria-label="Tempo">
+          <span class="label" aria-hidden="true">Tempo</span><div class="seg" id="d2-tempo" role="group" aria-label="Tempo">
             <button type="button" data-v="50" aria-pressed="true">50</button>
             <button type="button" data-v="60" aria-pressed="false">60</button>
             <button type="button" data-v="70" aria-pressed="false">70</button>
@@ -966,7 +1020,7 @@ body.in-player{--tabbar-h:0px}
           <button type="button" class="btn primary" id="d2-play">Jouer sur mon piano</button>
         </div>
       </div>
-      <div class="row"><span class="bigcount" id="d2-count" aria-hidden="true"></span><span class="note-muted" id="d2-cap" aria-live="polite">Appuie sur « Jouer sur mon piano » : une mesure de décompte, puis c'est parti.</span></div>
+      <div class="row"><span class="bigcount" id="d2-count" aria-hidden="true"></span><span class="note-muted" id="d2-cap" aria-live="polite">Appuie sur «&nbsp;Jouer sur mon piano&nbsp;»&nbsp;: une mesure de décompte, puis c'est parti. Un accord te résiste&nbsp;? Touche-le ci-dessous pour le répéter en boucle.</span></div>
       <div class="grille" id="d2-grille"></div>
       <div class="strip arp-notes" id="d2-notes"></div>
       <div id="kb-d2" class="kb-mid kb-fit"></div>
@@ -974,20 +1028,20 @@ body.in-player{--tabbar-h:0px}
 
     <article class="card lesson" id="d3">
       <div class="lesson-head"><span class="step-tag">Étape 3</span><h3>Enchaîner les accords sans sauter</h3></div>
-      <p>Jusqu'ici, ta main droite sautait d'un accord à l'autre. Avec les renversements, tu choisis pour chaque accord la position la plus proche du précédent : la main bouge à peine, et le son est plus lié.</p>
+      <p>Jusqu'ici, ta main droite sautait d'un accord à l'autre. Avec les renversements, tu choisis pour chaque accord la position la plus proche du précédent&nbsp;: la main bouge à peine, et le son est plus lié.</p>
       <ul>
-        <li>Le principe : garder les notes communes, et bouger les autres le moins possible.</li>
+        <li>Le principe&nbsp;: garder les notes communes, et bouger les autres le moins possible.</li>
         <li><b>Do</b> (Do Mi Sol) → <b>Sol</b> en 1er renversement (Si Ré Sol) → <b>La m</b> en 1er renversement (Do Mi La) → <b>Fa</b> en 2e renversement (Do Fa La).</li>
-        <li>La main gauche joue toujours la basse : Do, Sol, La, Fa.</li>
+        <li>La main gauche joue toujours la basse&nbsp;: Do, Sol, La, Fa.</li>
       </ul>
-      <p class="callout">Écoute les deux versions. « Qui saute » rejoue chaque accord en position fondamentale. « Renversements proches » enchaîne presque sans bouger la main.</p>
+      <p class="callout">Écoute les deux versions. «&nbsp;Qui saute&nbsp;» rejoue chaque accord en position fondamentale. «&nbsp;Renversements proches&nbsp;» enchaîne presque sans bouger la main.</p>
       <div class="row between">
         <div class="seg" id="d3-mode" role="group" aria-label="Version">
           <button type="button" data-v="proche" aria-pressed="true">Renversements proches</button>
           <button type="button" data-v="saute" aria-pressed="false">Qui saute</button>
         </div>
         <div class="row">
-          <div class="seg" id="d3-tempo" role="group" aria-label="Tempo">
+          <span class="label" aria-hidden="true">Tempo</span><div class="seg" id="d3-tempo" role="group" aria-label="Tempo">
             <button type="button" data-v="50" aria-pressed="false">50</button>
             <button type="button" data-v="60" aria-pressed="true">60</button>
             <button type="button" data-v="70" aria-pressed="false">70</button>
@@ -996,7 +1050,7 @@ body.in-player{--tabbar-h:0px}
           <button type="button" class="btn primary" id="d3-play">Jouer sur mon piano</button>
         </div>
       </div>
-      <div class="row"><span class="bigcount" id="d3-count" aria-hidden="true"></span><span class="note-muted" id="d3-cap" aria-live="polite">Un accord par mesure de 4 temps : basse et accord ensemble sur le 1, puis tu les tiens.</span></div>
+      <div class="row"><span class="bigcount" id="d3-count" aria-hidden="true"></span><span class="note-muted" id="d3-cap" aria-live="polite">Un accord par mesure de 4 temps&nbsp;: basse et accord ensemble sur le 1, puis tu les tiens.</span></div>
       <div class="grille" id="d3-grille"></div>
       <div id="kb-d3" class="kb-mid kb-fit"></div>
     </article>
@@ -1007,26 +1061,27 @@ body.in-player{--tabbar-h:0px}
         <div class="recipe">
           <h4>À retenir</h4>
           <ul>
-            <li><b>2e renversement</b> : Sol – Do – Mi. Doigts 1 – 3 – 5.</li>
-            <li>Un accord de 3 notes a 3 positions : fondamentale, 1er renversement, 2e renversement.</li>
+            <li><b>2e renversement</b>&nbsp;: Sol – Do – Mi. Doigts 1 – 3 – 5.</li>
+            <li>Un accord de 3 notes a 3 positions&nbsp;: fondamentale, 1er renversement, 2e renversement.</li>
             <li>Pour enchaîner, on garde les notes communes et on bouge le moins possible.</li>
-            <li>La grille en renversements proches : Do Mi Sol → Si Ré Sol → Do Mi La → Do Fa La.</li>
+            <li>La grille en renversements proches&nbsp;: Do Mi Sol → Si Ré Sol → Do Mi La → Do Fa La.</li>
           </ul>
         </div>
         <div class="recipe">
           <h4>À travailler avant le prochain cours</h4>
           <ul class="todo">
             <li><label><input type="checkbox" id="c4todo1"><span>Les 3 positions de Do, Sol, La m et Fa, en accord plaqué, en montant puis en descendant.</span></label></li>
-            <li><label><input type="checkbox" id="c4todo2"><span>L'exercice en 2e renversement avec « Jouer sur mon piano » à 50, d'abord main droite seule.</span></label></li>
+            <li><label><input type="checkbox" id="c4todo2"><span>L'exercice en 2e renversement avec «&nbsp;Jouer sur mon piano&nbsp;» à 50, d'abord main droite seule.</span></label></li>
             <li><label><input type="checkbox" id="c4todo3"><span>La grille en renversements proches, deux mains, 4 fois sans t'arrêter.</span></label></li>
-            <li><label><input type="checkbox" id="c4todo4"><span>Écouter Let It Be des Beatles : c'est la grille de ton exercice. On la jouera au prochain cours.</span></label></li>
+            <li><label><input type="checkbox" id="c4todo4"><span>Écouter Let It Be des Beatles&nbsp;: c'est la grille de ton exercice. On la jouera au prochain cours.</span></label></li>
           </ul>
-          <p class="note-muted">Coche ce que tu as fait : ta liste reste enregistrée sur cet appareil.</p>
+          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée sur cet appareil.</p>
         </div>
       </div>
     </article>
     </div>
 
+      <div class="stop-bar"><button type="button" class="btn primary" id="stop-play">Arrêter</button></div>
       <div class="player-nav">
         <div class="player-nav-in">
           <button type="button" class="btn round" id="step-prev" aria-label="Étape précédente"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
@@ -1051,7 +1106,7 @@ body.in-player{--tabbar-h:0px}
       <div>
         <h2>Clavier</h2>
         <p>Joue librement à la souris, au doigt ou avec le clavier de l'ordinateur. Le nom de chaque note jouée s'affiche en grand.</p>
-        <p class="rotate-tip">Astuce : tourne ton téléphone à l'horizontale pour avoir un plus grand clavier.</p>
+        <p class="rotate-tip">Astuce&nbsp;: tourne ton téléphone à l'horizontale pour avoir un plus grand clavier.</p>
       </div>
       <div class="row">
         <div class="field"><span class="label">Noms des notes</span>
@@ -1074,7 +1129,7 @@ body.in-player{--tabbar-h:0px}
       <span class="big" id="now-name">Do</span>
       <span class="sub" id="now-sub">Le Do central</span>
     </div>
-    <p class="tip kbd-tip">Raccourcis (clavier AZERTY) : <kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>M</kbd> pour les touches blanches à partir du Do central, <kbd>Z</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>O</kbd><kbd>P</kbd> pour les touches noires.</p>
+    <p class="tip kbd-tip">Raccourcis (clavier AZERTY)&nbsp;: <kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>M</kbd> pour les touches blanches à partir du Do central, <kbd>Z</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>O</kbd><kbd>P</kbd> pour les touches noires.</p>
   </section>
 
   <!-- LEXIQUE -->
@@ -1090,40 +1145,40 @@ body.in-player{--tabbar-h:0px}
       <dl class="lex">
         <div><dt>Do central</dt><dd>Le Do le plus proche du milieu du piano, en général face à la marque.</dd></div>
         <div><dt>Grave et aigu</dt><dd>Vers la gauche, le son est plus grave. Vers la droite, il est plus aigu.</dd></div>
-        <div><dt>Octave</dt><dd>D’un Do au Do suivant (ou d’une note à la suivante du même nom) : 12 touches, 7 blanches et 5 noires.</dd></div>
+        <div><dt>Octave</dt><dd>D’un Do au Do suivant (ou d’une note à la suivante du même nom)&nbsp;: 12 touches, 7 blanches et 5 noires.</dd></div>
         <div><dt>Dièse ♯</dt><dd>La touche juste à droite. Do♯ est la touche noire juste à droite de Do.</dd></div>
-        <div><dt>Bémol ♭</dt><dd>La touche juste à gauche. Ré♭ est la touche noire juste à gauche de Ré : c’est la même que Do♯.</dd></div>
+        <div><dt>Bémol ♭</dt><dd>La touche juste à gauche. Ré♭ est la touche noire juste à gauche de Ré&nbsp;: c’est la même que Do♯.</dd></div>
         <div><dt>Numéros des doigts</dt><dd>Pouce 1, index 2, majeur 3, annulaire 4, auriculaire 5. Pareil pour les deux mains.</dd></div>
-        <div><dt>Position de Do</dt><dd>Main droite : le pouce sur le Do central, puis un doigt par touche blanche jusqu’à Sol.</dd></div>
+        <div><dt>Position de Do</dt><dd>Main droite&nbsp;: le pouce sur le Do central, puis un doigt par touche blanche jusqu’à Sol.</dd></div>
         <div><dt>Accord</dt><dd>Trois notes (ou plus) jouées ensemble.</dd></div>
-        <div><dt>Fondamentale</dt><dd>La note de départ d’un accord, celle qui lui donne son nom. Dans « Fa majeur », c’est Fa.</dd></div>
-        <div><dt>Accord majeur</dt><dd>Fondamentale + 4 notes + 3 notes. Son lumineux. Exemple : Do, Mi, Sol.</dd></div>
-        <div><dt>Accord mineur</dt><dd>Fondamentale + 3 notes + 4 notes. Son plus sombre. Exemple : Do, Mi♭, Sol.</dd></div>
+        <div><dt>Fondamentale</dt><dd>La note de départ d’un accord, celle qui lui donne son nom. Dans «&nbsp;Fa majeur&nbsp;», c’est Fa.</dd></div>
+        <div><dt>Accord majeur</dt><dd>Fondamentale + 4 notes + 3 notes. Son lumineux. Exemple&nbsp;: Do, Mi, Sol.</dd></div>
+        <div><dt>Accord mineur</dt><dd>Fondamentale + 3 notes + 4 notes. Son plus sombre. Exemple&nbsp;: Do, Mi♭, Sol.</dd></div>
         <div><dt>Demi-ton et ton</dt><dd>Un demi-ton, c’est l’écart entre deux touches voisines, blanches ou noires. Un ton = 2 demi-tons.</dd></div>
       </dl>
     </div>
     <div class="card lex-group" data-cours="2">
       <h3>Cours 2 · Les arpèges et les gammes</h3>
       <dl class="lex">
-        <div><dt>Arpège</dt><dd>Les notes d’un accord jouées l’une après l’autre, au lieu d’ensemble. Arpège de Do : Do – Mi – Sol – Mi – Do.</dd></div>
+        <div><dt>Arpège</dt><dd>Les notes d’un accord jouées l’une après l’autre, au lieu d’ensemble. Arpège de Do&nbsp;: Do – Mi – Sol – Mi – Do.</dd></div>
         <div><dt>Basse</dt><dd>La note la plus grave, jouée à la main gauche. Dans l’exercice du cours 2, c’est la fondamentale de l’accord.</dd></div>
-        <div><dt>La m</dt><dd>« La mineur ». Le « m » après le nom d’un accord veut dire mineur.</dd></div>
+        <div><dt>La m</dt><dd>«&nbsp;La mineur&nbsp;». Le «&nbsp;m&nbsp;» après le nom d’un accord veut dire mineur.</dd></div>
         <div><dt>Gamme</dt><dd>Les notes rangées dans l’ordre, d’une note jusqu’à la même note une octave plus haut.</dd></div>
-        <div><dt>Gamme majeure</dt><dd>Ton, ton, demi-ton, ton, ton, ton, demi-ton. En comptant les notes : +2 +2 +1 +2 +2 +2 +1.</dd></div>
+        <div><dt>Gamme majeure</dt><dd>Ton, ton, demi-ton, ton, ton, ton, demi-ton. En comptant les notes&nbsp;: +2 +2 +1 +2 +2 +2 +1.</dd></div>
       </dl>
     </div>
     <div class="card lex-group" data-cours="3">
       <h3>Cours 3 · Le 1er renversement</h3>
       <dl class="lex">
         <div><dt>Renversement</dt><dd>Les mêmes notes d’un accord, dans un autre ordre. C’est toujours le même accord.</dd></div>
-        <div><dt>Position fondamentale</dt><dd>La fondamentale est en bas : Do – Mi – Sol.</dd></div>
-        <div><dt>1er renversement</dt><dd>La fondamentale passe en haut : Mi – Sol – Do. Doigts 1 – 2 – 5.</dd></div>
+        <div><dt>Position fondamentale</dt><dd>La fondamentale est en bas&nbsp;: Do – Mi – Sol.</dd></div>
+        <div><dt>1er renversement</dt><dd>La fondamentale passe en haut&nbsp;: Mi – Sol – Do. Doigts 1 – 2 – 5.</dd></div>
       </dl>
     </div>
     <div class="card lex-group" data-cours="4">
       <h3>Cours 4 · Le 2e renversement</h3>
       <dl class="lex">
-        <div><dt>2e renversement</dt><dd>Sol – Do – Mi : la fondamentale est au milieu. Doigts 1 – 3 – 5.</dd></div>
+        <div><dt>2e renversement</dt><dd>Sol – Do – Mi&nbsp;: la fondamentale est au milieu. Doigts 1 – 3 – 5.</dd></div>
         <div><dt>Renversements proches</dt><dd>Choisir pour chaque accord la position la plus proche du précédent, pour bouger la main le moins possible.</dd></div>
       </dl>
     </div>
@@ -1288,6 +1343,7 @@ function Keyboard(el, {from, to, onPress, labels='fr', hints={}, pressable=false
       if(mk && mk.label!=null) lbl=mk.label;
       else if(labels==='fr') lbl = isBlack(m)?'':frName(m);
       else if(labels==='en') lbl = isBlack(m)?'':enName(m);
+      if(isBlack(m) && innerWidth<=600) lbl=lbl.replace(/(.)([♯♭])$/,'$1\n$2');  // touche étroite : le signe passe dessous
       k.querySelector('.lbl').textContent=lbl;
       k.querySelector('.fing').textContent = mk && mk.finger ? mk.finger : '';
       k.querySelector('.hint').textContent = hints[m]||'';
@@ -1681,6 +1737,31 @@ function renderHome(){
   cont.innerHTML=`<span class="c-kick">${verb} · Cours ${t.n}</span><span class="c-title">${t.titre}</span>
     <span class="c-bar" aria-hidden="true"><span style="width:${pct}%"></span></span><span class="c-step">${step}<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>`;
   cont.onclick=()=>openCours(t.n, t.done?0:undefined);
+  renderWork(); renderWeek();
+}
+// Les devoirs du dernier cours donné, à cocher sans ouvrir le cours (mêmes cases que dans « À travailler »)
+function renderWork(){
+  const box=document.getElementById('home-work'), src=[...sets[MAX_COURS-1].querySelectorAll('.todo input')];
+  box.hidden=!src.length;
+  box.innerHTML=`<div class="home-card-top"><h3 id="home-work-t">À travailler</h3><span class="note-muted" aria-live="polite"></span></div>
+    <ul class="todo">${src.map(cb=>`<li><label><input type="checkbox" id="home-${cb.id}"><span>${cb.nextElementSibling.innerHTML}</span></label></li>`).join('')}</ul>`;
+  const count=()=>{ const n=src.filter(cb=>cb.checked).length; box.querySelector('.note-muted').textContent = n===src.length ? 'Tout est fait' : `${n} sur ${src.length}`; };
+  box.querySelectorAll('input').forEach((inp,i)=>{
+    inp.checked=src[i].checked;
+    inp.addEventListener('change',()=>{ src[i].checked=inp.checked; store.set('todo:'+src[i].id, inp.checked); count(); });
+  });
+  count();
+}
+// Les jours de la semaine où l'élève a joué avec « Jouer sur mon piano »
+function renderWeek(){
+  const all=store.get('pratique',{}), now=new Date(), wd=(now.getDay()+6)%7;
+  const days=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'].map((nom,i)=>{
+    const d=new Date(now.getFullYear(), now.getMonth(), now.getDate()-wd+i); return {nom, sec:all[dayKey(d)]||0, today:i===wd};
+  });
+  const n=days.filter(d=>d.sec).length, min=Math.max(1,Math.round(days.reduce((a,d)=>a+d.sec,0)/60));
+  document.getElementById('home-week').innerHTML=`<div class="home-card-top"><h3 id="home-week-t">Ta semaine</h3><span class="note-muted">${n?`${n} jour${n>1?'s':''}, ${min} min`:''}</span></div>
+    <ul class="week">${days.map(d=>`<li class="${d.sec?'played ':''}${d.today?'today':''}"><i aria-hidden="true">${d.sec?'<svg class="ico"><use href="#i-check"/></svg>':''}</i><span aria-hidden="true">${d.nom[0].toUpperCase()}</span><span class="sr-only">${d.nom}${d.sec?', joué':', pas joué'}</span></li>`).join('')}</ul>
+    <p class="note-muted">${n?'Compté quand tu utilises « Jouer sur mon piano ».':'Lance un exercice avec « Jouer sur mon piano » : ta journée s’allumera ici.'}</p>`;
 }
 
 /* ================= Panneau de réponse ================= */
@@ -1726,6 +1807,34 @@ function stopPulse(){
   clearInterval(p.iv); p.timers.forEach(clearTimeout);
   try{ p.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.02); }catch(e){}
   p.onStop && p.onStop();
+  if(p.pupitre) leavePupitre(p);
+}
+// Mode pupitre : l'écran reste allumé et, sur un petit écran, seul l'exercice est affiché (voir body.playing).
+let wake=null, pupitreY=0;
+function enterPupitre(p){
+  p.pupitre=true; p.since=Date.now(); pupitreY=scrollY;
+  document.body.classList.add('playing');
+  if(stopBtn.offsetParent){ scrollTo(0,0); stopBtn.focus({preventScroll:true}); }
+  try{ navigator.wakeLock && navigator.wakeLock.request('screen').then(w=>{ if(pulse && pulse.pupitre){ wake && wake.release().catch(()=>{}); wake=w; } else w.release(); }).catch(()=>{}); }catch(e){}
+}
+function leavePupitre(p){
+  const small=!!stopBtn.offsetParent;
+  document.body.classList.remove('playing');
+  if(small){ scrollTo(0,pupitreY); const b=document.getElementById(p.owner); b && b.focus({preventScroll:true}); }
+  if(wake){ wake.release().catch(()=>{}); wake=null; }
+  if(p.owner.endsWith('-play')) addPractice((Date.now()-p.since)/1000);
+}
+const stopBtn=document.getElementById('stop-play');
+stopBtn.addEventListener('click', ()=>stopPulse());
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ stopPulse(); stopSeq(); } });
+// Temps passé à jouer, jour par jour, gardé sur l'appareil (20 minutes au plus par lancement, en cas d'oubli)
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function addPractice(sec){
+  if(sec<10) return;
+  const all=store.get('pratique',{}), k=dayKey(new Date());
+  all[k]=Math.round((all[k]||0)+Math.min(sec,1200));
+  Object.keys(all).sort().slice(0,-60).forEach(old=>delete all[old]);
+  store.set('pratique', all);
 }
 function startPulse({owner, bpm, beats=Infinity, at, onBeat, onStop, clicks=true, accent=i=>i%4===0}){
   stopPulse(); stopSeq();
@@ -1750,6 +1859,7 @@ function startPulse({owner, bpm, beats=Infinity, at, onBeat, onStop, clicks=true
     }
   }
   p.iv=setInterval(sched,25); sched();
+  if(/-(play|listen)$/.test(owner)) enterPupitre(p);
   return p;
 }
 const segVal = id => Number(document.querySelector(`#${id} [aria-pressed="true"]`).dataset.v);
@@ -1816,9 +1926,18 @@ function makeArpEx(p, inv){
   const kb = Keyboard(document.getElementById('kb-'+p), {from:41, to:72, labels:'none', onPress:m=>playNote(m)});
   const grille=document.getElementById(p+'-grille'), notesEl=document.getElementById(p+'-notes');
   const count=document.getElementById(p+'-count'), cap=document.getElementById(p+'-cap'), CAP=cap.textContent;
-  grille.innerHTML = GRILLE2.map(([n])=>`<div class="bar-box"><b>${n}</b><div class="dots"><i class="play"></i><i class="play"></i></div></div>`).join('');
+  grille.innerHTML = GRILLE2.map(([n])=>`<button type="button" class="bar-box" aria-pressed="false" aria-label="Répéter ${n} en boucle"><b>${n}</b><span class="dots"><i class="play"></i><i class="play"></i></span></button>`).join('');
   const boxes=[...grille.children];
-  let shown=-1;
+  let shown=-1, solo=-1;   // solo : l'accord répété en boucle, ou -1 pour toute la grille
+  const first=()=>Math.max(0,solo);
+  boxes.forEach((bx,n)=>bx.addEventListener('click',()=>{
+    solo = solo===n ? -1 : n;
+    boxes.forEach((x,k)=>x.setAttribute('aria-pressed', k===solo));
+    const o=owner();
+    if(o) return start(o);
+    show(first(),-1);
+    cap.textContent = solo<0 ? CAP : `${GRILLE2[solo][0]} tournera en boucle. Touche-le encore pour revenir à toute la grille.`;
+  }));
   function show(c, cur, bassNow=false){
     if(shown!==c){ notesEl.innerHTML=arpChips(ARPS[c], ARPS[c].map(frName), FING); shown=c; }
     const arp=ARPS[c], root=GRILLE2[c][1], marks={};
@@ -1831,7 +1950,7 @@ function makeArpEx(p, inv){
     const btn=document.getElementById(owner), both=segVal(p+'-hands')===2;
     // Avec la main gauche : avant chaque arpège, la basse seule sur un temps (2 × 6 temps par accord).
     const off=both?1:0, unit=off+ARP_N, per=2*unit, len=GRILLE2.length*per;
-    const pos=i=>{ const j=(i-4)%len, c=Math.floor(j/per), r=j%per, u=r%unit; return {c, u, bass: both && u===0, rep:Math.floor(r/unit), k:u-off}; };
+    const pos=i=>{ const j=(i-4)%len, c=solo<0?Math.floor(j/per):solo, r=j%per, u=r%unit; return {c, u, bass: both && u===0, rep:Math.floor(r/unit), k:u-off}; };
     cap.setAttribute('aria-live','off');  // sinon le lecteur d'écran parle à chaque battement
     startPulse({owner, bpm:segVal(p+'-tempo'),
       accent:i=> i<4 ? i===0 : pos(i).u===0,
@@ -1843,8 +1962,8 @@ function makeArpEx(p, inv){
       onBeat:i=>{
         if(i<4){
           count.textContent=i+1;
-          cap.textContent = both ? `Décompte : main gauche prête sur la basse Do, main droite sur ${frName(ARPS[0][0])}.` : `Décompte : prépare ta main droite sur ${frName(ARPS[0][0])}.`;
-          if(i===0){ show(0,-1); lit(boxes,0); }
+          cap.textContent = both ? `Décompte : main gauche prête sur la basse ${frName(GRILLE2[first()][1])}, main droite sur ${frName(ARPS[first()][0])}.` : `Décompte : prépare ta main droite sur ${frName(ARPS[first()][0])}.`;
+          if(i===0){ show(first(),-1); lit(boxes,first()); }
           return;
         }
         const q=pos(i), name=GRILLE2[q.c][0];
@@ -1856,18 +1975,18 @@ function makeArpEx(p, inv){
         }
         count.textContent=q.k+1;
         show(q.c, ARPS[q.c][q.k]); lit([...notesEl.children], q.k);
-        cap.textContent = q.rep===1 && q.k>=3 ? `Prépare ${GRILLE2[(q.c+1)%4][0]}…` : `${name} · ${q.rep===0?'1re':'2e'} fois`;
+        cap.textContent = q.rep===1 && q.k>=3 ? (solo<0 ? `Prépare ${GRILLE2[(q.c+1)%4][0]}…` : `Encore ${name}…`) : `${name} · ${q.rep===0?'1re':'2e'} fois`;
       },
       onStop:()=>{
         btn.textContent=BTN[owner]; count.textContent=''; cap.textContent=CAP; cap.setAttribute('aria-live','polite');
-        lit(boxes,-1); boxes.forEach(bx=>lit([...bx.querySelectorAll('.dots i')],-1)); show(0,-1); lit([...notesEl.children],-1);
+        lit(boxes,-1); boxes.forEach(bx=>lit([...bx.querySelectorAll('.dots i')],-1)); show(first(),-1); lit([...notesEl.children],-1);
       }});
     btn.textContent='Arrêter';
   }
   const owner=()=>Object.keys(BTN).find(running);
   Object.keys(BTN).forEach(id=>document.getElementById(id).addEventListener('click',()=> running(id) ? stopPulse() : start(id)));
   bindSeg(p+'-tempo', ()=>{ const o=owner(); if(o) start(o); });
-  bindSeg(p+'-hands', ()=>{ const o=owner(); if(o) start(o); else show(0,-1); });
+  bindSeg(p+'-hands', ()=>{ const o=owner(); if(o) start(o); else show(first(),-1); });
   show(0,-1);
 }
 
