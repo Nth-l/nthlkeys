@@ -1685,6 +1685,7 @@ function closePlayer(){
 // et à l'intro il ramène à l'accueil. La croix et « Terminer » consomment cette entrée.
 let leaving=false;
 function leavePlayer(){
+  if(leaving) return;  // un double appui reculerait deux fois et quitterait le site
   if(history.state && history.state.player){ leaving=true; history.back(); } else closePlayer();
 }
 addEventListener('popstate', ()=>{
