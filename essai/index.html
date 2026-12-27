@@ -1341,6 +1341,14 @@ footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset
   :root nav.tabs::before,:root .player-nav .btn.primary.calme{background:var(--surface)!important}
   :root :is(.btn,.seg,.theme-btn,.icon-btn,.jump,.srch-in),:root .player-nav .btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
+
+/* ================= Mes élèves : même verre que les autres cartes ================= */
+:root .eleves li{background:var(--g-corps);box-shadow:var(--g-lisere);border-color:transparent;border-radius:22px;-webkit-backdrop-filter:var(--g-flou);backdrop-filter:var(--g-flou)}
+:root .eleves select{background:var(--sheen);box-shadow:var(--shine);border-color:transparent;border-radius:22px;padding:8px 40px 8px 16px;-webkit-appearance:none;appearance:none}
+:root[data-theme="dark"] .eleves select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 12px,var(--sheen)}
+:root[data-theme="light"] .eleves select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231b1430' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 12px,var(--sheen)}
+.eleves select option{background:var(--surface);color:var(--ink)}
+@media (prefers-reduced-transparency:reduce){:root .eleves :is(li,select){background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -3333,12 +3341,17 @@ async function listeEleves(){
   }).join('')+'</ul>';
 }
 
+// Recharge la liste ; garde le clavier sur le menu de l'élève qu'on vient de modifier
+async function afficherEleves(id){
+  const h=await listeEleves(), z=document.getElementById('c-eleves'); if(!z) return;
+  z.innerHTML=h; z.querySelectorAll('select').forEach(x=>{ x.onchange=()=>ouvrirCours(x); if(x.dataset.id===id) x.focus({preventScroll:true}); });
+}
 async function ouvrirCours(x){
   const mettre=async n=>{ x.disabled=true; const {error}=await sb.rpc('set_cours_max', {eleve:x.dataset.id, n}); x.disabled=false; return !error; };
   const avant=Number(x.dataset.avant), n=Number(x.value), nom=x.dataset.nom;
   if(!await mettre(n)){ x.value=avant; return showToast('Pas enregistré. Vérifie ta connexion.'); }
-  x.dataset.avant=n;
-  showToast(`${nom} : ${n>1 ? `cours 1 à ${n} ouverts` : 'cours 1 seulement'}`, async()=>{ if(await mettre(avant)){ x.value=avant; x.dataset.avant=avant; } else showToast('Pas annulé. Vérifie ta connexion.'); });
+  await afficherEleves(x.dataset.id);
+  showToast(`${nom} : ${n>1 ? `cours 1 à ${n} ouverts` : 'cours 1 seulement'}`, async()=>{ if(await mettre(avant)) await afficherEleves(x.dataset.id); else showToast('Pas annulé. Vérifie ta connexion.'); });
 }
 const box=document.getElementById('compte-box');
 // Quatre groupes tirés au hasard, sans les signes qui se confondent (0 et o, 1 et l et i) : facile à recopier, impossible à deviner
@@ -3380,7 +3393,7 @@ async function renderCompte(){
       if(!await pushNow() && !force){ force=true; b.textContent='Se déconnecter quand même'; return msg('Tes derniers changements ne sont pas encore enregistrés en ligne. Vérifie ta connexion, sinon ils seront perdus.', 'no'); }
       await sb.auth.signOut({scope:'local'}); };
     const re=document.getElementById('c-reessayer'); if(re) re.onclick=async()=>{ re.disabled=true; await loadProfil(); renderCompte(); };
-    if(profil && profil.role==='prof'){ const z=document.getElementById('c-eleves'), h=await listeEleves(); z.innerHTML=h; z.querySelectorAll('select').forEach(x=>x.onchange=()=>ouvrirCours(x)); }
+    if(profil && profil.role==='prof') await afficherEleves();
     return;
   }
   if(mode==='accueil'){
