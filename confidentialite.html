@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confidentialité · Nthlkeys</title>
+<meta name="description" content="Ce que Nthlkeys enregistre, pourquoi, et comment tout effacer.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<script>
+var t='dark'; try{ t=JSON.parse(localStorage.getItem('atelier-piano:ambiance'))||'dark'; }catch(e){}
+document.documentElement.dataset.theme = t==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : t;
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+<style>
+:root{--bg:#f5f3fa;--ink:#1b162b;--muted:#544c6b;--accent:#6340cf;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0d0b16;--ink:#f0edf7;--muted:#b8b1cd;--accent:#a98fff;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Atkinson Hyperlegible","Helvetica Neue",Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:max(32px,env(safe-area-inset-top)) 20px max(64px,env(safe-area-inset-bottom))}
+h1,h2{font-family:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:2rem;margin:24px 0 8px}
+h2{font-size:1.25rem;margin:40px 0 8px}
+p,ul{margin:0 0 12px}
+ul{padding-left:20px}
+li{margin-bottom:8px}
+a{color:var(--accent);font-weight:700;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.retour{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.date{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<a class="retour" href="./">Retour à Nthlkeys</a>
+<h1>Confidentialité</h1>
+<p class="date">Mise à jour le 27 décembre 2026</p>
+<p>Nthlkeys garde le minimum pour que tes cours te suivent d’un appareil à l’autre. Aucune publicité, aucun suivi, aucune vente de données.</p>
+
+<h2>Sans compte</h2>
+<p>Ta progression et tes réglages restent sur ton appareil. Ils ne nous sont pas envoyés.</p>
+
+<h2>Avec un compte</h2>
+<p>Nous enregistrons :</p>
+<ul>
+<li>ton prénom et ton adresse e-mail ;</li>
+<li>ton mot de passe sous forme chiffrée, que personne ne peut lire, si tu te connectes par e-mail ;</li>
+<li>le nom, l’adresse e-mail et la photo de profil transmis par Google, si tu te connectes avec Google. Ton mot de passe Google ne nous est jamais transmis ;</li>
+<li>ta progression, tes devoirs cochés, tes favoris et tes mots du lexique ;</li>
+<li>les cours ouverts pour toi, la date de création de ton compte et des informations techniques de connexion, comme l’adresse IP.</li>
+</ul>
+<p>Ces données servent seulement à te connecter, à retrouver tes cours et à protéger ton compte. Sans elles, le compte ne peut pas fonctionner.</p>
+
+<h2>Qui les voit</h2>
+<p>Toi et ton prof. Ton prof voit ton prénom, ton adresse e-mail et ta progression, pour préparer la suite des cours. Les autres élèves ne voient rien.</p>
+
+<h2>Les services utilisés</h2>
+<ul>
+<li>Supabase garde les comptes et la progression, sur des serveurs à Francfort, en Allemagne.</li>
+<li>Google sert à la connexion, si tu la choisis, et fournit les polices d’écriture du site.</li>
+<li>GitHub et jsDelivr envoient les pages du site à ton appareil.</li>
+</ul>
+<p>Pour t’envoyer une page ou une police, ces services reçoivent ton adresse IP. Certains sont des entreprises américaines et peuvent la traiter hors de l’Union européenne.</p>
+
+<h2>Combien de temps</h2>
+<p>Tes données sont gardées tant que ton compte existe. Si tu demandes sa suppression, le compte et la progression sont effacés.</p>
+
+<h2>Tes droits</h2>
+<p>Tu peux demander à voir tes données, à les corriger, à en recevoir une copie ou à tout effacer. Écris à <a href="mailto:nthlmusic@gmail.com">nthlmusic@gmail.com</a>. Tu reçois une réponse sous un mois.</p>
+<p>Si la réponse ne te convient pas, tu peux t’adresser à la <a href="https://www.cnil.fr">CNIL</a>.</p>
+
+<h2>Moins de 15 ans</h2>
+<p>Demande l’accord d’un parent avant de créer un compte.</p>
+
+<h2>Responsable</h2>
+<p>Nthlkeys est édité par Nthl Music, joignable à la même adresse.</p>
+</main>
+</body>
+</html>
