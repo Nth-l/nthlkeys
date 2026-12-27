@@ -3440,10 +3440,10 @@ async function renderCompte(){
       const prenom=val('c-prenom').trim(); if(!prenom) return msg('Indique ton prénom.', 'no');
       const {data,error}=await sb.auth.signUp({email, password:mdp, options:{data:{prenom}, emailRedirectTo:SITE_URL}});
       if(error) throw error;
-      if(data.user && !data.session) msg('Compte créé ! Ouvre le lien reçu par e-mail pour le confirmer, puis connecte-toi.', 'ok');
+      if(data.user && !data.session) msg('Compte créé ! Ouvre l’e-mail de Nthlkeys pour confirmer ton adresse. Il peut être dans les spams ou les indésirables.', 'ok');
     } else {
       const {error}=await sb.auth.resetPasswordForEmail(email, {redirectTo:SITE_URL}); if(error) throw error;
-      msg('C’est envoyé ! Regarde ta boîte mail (et les indésirables).', 'ok');
+      msg('C’est envoyé ! Ouvre l’e-mail de Nthlkeys. Il peut être dans les spams ou les indésirables.', 'ok');
     }
   });
 }
