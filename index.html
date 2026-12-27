@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-title" content="Nthlkeys">
 <meta name="theme-color" content="#050409">
 <title>Nthlkeys</title>
-<meta name="description" content="Réviser entre deux cours de piano : les leçons, des exercices à jouer sur ton piano et un clavier.">
+<meta name="description" content="Apprends le piano pas à pas : des leçons courtes, des exercices à jouer sur ton piano et un clavier.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nthlkeys">
 <meta property="og:title" content="Nthlkeys, tes cours de piano">
-<meta property="og:description" content="Les leçons, des exercices à jouer sur ton piano et un clavier pour réviser entre deux cours.">
+<meta property="og:description" content="Des leçons courtes, des exercices à jouer sur ton piano et un clavier.">
 <meta property="og:image" content="https://nth-l.github.io/nthlkeys/images/partage.png">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -94,7 +94,7 @@ header.top{display:flex;align-items:center;gap:12px 20px}
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 nav.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:4px;box-shadow:var(--shadow)}
-nav.tabs button{border:0;background:none;padding:8px 14px;border-radius:var(--r-sm);cursor:pointer;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px}
+nav.tabs button{border:0;background:none;padding:8px 16px;border-radius:var(--r-sm);cursor:pointer;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px}
 nav.tabs button:hover{color:var(--ink)}
 nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 /* Téléphone et tablette : les onglets deviennent une barre fixe en bas de l'écran, comme dans une appli */
@@ -111,17 +111,44 @@ nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accen
 /* Choix de l'apparence : une icône ronde, chaque clic passe au mode suivant */
 .theme-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
 .theme-btn:hover{color:var(--accent);border-color:var(--accent)}
+.head-btns{display:flex;gap:8px;flex:none}
+#account-btn{position:relative}
+#account-btn .dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--good);border:2px solid var(--surface)}
+#account-btn[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
+/* ---------- Mon compte ---------- */
+.compte{max-width:460px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.compte h2{font-size:clamp(1.75rem,calc(var(--vw) * 5),2.25rem);font-weight:800;letter-spacing:-.02em}
+.compte .card{display:flex;flex-direction:column;gap:16px}
+.compte form{display:flex;flex-direction:column;gap:16px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f label{font-weight:700;font-size:1rem}
+.f input{min-height:48px;padding:12px 16px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font-size:1rem}
+.f input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.f small{color:var(--muted);font-size:0.875rem}
+.form-msg{margin:0;font-weight:700}
+.form-msg.no{color:var(--bad)} .form-msg.ok{color:var(--good)}
+.link-btn{background:none;border:0;padding:12px 0;color:var(--accent);font-weight:700;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.compte .muted{color:var(--muted);margin:0}
+.eleves{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.eleves li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.eleves .nom{font-family:var(--f-display);font-weight:800;font-size:1.125rem}
+.eleves .mail{color:var(--muted);font-size:0.875rem;word-break:break-all}
+.eleves .ligne{display:flex;justify-content:space-between;gap:12px;font-size:1rem}
+.eleves .ligne b{font-weight:700}
+.eleves .ouvert{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.eleves select{min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit}
+.home-compte{margin:0;color:var(--muted)} .home-compte[hidden]{display:none}
 @media (max-width:600px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){ header.top{align-items:flex-start} }
 
-.panel{display:flex;flex-direction:column;gap:18px}
+.panel{display:flex;flex-direction:column;gap:16px}
 .panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 .panel-head h2{font-size:1.625rem;font-weight:700}
 .panel-head p{margin:4px 0 0;color:var(--muted);max-width:62ch}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow)}
 /* Petites classes de mise en page, à la place des styles écrits dans le HTML */
-.stack{display:flex;flex-direction:column;gap:10px}
-.stack-sm{gap:6px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack-sm{gap:8px}
 .center{text-align:center}
 .between{justify-content:space-between}
 .centered{justify-content:center}
@@ -135,18 +162,18 @@ nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accen
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .label{font-size:0.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
-select{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:8px 10px;min-width:0;max-width:100%}
+select{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:8px 12px;min-width:0;max-width:100%}
 
 .seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface)}
 .seg button{border:0;background:none;padding:7px 14px;cursor:pointer;border-radius:999px;color:var(--ink)}
 .seg button:hover{background:var(--accent-soft)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
 
-.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:10px 20px;cursor:pointer;font-weight:700}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{filter:brightness(1.08)}
-.btn.small{padding:6px 14px;font-size:0.875rem}
+.btn.small{padding:8px 16px;font-size:0.875rem}
 
 /* ---------- Clavier ---------- */
 .kb{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
@@ -194,12 +221,12 @@ kbd{font-family:var(--f-mono);font-size:0.75rem;border:1px solid var(--line);bor
 .lesson-head h3{font-size:1.625rem;font-weight:700;letter-spacing:-.01em}
 .lesson p,.lesson li{max-width:68ch}
 .lesson p{margin:0}
-.lesson ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.lesson ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .lesson-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:800px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){.lesson-grid{grid-template-columns:minmax(0,1fr)}}
-.exercise{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow)}
+.exercise{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow)}
 /* Titre d'exercice : une pastille avec une main, pour repérer tout de suite où l'on joue */
-.exercise .ex-title{font-family:var(--f-display);font-weight:700;font-size:1.125rem;display:flex;align-items:center;gap:10px}
+.exercise .ex-title{font-family:var(--f-display);font-weight:700;font-size:1.125rem;display:flex;align-items:center;gap:12px}
 .ex-ico{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
 .ex-ico .ico{width:18px;height:18px}
 /* Boutons d'exercice : sur téléphone, une grille régulière ; le bouton principal prend toute la largeur, en premier */
@@ -213,7 +240,7 @@ kbd{font-family:var(--f-mono);font-size:0.75rem;border:1px solid var(--line);bor
 .ex-msg.ok{color:var(--good)} .ex-msg.no{color:var(--bad)}
 .recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:560px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){.recipes{grid-template-columns:minmax(0,1fr)}}
-.recipe{border:1px solid var(--line);border-radius:var(--r-md);padding:14px;display:flex;flex-direction:column;gap:6px}
+.recipe{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:8px}
 .recipe h4{margin:0;font-family:var(--f-display);font-size:1.25rem}
 .formula{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
 .formula .n{background:var(--accent-soft);color:var(--accent);border-radius:var(--r-sm);padding:3px 10px}
@@ -221,15 +248,7 @@ kbd{font-family:var(--f-mono);font-size:0.75rem;border:1px solid var(--line);bor
 .strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.125rem}
 .strip .n{font-family:var(--f-display);font-weight:700;font-size:1.5rem}
 .strip .gap{font-family:var(--f-mono);font-size:0.875rem;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:2px 10px}
-.callout{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
-svg.hands{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
-svg.hands .skin{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
-svg.hands .finger{cursor:pointer}
-svg.hands .finger:hover .skin,svg.hands .finger.on .skin{fill:var(--accent)}
-svg.hands .num-bg{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
-svg.hands .num{font-family:var(--f-mono);font-size:1rem;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-svg.hands .cap{font-family:var(--f-display);font-size:1rem;font-weight:700;fill:var(--ink);text-anchor:middle}
-svg.hands .finger:focus-visible .skin{stroke-width:3}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
 .finger-names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:0.875rem;color:var(--muted)}
 .finger-names b{display:block;font-family:var(--f-mono);font-size:1.125rem;color:var(--ink)}
 .key.white.mark-bad{background:#f3c2bd}
@@ -239,23 +258,23 @@ svg.hands .finger:focus-visible .skin{stroke-width:3}
 .key.white.mark-sel{background:#d8cdfb}
 .key.black.mark-sel{background:linear-gradient(#8a6cf0,#6c47d9 30%)}
 
-.sound-tip{margin:0;padding:10px 14px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--ink);font-size:1rem}
-.sound-bar{display:flex;gap:10px;align-items:center;padding-block:4px;font-size:0.875rem;line-height:1.35}
+.sound-tip{margin:0;padding:12px 16px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--ink);font-size:1rem}
+.sound-bar{display:flex;gap:12px;align-items:center;padding-block:4px;font-size:0.875rem;line-height:1.35}
 .sound-bar p{margin:0;flex:1;min-width:0}
 .sound-bar > .ico{color:var(--accent)}
 .close-tip{flex:none;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:50%;background:none;color:var(--muted);font-size:1.25rem;line-height:1;cursor:pointer;padding:0}
 .close-tip:hover{background:var(--surface);color:var(--ink)}
 details.more summary{cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:1.125rem}
-details.more[open] summary{margin-bottom:6px}
+details.more[open] summary{margin-bottom:8px}
 .key .lbl{white-space:pre-line;text-align:center}
 .strip .count{width:100%;font-size:1rem;color:var(--muted)}
 .strip .count b{color:var(--ink)}
 .todo{list-style:none;padding-left:0 !important}
-.todo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:44px;padding-block:9px}
+.todo label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px;padding-block:8px}
 .todo input{width:18px;height:18px;margin-top:3px;accent-color:var(--good);flex:none}
 .todo input:checked + span{color:var(--muted);text-decoration:line-through}
 /* Choix du cours */
-.cours-set{display:flex;flex-direction:column;gap:18px}
+.cours-set{display:flex;flex-direction:column;gap:16px}
 
 /* Cours 2 : rythme */
 .pulse-box{display:flex;flex-direction:column;gap:12px;align-items:center;background:var(--bg);border-radius:var(--r-md);padding:16px}
@@ -265,7 +284,7 @@ details.more[open] summary{margin-bottom:6px}
 .beat.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:scale(1.12)}
 .tap{flex:1 1 220px;max-width:340px;min-height:96px;border-radius:var(--r-lg);border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-family:var(--f-display);font-size:1.5rem;font-weight:700;cursor:pointer;user-select:none;-webkit-user-select:none}
 .tap.hit{background:var(--accent);color:var(--accent-ink)}
-.streak{display:flex;gap:6px;flex-wrap:wrap}
+.streak{display:flex;gap:8px;flex-wrap:wrap}
 .streak i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
 .streak i.on{background:var(--good);border-color:var(--good)}
 .durations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -323,7 +342,7 @@ button.bar-box[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 
 .kb-inner,button{touch-action:manipulation}
 @media (max-width:600px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){
   .wrap{padding-inline:16px;gap:16px}
-  .card{padding:14px}
+  .card{padding:16px}
   .kb-inner{min-width:calc(var(--n) * 20px)}
   .exercise{padding:12px}
   .key .hint,.kbd-tip{display:none}
@@ -340,11 +359,11 @@ button.bar-box[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 
   .tap{min-height:80px}
 }
 /* Lexique : des cartes à retourner, et la liste de tous les mots */
-.lex-page{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.lex-page{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .lex-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .lex-top h2{font-size:clamp(2.25rem,calc(var(--vw) * 8),3rem);font-weight:800;letter-spacing:-.03em}
 .lex-page .seg{align-self:flex-start}
-#lex-cards{display:flex;flex-direction:column;gap:14px}
+#lex-cards{display:flex;flex-direction:column;gap:16px}
 .lex-count{display:flex;justify-content:space-between;gap:12px;margin:0;color:var(--muted);font-weight:700;font-size:1rem}
 .flip{position:relative;perspective:1400px}
 .flip-in{display:grid;width:100%;height:clamp(190px,calc(calc(var(--vh) * 100) - 505px),340px);padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;border-radius:var(--r-xl);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.1,.2,1)}
@@ -358,17 +377,17 @@ button.bar-box[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 
 .back{background:var(--sheen),var(--surface);transform:rotateY(180deg)}
 .back #fc-def{font-size:1.25rem;line-height:1.45;max-width:32ch;text-wrap:pretty}
 .flip-heart{position:absolute;top:8px;right:8px}
-.lex-actions{display:flex;gap:10px}
+.lex-actions{display:flex;gap:12px}
 .lex-actions .btn{flex:1;min-height:52px;font-size:1.125rem}
-.lex-end{display:flex;flex-direction:column;gap:14px;text-align:center;padding:28px 24px;border-radius:var(--r-xl)}
+.lex-end{display:flex;flex-direction:column;gap:16px;text-align:center;padding:28px 24px;border-radius:var(--r-xl)}
 .lex-end b{font-family:var(--f-display);font-size:1.625rem;font-weight:800;line-height:1.2}
 .lex-end p{margin:0;color:var(--muted)}
 .lex-end .btn{min-height:52px}
 /* Tous les mots en petits boutons ; la définition s'affiche toujours au même endroit */
-#lex-list{display:flex;flex-direction:column;gap:18px}
-.lex-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+#lex-list{display:flex;flex-direction:column;gap:16px}
+.lex-side{display:flex;flex-direction:column;gap:16px;min-width:0}
 /* Le mot choisi passe au premier plan, tout le reste devient flou */
-.lex-def{box-sizing:border-box;width:min(520px,calc(calc(var(--vw) * 100) - 24px));max-height:calc(calc(var(--vh) * 100) - 24px);margin:auto;padding:18px 20px 20px;border:0;border-radius:var(--r-xl);color:var(--ink);background:var(--sheen),var(--surface);box-shadow:var(--shine),0 30px 80px -10px rgba(10,6,30,.55);overflow-y:auto}
+.lex-def{box-sizing:border-box;width:min(520px,calc(calc(var(--vw) * 100) - 24px));max-height:calc(calc(var(--vh) * 100) - 24px);margin:auto;padding:16px 20px 20px;border:0;border-radius:var(--r-xl);color:var(--ink);background:var(--sheen),var(--surface);box-shadow:var(--shine),0 30px 80px -10px rgba(10,6,30,.55);overflow-y:auto}
 .lex-def[open]{display:flex;flex-direction:column;gap:12px;animation:def-in .34s var(--spring)}
 .lex-def::backdrop{background:rgba(13,11,22,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:blur-in .28s ease}
 @keyframes def-in{from{transform:translateY(24px) scale(.95);opacity:0}}
@@ -403,29 +422,29 @@ footer{color:var(--muted);font-size:0.875rem}
 .home-hello h2{font-size:clamp(2.25rem,calc(var(--vw) * 8),3rem);font-weight:800}
 .home-hello p{margin:4px 0 0;color:var(--muted)}
 .path-list{list-style:none;margin:0;padding:0}
-.path-list > li{position:relative;display:flex;align-items:flex-start;gap:14px;padding-bottom:18px}
+.path-list > li{position:relative;display:flex;align-items:flex-start;gap:16px;padding-bottom:16px}
 .path-list > li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
 .path-list > li.done:not(:last-child)::before{background:var(--good)}
 .path-n{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:1.25rem;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
 .done .path-n{background:var(--good-soft);color:var(--good)}
 .current .path-n{background:var(--accent);color:var(--accent-ink)}
 .lock .path-n{background:none;border:2px dashed var(--line-strong);color:var(--muted)}
-.path-row{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.path-row{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;padding:0;text-align:left;cursor:pointer}
 .path-row .chev{color:var(--muted)}
 .path-list b{display:block;font-family:var(--f-display);font-size:1.125rem;line-height:1.25}
 .path-list small{color:var(--muted);font-size:0.875rem}
 .lock p{margin:0;min-height:44px;display:flex;align-items:center;color:var(--muted)}
-.path-now{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--r-lg);background:var(--sheen);box-shadow:var(--shine)}
+.path-now{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:var(--r-lg);background:var(--sheen);box-shadow:var(--shine)}
 .path-now b{font-size:1.375rem;font-weight:800}
 .path-now .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .path-now .bar span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
 .path-now .btn{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:1.125rem}
-.path-now .work{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border:0;border-top:1px solid var(--line);background:none;padding:10px 0 0;text-align:left;font-weight:700;cursor:pointer}
+.path-now .work{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border:0;border-top:1px solid var(--line);background:none;padding:12px 0 0;text-align:left;font-weight:700;cursor:pointer}
 .todo + .hold.reset{margin-top:4px}
 
 .home-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:8px}
 .home-card h3{font-size:1.125rem}
-.home-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.home-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 
 /* ---------- Mode pupitre : pendant l'exercice, un petit écran ne montre que ce qu'il faut jouer ---------- */
 .nb{display:inline-block}
@@ -454,7 +473,7 @@ footer{color:var(--muted);font-size:0.875rem}
 body.in-player header.top, body.in-player nav.tabs, body.in-player .sound-bar, body.in-player footer{display:none}
 body.in-player{--tabbar-h:0px}
 .player{max-width:1240px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:20px;padding-bottom:96px}
-.player-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;margin:-20px -20px 0;padding:10px 20px;
+.player-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;margin:-20px -20px 0;padding:12px 20px;
   background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
 .icon-btn:hover{background:var(--surface);color:var(--ink)}
@@ -476,7 +495,7 @@ body.in-player{--tabbar-h:0px}
 .player .intro p{font-size:1.125rem;color:var(--muted)}
 .player .intro p.sound-tip{font-size:1rem;color:var(--ink);margin-top:16px}
 .toc{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.toc button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
+.toc button{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:12px 16px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
 .toc button:hover{border-color:var(--accent)}
 .toc-n{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;flex:none}
 .toc .seen .toc-n{background:var(--good-soft);color:var(--good)}
@@ -487,7 +506,7 @@ body.in-player{--tabbar-h:0px}
 [tabindex="-1"]:focus{outline:none}
 .player-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));
   background:color-mix(in srgb, var(--surface) 94%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.player-nav-in{max-width:1240px;margin:0 auto;display:flex;gap:10px}
+.player-nav-in{max-width:1240px;margin:0 auto;display:flex;gap:12px}
 .btn.big{flex:1;min-height:52px;font-size:1.125rem}
 .btn.round{width:52px;height:52px;padding:0;display:grid;place-items:center;flex:none}
 @media (max-width:600px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){ .player-top{margin:-20px -16px 0;padding-inline:16px} }
@@ -495,7 +514,7 @@ body.in-player{--tabbar-h:0px}
 /* ---------- Panneau de réponse (en bas de l'écran) ---------- */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;animation:sheet-in .22s ease-out}
 .sheet-in{max-width:860px;margin:0 auto;padding:20px 20px calc(16px + env(safe-area-inset-bottom));border-radius:var(--r-xl) var(--r-xl) 0 0;
-  display:flex;flex-direction:column;gap:6px;box-shadow:0 -10px 30px rgba(0,0,0,.14)}
+  display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.14)}
 .sheet.ok .sheet-in{background:var(--good-soft)} .sheet.no .sheet-in{background:var(--bad-soft)}
 .sheet-title{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-size:1.375rem;font-weight:800}
 .sheet-title .ico{width:28px;height:28px}
@@ -517,7 +536,7 @@ body.in-player{--tabbar-h:0px}
 .card,.exercise,.recipe,.home-card,.toc button,.bar-box,button.bar-box{background:var(--sheen);border-color:transparent;box-shadow:var(--shine)}
 .bar-box.on,button.bar-box.on{background:var(--sheen),var(--accent-soft)}
 button.bar-box[aria-pressed="true"]{box-shadow:var(--shine),inset 0 0 0 2px var(--accent)}
-.recipe{border-radius:var(--r-lg);padding:18px}
+.recipe{border-radius:var(--r-lg);padding:16px}
 .exercise .recipe{box-shadow:none;background:var(--bg)}
 .toc button:hover{border-color:color-mix(in srgb,var(--c,var(--accent)) 60%,transparent)}
 .toc button,.btn{transition:transform .3s var(--spring),border-color .2s}
@@ -599,7 +618,7 @@ header.top .srch-slot{margin-left:auto}
   .player-top .srch .pop{left:16px;right:16px;top:64px;width:auto}
 }
 .pop .note-muted{padding:8px 12px}
-.jump{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--sheen);box-shadow:var(--shine);cursor:pointer;flex:none}
+.jump{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--sheen);box-shadow:var(--shine);cursor:pointer;flex:none}
 .jump .player-count{min-width:0;color:var(--ink)}
 .jump .ico{width:16px;height:16px;transform:rotate(90deg);transition:transform .3s var(--spring)}
 .jump[aria-expanded="true"] .ico{transform:rotate(-90deg)}
@@ -620,7 +639,7 @@ header.top .srch-slot{margin-left:auto}
 .fav-list{list-style:none;margin:0;padding:0}
 .fav-list li + li{border-top:1px solid var(--line)}
 .fav-list li{display:flex;align-items:center;gap:4px}
-.fav-list .go{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;text-align:left;cursor:pointer;padding:6px 0}
+.fav-list .go{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;text-align:left;cursor:pointer;padding:8px 0}
 
 
 
@@ -632,7 +651,7 @@ header.top .srch-slot{margin-left:auto}
 .hold > *{position:relative}
 .hold.del{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;padding:0}
 .hold.reset{align-self:flex-start;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--bg);font-weight:700;font-size:0.875rem}
-.toast{position:fixed;left:50%;bottom:calc(20px + var(--tabbar-h) + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(calc(var(--vw) * 100) - 24px);padding:8px 8px 8px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;transform:translate(-50%,240px);visibility:hidden;transition:transform .4s var(--spring),visibility 0s .4s}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--tabbar-h) + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(calc(var(--vw) * 100) - 24px);padding:8px 8px 8px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;transform:translate(-50%,240px);visibility:hidden;transition:transform .4s var(--spring),visibility 0s .4s}
 .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .4s var(--spring)}
 .toast button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 18%,transparent);font-weight:700;cursor:pointer}
 /* Petite description au survol */
@@ -659,12 +678,12 @@ header.top .srch-slot{margin-left:auto}
   header.top .srch input{opacity:1}
   header.top .srch .pop{position:fixed;left:272px;right:auto;top:16px;width:400px;max-height:calc(calc(var(--vh) * 100) - 32px);transform-origin:0 100px}
   header.top nav.tabs{order:2;flex-direction:column;align-items:stretch;gap:2px;padding:0;border:0;border-radius:18px;background:none;box-shadow:none}
-  nav.tabs button{justify-content:flex-start;min-height:44px;padding:8px 14px;border-radius:16px;text-align:left}
+  nav.tabs button{justify-content:flex-start;min-height:44px;padding:8px 16px;border-radius:16px;text-align:left}
   .ind{left:0;right:0;top:0;bottom:auto;border-radius:16px}
-  .side-courses{order:3;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:14px}
-  .side-courses h2{font-family:var(--f-body);font-size:0.875rem;color:var(--muted);padding-left:14px}
+  .side-courses{order:3;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+  .side-courses h2{font-family:var(--f-body);font-size:0.875rem;color:var(--muted);padding-left:16px}
   .side-courses ul{list-style:none;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px}
-  .side-courses li > *{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:6px 8px;border:0;border-radius:14px;background:none;text-align:left;font-size:1rem;line-height:1.25}
+  .side-courses li > *{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:8px 8px;border:0;border-radius:14px;background:none;text-align:left;font-size:1rem;line-height:1.25}
   .side-courses button{cursor:pointer}
   .side-courses button:hover{background:var(--accent-soft)}
   .side-courses button:focus-visible{outline-offset:-3px}
@@ -673,7 +692,7 @@ header.top .srch-slot{margin-left:auto}
   .side-courses .n .ico{width:16px;height:16px}
   .side-courses p{margin:0;color:var(--muted)}
   .side-courses p .n{background:none;border:1px dashed var(--line-strong);color:var(--muted)}
-  header.top #theme-btn{order:4;width:auto;height:44px;border:0;border-radius:14px;background:none;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:700}
+  header.top #theme-btn{order:4;width:auto;height:44px;border:0;border-radius:14px;background:none;display:flex;align-items:center;gap:12px;padding:0 16px;font-weight:700}
   header.top #theme-btn::after{content:"Apparence"}
   header.top #theme-btn:hover{background:var(--accent-soft)}
 }
@@ -716,24 +735,24 @@ html{scroll-padding:80px 0 112px}
 .field{gap:8px}
 .recipes{gap:16px}
 .recipe{padding:20px;gap:12px}
-.callout{padding:8px 0 8px 18px}
+.callout{padding:8px 0 8px 16px}
 .grille{gap:12px} .bar-box{padding:14px 8px}
 .arp-list{gap:8px} .arp-list li{padding:12px 16px}
 .scale-pick{gap:8px}
 .lesson ul.todo{gap:4px}
-.todo label{gap:14px;padding-block:12px}
+.todo label{gap:16px;padding-block:12px}
 .todo + .hold.reset{margin-top:12px}
 .player{gap:28px;padding-bottom:128px}
 .player-top{margin:-24px -20px 0}
 .player .intro{padding-top:20px}
 .player .intro h2{margin-bottom:16px}
 .player .intro p{line-height:1.6}
-.player .intro p.sound-tip{margin-top:24px;padding:14px 18px}
+.player .intro p.sound-tip{margin-top:24px;padding:16px 16px}
 .toc{margin-top:32px;gap:12px}
-.toc button{padding:16px 18px;gap:16px}
+.toc button{padding:16px 16px;gap:16px}
 .toc-t{gap:4px}
 .player-nav-in{gap:12px}
-.sheet-in{padding:24px 24px calc(20px + env(safe-area-inset-bottom));gap:10px}
+.sheet-in{padding:24px 24px calc(20px + env(safe-area-inset-bottom));gap:12px}
 .sheet-text{margin-bottom:12px}
 .home{gap:36px}
 .path-list > li{gap:16px;padding-bottom:28px}
@@ -741,15 +760,15 @@ html{scroll-padding:80px 0 112px}
 .path-now{padding:24px;gap:20px}
 .path-now .work{padding-top:16px;min-height:52px}
 .home-card{padding:24px;gap:16px}
-.fav-list .go{min-height:60px;padding-block:10px}
+.fav-list .go{min-height:60px;padding-block:12px}
 .lex-page,#lex-list{gap:28px}
 .lex-side{gap:24px}
-.lex-words{gap:12px 10px}
-.lex-def{padding:24px;gap:18px}
+.lex-words{gap:12px 12px}
+.lex-def{padding:24px;gap:16px}
 .lex-def p{line-height:1.6}
-.lex-def-end{margin-top:6px}
+.lex-def-end{margin-top:8px}
 #lex-cards{gap:20px} .lex-actions{gap:12px} .lex-end{gap:20px}
-.pop{padding:10px} .pop button.item{padding-block:10px}
+.pop{padding:12px} .pop button.item{padding-block:12px}
 /* La pratique dans une carte blanche : on lit sur le fond, on joue dans la carte */
 .pratique{display:flex;flex-direction:column;gap:24px;min-width:0;padding:24px;border-radius:var(--r-lg);background:var(--sheen);box-shadow:var(--shine)}
 .pratique .ex-title{font-family:var(--f-display);font-weight:700;font-size:1.125rem;display:flex;align-items:center;gap:12px}
@@ -760,11 +779,11 @@ html{scroll-padding:80px 0 112px}
 @media (max-width:600px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){
   .play-row .btn{flex:1 1 auto;min-height:52px}
   #clavier .card{padding-inline:12px}
-  .wrap{padding-inline:18px;gap:24px}
-  .player-top{margin:-24px -18px 0;padding-inline:18px}
+  .wrap{padding-inline:16px;gap:24px}
+  .player-top{margin:-24px -16px 0;padding-inline:16px}
   .card,.home-card,.path-now{padding:20px}
   /* Le clavier va presque jusqu'aux bords de la carte : les touches gardent leur largeur */
-  .exercise,.pratique{padding:20px 18px} .exercise .kb,.pratique .kb{margin-inline:-12px}
+  .exercise,.pratique{padding:20px 16px} .exercise .kb,.pratique .kb{margin-inline:-12px}
   .pratique .grille,.pratique .arp-notes{margin-inline:-6px;gap:8px}
 }
 @media (min-width:1000px){
@@ -773,11 +792,11 @@ html{scroll-padding:80px 0 112px}
   .home{gap:40px}
   header.top{gap:20px;padding:20px 16px}
   header.top nav.tabs{gap:4px}
-  .side-courses{padding-top:20px;gap:10px} .side-courses ul{gap:6px} .side-courses li > *{padding-block:8px}
+  .side-courses{padding-top:20px;gap:12px} .side-courses ul{gap:8px} .side-courses li > *{padding-block:8px}
 }
 /* Ordinateur : le bouton « Étape suivante » a une taille de bouton, et l'exercice tient à l'écran avec son clavier */
 @media (min-width:1024px){
-  .player-nav{padding-block:10px} .player-nav-in{justify-content:space-between} .player-nav .btn.big{flex:0 0 280px}
+  .player-nav{padding-block:12px} .player-nav-in{justify-content:space-between} .player-nav .btn.big{flex:0 0 280px}
   .player .lesson.split{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
   .player .lesson.split .l-practice{gap:24px} .pratique{gap:16px;padding:20px}
   .setup .play-row{flex:0 0 auto}
@@ -872,7 +891,7 @@ nav.tabs button[aria-selected="true"]{color:var(--verre-texte)}
   .l-tete{grid-area:tete} .player .lesson.split .l-practice{grid-area:jouer} .player .lesson.split .l-text{grid-area:detail}
 }
 /* « Jouer sur mon piano » tient sur une ligne au téléphone */
-@media (max-width:600px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){.play-row{gap:8px;flex-wrap:nowrap}.play-row .btn{padding-inline:14px;font-size:.9375rem;white-space:nowrap}.play-row .btn.primary{flex:1}}
+@media (max-width:600px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){.play-row{gap:8px;flex-wrap:nowrap}.play-row .btn{padding-inline:16px;font-size:.9375rem;white-space:nowrap}.play-row .btn.primary{flex:1}}
 @media (max-width:350px), (orientation:landscape) and (max-height:500px) and (min-width:560px) and (pointer:coarse){.play-row{flex-wrap:wrap}.play-row .btn{flex:1 1 auto}}
 @media (prefers-reduced-transparency:reduce){
   .card,.exercise,.recipe,.home-card,.toc button,.bar-box,nav.tabs,.pop,.player-nav{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -991,12 +1010,12 @@ nav.tabs button[aria-selected="true"]{color:var(--verre-texte)}
 :root[data-theme="light"]{--lum-a:rgba(176,146,255,.62);--lum-b:rgba(150,160,255,.62)}
 .hero-t{padding:0 4px;margin-bottom:28px}
 .hero-t small{display:block;font-size:.9375rem;color:var(--ink)}
-.hero-t h2{font-size:clamp(2.125rem,10.6vw,3.5rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin-top:10px;color:var(--ink);text-wrap:balance}
+.hero-t h2{font-size:clamp(2.125rem,10.6vw,3.5rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin-top:12px;color:var(--ink);text-wrap:balance}
 .home-hello h2{font-size:1.375rem;letter-spacing:-.02em}
 .path-list{gap:0}
 .path-list > li,.path-list > li:last-child{padding:0;border-top:1px solid var(--line)} .path-list > li:first-child{border-top:0}
 .path-list > li::before{display:none}
-.path-list .path-row,.path-list > li > p{min-height:64px;padding:10px 0;margin:0;display:flex;align-items:center}
+.path-list .path-row,.path-list > li > p{min-height:64px;padding:12px 0;margin:0;display:flex;align-items:center}
 @media (min-width:700px){.hero{padding-top:32px} .hero-t{margin-bottom:36px} .hero .path-now{padding:28px}}
 /* Téléphone couché : rien ne doit changer, les tailles restent celles du téléphone debout */
 html.couche .hero{padding-top:16px} html.couche .hero-t{margin-bottom:28px} html.couche .hero .path-now{padding:20px}
@@ -1071,7 +1090,7 @@ html.couche .hero{padding-top:clamp(8px,(100vw - 560px) * .28,76px)}
 html.couche .hero-t h2{font-size:clamp(2.375rem,12.4vh,4rem)}
 .hero-t small{color:var(--ink)}
 .st{display:flex;gap:5px} .st b{flex:1;height:3px;border-radius:3px;background:var(--line-strong)} .st b.x{background:var(--ink)}
-.hero .path-now .btn.primary{min-height:56px;padding:0 8px 0 22px}
+.hero .path-now .btn.primary{min-height:56px;padding:0 8px 0 24px}
 .hero .path-now .btn.primary .ico{width:40px;height:40px;padding:10px;box-sizing:border-box;border-radius:50%;background:rgba(255,255,255,.18);transition:transform .3s cubic-bezier(.3,.9,.3,1)}
 @media (hover:hover){.hero .path-now .btn.primary:hover .ico{transform:translateX(3px)}}
 .hero .path-now .work{border-top:0;padding:0 4px;min-height:44px;margin:-8px 0 -10px}
@@ -1100,7 +1119,7 @@ html.couche .hero-t h2{font-size:clamp(2.375rem,12.4vh,4rem)}
 /* ================= « Maintenant, sur ton piano » : ce qui ferme chaque étape ================= */
 .sur-piano{margin-top:8px}
 .sur-piano p{margin:0}
-.sur-piano .pret{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}
+.sur-piano .pret{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
 .sur-piano .pret .ico{width:20px;height:20px;flex:none;margin-top:3px;color:var(--good)}
 .gestes-accord{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
 .verif-accord{display:flex;flex-direction:column;gap:14px;padding:4px 0 8px 38px}
@@ -1152,6 +1171,183 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
 }
 /* Une longue liste défile : ses lignes ne s'écrasent jamais les unes sur les autres */
 .pop > *{flex:none}
+
+/* ================= Grand contrôle ================= */
+/* Consignes : en minuscules, une phrase en capitales se lit mal */
+.label{font-size:.9375rem;font-weight:600;text-transform:none;letter-spacing:0;line-height:1.4}
+/* « Pas de son ? » : seulement là où l'on vient chercher du son */
+.sound-bar{display:none}
+body:has(#clavier:not([hidden])) .sound-bar:not([hidden]){display:flex}
+/* Étape 1 : cinq choix courts, bien rangés */
+#c1-show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:420px} #c1-show .btn{padding-inline:4px;white-space:nowrap} #c1-show .btn[hidden]{display:none}
+/* La gamme : les huit notes sur une ligne, l'écart écrit entre deux notes */
+.scale-notes{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px 0;width:100%;max-width:560px}
+.scale-notes .ode-n{grid-row:1;min-width:0;padding-inline:0} .scale-notes .tt{grid-row:2;text-align:center;font-family:var(--f-body);font-size:.875rem;font-weight:600;color:var(--muted)}
+.scale-notes .tt.half{color:var(--ink);font-weight:800}
+@media (max-width:600px){.scale-notes .ode-n{min-width:0} .scale-notes .ode-n b{font-size:.9375rem} .scale-notes .ode-n small,.scale-notes .tt{font-size:.8125rem} .strip .gap .mot{display:none} .strip{flex-wrap:wrap}}
+@media (max-width:340px){.scale-notes .ode-n b{font-size:.8125rem}}
+/* Carte à retourner : le même verre que les autres cartes, plus de violet mat */
+.front{background:var(--sheen),var(--surface)}
+@media (max-width:600px){.flip-in{height:clamp(176px,calc(calc(var(--vh) * 100) - 540px),340px)}}
+/* Ordinateur : accueil, clavier, lexique, compte et bas de page partagent les mêmes bords */
+@media (min-width:1000px){
+  .home,#clavier:not([hidden]),.lex-page,.lex-page:has(#lex-list:not([hidden])),.compte:not(:has(.entree)),footer,.sound-bar{width:100%;max-width:800px;margin-inline:auto}
+}
+/* Ordinateur : les boutons d'étape restent sous le texte, jamais par-dessus le piano */
+@media (min-width:1024px){
+.player:has(.cours-set:not([hidden]) > .split:not([hidden])) .player-nav{right:auto;width:var(--col-texte,40%);padding-inline:var(--col-bord,20px) 0;background:none}
+  .player:has(.cours-set:not([hidden]) > .split:not([hidden])) .player-nav::before{content:"";position:absolute;inset:-24px 0 0;z-index:-1;background:linear-gradient(to top,var(--bg) 30%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 85%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 85%,transparent)}
+  .player:has(.cours-set:not([hidden]) > .split:not([hidden])) .player-nav-in{margin:0;max-width:none;justify-content:flex-start} .player:has(.cours-set:not([hidden]) > .split:not([hidden])) .player-nav .btn.big{flex:0 1 260px}
+}
+
+/* ================= Main posée sur les touches ================= */
+#kb-c2{overflow:visible;padding-bottom:0;margin-bottom:calc(var(--sous-main,28%) - 80px)}
+#kb-c2 .kb-inner{--kh:212px;min-width:0} #kb-c2 .key.black{height:56%}
+#kb-c2 .key.white{justify-content:flex-start;padding:calc(var(--kh)*.585) 0 0} #kb-c2 .key .fing{display:none}
+#kb-c2 .key.white.mark{background:linear-gradient(#cbbaff,#dfd5ff);color:#2b1a6b}
+.main-posee .peau{stroke-linecap:round}
+@media (min-width:601px){#kb-c2{margin-bottom:148px} #kb-c2 .key.black{height:52%} #kb-c2 .key.white{padding-top:calc(var(--kh)*.54)} #kb-c2 .kb-inner{--kh:280px;max-width:calc(var(--n)*44px)} .main-posee{top:64%!important}}
+.main-posee{position:absolute;top:70%;height:auto;overflow:visible;z-index:3;pointer-events:none;transition:opacity .2s} .main-posee[hidden]{display:none}
+.main-posee .peau{fill:url(#peau);stroke:url(#bord-main);stroke-width:1.8;stroke-linejoin:round}
+.main-posee .doigt{transform-box:fill-box;transform-origin:center;transition:transform .16s cubic-bezier(.3,1.35,.5,1)}
+.main-posee .doigt circle{fill:none} .main-posee .doigt text{font:800 19px var(--f-body);fill:#2b1a6b;text-anchor:middle}
+#kb-c2:has(.key[data-midi="48"].down) .doigt[data-m="48"],#kb-c2:has(.key[data-midi="50"].down) .doigt[data-m="50"],#kb-c2:has(.key[data-midi="52"].down) .doigt[data-m="52"],#kb-c2:has(.key[data-midi="53"].down) .doigt[data-m="53"],#kb-c2:has(.key[data-midi="55"].down) .doigt[data-m="55"],#kb-c2:has(.key[data-midi="60"].down) .doigt[data-m="60"],#kb-c2:has(.key[data-midi="62"].down) .doigt[data-m="62"],#kb-c2:has(.key[data-midi="64"].down) .doigt[data-m="64"],#kb-c2:has(.key[data-midi="65"].down) .doigt[data-m="65"],#kb-c2:has(.key[data-midi="67"].down) .doigt[data-m="67"]{transform:scale(1.25)}
+#kb-c2:has(.key[data-midi="48"].down) .doigt[data-m="48"] circle,#kb-c2:has(.key[data-midi="50"].down) .doigt[data-m="50"] circle,#kb-c2:has(.key[data-midi="52"].down) .doigt[data-m="52"] circle,#kb-c2:has(.key[data-midi="53"].down) .doigt[data-m="53"] circle,#kb-c2:has(.key[data-midi="55"].down) .doigt[data-m="55"] circle,#kb-c2:has(.key[data-midi="60"].down) .doigt[data-m="60"] circle,#kb-c2:has(.key[data-midi="62"].down) .doigt[data-m="62"] circle,#kb-c2:has(.key[data-midi="64"].down) .doigt[data-m="64"] circle,#kb-c2:has(.key[data-midi="65"].down) .doigt[data-m="65"] circle,#kb-c2:has(.key[data-midi="67"].down) .doigt[data-m="67"] circle{fill:#3b2590} #kb-c2:has(.key[data-midi="48"].down) .doigt[data-m="48"] text,#kb-c2:has(.key[data-midi="50"].down) .doigt[data-m="50"] text,#kb-c2:has(.key[data-midi="52"].down) .doigt[data-m="52"] text,#kb-c2:has(.key[data-midi="53"].down) .doigt[data-m="53"] text,#kb-c2:has(.key[data-midi="55"].down) .doigt[data-m="55"] text,#kb-c2:has(.key[data-midi="60"].down) .doigt[data-m="60"] text,#kb-c2:has(.key[data-midi="62"].down) .doigt[data-m="62"] text,#kb-c2:has(.key[data-midi="64"].down) .doigt[data-m="64"] text,#kb-c2:has(.key[data-midi="65"].down) .doigt[data-m="65"] text,#kb-c2:has(.key[data-midi="67"].down) .doigt[data-m="67"] text{fill:#fff}
+/* ================= Téléphone : réglages repliés ================= */
+.regler{display:none}
+@media (max-width:600px){
+  body:not(.playing) .pratique.repliable{flex-flow:row wrap;align-items:center;gap:16px 8px}
+  body:not(.playing) .repliable > *{flex:0 0 100%;min-width:0;order:9}
+  body:not(.playing) .repliable > .ex-title{display:none}
+  body:not(.playing) .repliable > .consigne{order:0}
+  body:not(.playing) .repliable :is(.commandes,.commandes .row,.play-row){display:contents}
+  body:not(.playing) .repliable > .regler{display:inline-flex;align-items:center;gap:4px;order:1;flex:0 1 auto;padding-inline:12px 8px;font-size:.875rem;white-space:nowrap;overflow:hidden;max-width:calc(100% - 152px)}
+  body:not(.playing) .repliable:has(.play-row) > .regler{max-width:calc(100% - 178px)}
+  .regler span{overflow:hidden;text-overflow:ellipsis} .regler .ico{flex:none;width:16px;height:16px;transform:rotate(90deg);transition:transform .2s} .regler[aria-expanded="true"] .ico{transform:rotate(-90deg)}
+  body:not(.playing) .repliable .btn.primary{order:2;flex:1 1 0;padding-inline:8px;font-size:.9375rem;white-space:nowrap}
+  body:not(.playing) .repliable .option{order:3;flex:0 1 auto} body:not(.playing) .repliable:not(.ouvert) .option{display:none}
+  body:not(.playing) .repliable :is(.tempo,.scale-pick,.play-row .btn).option{flex:1 0 100%}
+  body:not(.playing) .repliable > .kb{order:4;flex-basis:calc(100% + 24px)}
+  @media (max-width:350px){body:not(.playing) .pratique.repliable > .regler{max-width:none!important}}
+  /* Étape 1 et accords : le piano d'abord, les boutons juste dessous */
+  .pratique > #kb-c1{order:-1}
+  .pratique:has(> #kb-c3) > .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;width:100%} #c3-play{padding-inline:16px}
+  body:not(.playing) .repliable .apres{order:5;flex:0 1 auto!important}
+  .pratique .row:has(> #c3m-play){display:flex;flex-wrap:nowrap;gap:8px;width:100%} #c3m-play,#c3m-compare{flex:1 1 auto;padding-inline:8px;font-size:.9375rem;white-space:nowrap}
+}
+
+body:has(#compte:not([hidden])) #sound-bar{display:none}
+/* Page de connexion : une colonne centrée, deux façons d'entrer */
+.entree{display:flex;flex-direction:column;gap:24px;max-width:360px;width:100%;margin:0 auto;padding:clamp(24px,9vh,96px) 0 24px}
+.entree h2{text-align:center;text-wrap:balance}
+.entree .choix{display:flex;flex-direction:column;gap:12px}
+.entree > .muted{text-align:center}
+.entree .form-msg{text-align:center} .entree .form-msg:empty{display:none}
+.via{min-height:52px;width:100%;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:12px;font:700 1.0625rem/1.2 var(--f-body);cursor:pointer}
+.via.google{border:0;padding:0 20px;transition:transform .2s ease-out}
+.via.google:active{transform:scale(.98)}
+.via svg{width:20px;height:20px;flex:none}
+.via.google{background:#fff;color:#1f1f1f;box-shadow:inset 0 0 0 1px #747775}
+:root[data-theme="dark"] .via.google{box-shadow:none}
+.via:disabled{opacity:.6;cursor:default}
+.via:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.entree form{gap:16px}
+.entree .f input{min-height:52px;border-radius:14px}
+.entree .big{width:100%;min-height:52px;justify-content:center}
+.entree .suite{display:flex;flex-direction:column;align-items:center}
+.entree .link-btn{text-align:center;text-decoration:none}
+.entree .link-btn:hover{text-decoration:underline}
+
+/* Menu latéral : étapes en accordéon, et rail d'icônes quand il est réduit */
+.menu-btn{display:none}
+@media (min-width:1000px){
+  .side-courses{padding-top:16px;gap:8px} .side-courses ul{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent} .side-courses li.ouvrable{position:relative}
+  .side-courses li.ouvrable{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center}
+  .side-courses li.ouvrable > .plus{width:36px;padding:0;justify-content:center;color:var(--muted)}
+  .plus .ico{width:18px;height:18px;transition:transform .22s ease-out} .ouvert > .plus .ico{transform:rotate(90deg)}
+  .side-courses li > .etapes{grid-column:1/-1;display:grid;grid-template-rows:0fr;min-height:0;padding:0;visibility:hidden;transition:grid-template-rows .24s cubic-bezier(.3,.9,.3,1),visibility .24s}
+  .side-courses li.ouvert > .etapes{grid-template-rows:1fr;visibility:visible}
+  .etapes ol{list-style:none;margin:0;padding:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .side-courses .etapes li > button{min-height:44px;gap:12px;padding:8px 8px 8px 12px;font-size:.9375rem;color:var(--muted)}
+  .side-courses .etapes li > button:hover{color:var(--ink)}
+  .etapes .e{width:20px;flex:none;display:grid;place-items:center;font-weight:700;font-size:.875rem} .etapes .e.vue{color:var(--good)} .etapes .e .ico{width:18px;height:18px}
+  header.top{gap:16px;transition:width .24s cubic-bezier(.3,.9,.3,1)}
+  .menu-btn{order:5;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;margin-top:-8px;border:0;border-radius:14px;background:none;color:var(--muted);font:700 1rem/1.2 var(--f-body);text-align:left;cursor:pointer;white-space:nowrap}
+  .menu-btn:hover{background:var(--accent-soft);color:var(--ink)}
+  .rail body:not(.in-player){padding-left:108px}
+  header.top.mince{width:76px;overflow:clip}
+  header.top.mince .brand{width:29px;margin-left:8px;overflow:clip} .mince .wordmark{width:max-content}
+  .mince nav.tabs button,.mince .menu-btn,header.top.mince #theme-btn{padding-inline:12px;gap:0}
+  .mince nav.tabs button span,.mince .menu-btn span,.mince .side-courses .nom,.mince .side-courses h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header.top.mince #theme-btn::after{content:none}
+  .mince .side-courses li.ouvrable{grid-template-columns:44px}
+  .mince .side-courses li > .plus,.mince .side-courses li > .etapes{display:none}
+  .mince .srch input,.mince #find-x{visibility:hidden}
+}
+.compte > .card + h2{margin-top:16px} .eleves .ligne b{white-space:nowrap} .eleves .ligne > span{min-width:0} .eleves li{padding:24px} @media (max-width:600px){.eleves li{padding:20px}}
+
+/* Écran de connexion : rien d'autre que le logo et les façons d'entrer, sur un seul axe. Le menu revient une fois connecté */
+body:has(#compte:not([hidden]) .entree){padding-left:0!important;padding-right:0!important;padding-bottom:0!important}
+body:has(#compte:not([hidden]) .entree) :is(nav.tabs,.side-courses,.head-btns,.sound-bar,footer){display:none!important}
+body:has(#compte:not([hidden]) .entree) .wrap{display:flex;flex-direction:column;justify-content:flex-start;gap:40px;min-height:100vh;min-height:100svh;max-width:none;margin:0;padding:max(32px,env(safe-area-inset-top),14vh) 20px max(32px,env(safe-area-inset-bottom));box-sizing:border-box}
+body:has(#compte:not([hidden]) .entree) header.top,body:has(#compte:not([hidden]) .entree) header.top.mince{position:static;display:flex;flex-direction:row;justify-content:center;width:auto;height:auto;margin:0;padding:0;border:0;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible;transition:none}
+body:has(#compte:not([hidden]) .entree) header.top .brand,body:has(#compte:not([hidden]) .entree) header.top.mince .brand{flex:none;width:auto;margin:0;padding:0;overflow:visible}
+body:has(#compte:not([hidden]) .entree) :is(main,#compte,.compte){margin:0;padding:0;max-width:none;width:100%}
+body:has(#compte:not([hidden]) .entree) .entree{padding:0}
+
+.f .ligne{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.f [data-robuste]{margin:-12px 0;padding:12px 0;min-height:44px;font-size:.9375rem;white-space:nowrap;text-decoration:none}
+#c-mdp[data-vu]{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+.link-btn.discret{display:inline-flex;align-items:center;color:var(--muted);font-weight:400}
+footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset:3px}
+
+/* ================= Verre cristal : presque transparent, la lumière est sur les bords ================= */
+:root[data-theme="dark"]{
+  --sheen:linear-gradient(168deg,rgba(255,255,255,.34),rgba(255,255,255,.03) 38%,rgba(255,255,255,.02) 66%,rgba(214,196,255,.24));
+  --shine:inset 0 1px .5px rgba(255,255,255,.95),inset 1px 0 .5px rgba(255,255,255,.3),inset 0 -1px .5px rgba(214,192,255,.7),inset 0 0 10px rgba(200,175,255,.22);
+  --g-corps:linear-gradient(168deg,rgba(255,255,255,.17),rgba(255,255,255,.02) 26%,rgba(255,255,255,.01) 72%,rgba(190,160,255,.16)),rgba(10,6,22,.24);
+  --g-lisere:inset 0 1px .5px rgba(255,255,255,.85),inset 1px 0 .5px rgba(255,255,255,.22),inset 0 -1px .5px rgba(214,192,255,.55),inset 0 0 24px rgba(180,150,255,.12);
+  --g-flou:blur(7px) saturate(2) brightness(1.25); --v-flou:blur(8px) saturate(1.9) brightness(.75);
+  --verre-violet:linear-gradient(168deg,rgba(255,255,255,.42),rgba(255,255,255,0) 40%,rgba(230,212,255,.26)),rgba(103,58,232,.8);
+  --verre-violet-bord:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(235,220,255,.9),inset 0 0 14px rgba(215,190,255,.4),0 14px 30px -14px rgba(120,75,255,.9);
+  --verre-clair:linear-gradient(168deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 42%,rgba(222,204,255,.36));
+  --verre-clair-bord:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(225,206,255,.85),inset 0 0 10px rgba(220,200,255,.3);
+}
+:root[data-theme="light"]{
+  --sheen:linear-gradient(168deg,rgba(255,255,255,.95),rgba(255,255,255,.3) 40%,rgba(255,255,255,.25) 66%,rgba(226,212,255,.75));
+  --shine:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(122,82,226,.6),inset 0 0 0 .5px rgba(90,58,185,.34),inset 0 0 10px rgba(150,112,245,.2),0 8px 18px -12px rgba(70,38,160,.5);
+  --g-corps:linear-gradient(168deg,rgba(255,255,255,.85),rgba(255,255,255,.16) 28%,rgba(255,255,255,.12) 72%,rgba(228,214,255,.55)),rgba(252,250,255,.3);
+  --g-lisere:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(122,82,226,.5),inset 0 0 0 .5px rgba(90,58,185,.28),inset 0 0 24px rgba(160,125,245,.16);
+  --g-flou:blur(7px) saturate(1.8); --v-flou:blur(8px) saturate(1.7);
+  --verre-violet:linear-gradient(168deg,rgba(255,255,255,.4),rgba(255,255,255,0) 40%,rgba(225,205,255,.24)),rgba(88,44,206,.88);
+  --verre-violet-bord:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(230,212,255,.9),inset 0 0 14px rgba(210,185,255,.4),0 14px 26px -14px rgba(80,42,190,.8);
+  --verre-clair:linear-gradient(168deg,#fff,rgba(214,196,255,.62) 48%,rgba(236,226,255,.95));
+  --verre-clair-bord:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(104,62,215,.8),inset 0 0 0 .5px rgba(90,58,185,.42),inset 0 0 10px rgba(160,122,250,.3);
+}
+/* Les mots du lexique n'ont pas de flou : ils sont nombreux et le fond bouge, le téléphone chaufferait pour rien */
+:root :is(.btn:not(.primary),.seg,.theme-btn,.icon-btn,.jump,.srch-in),:root .player-nav .btn:not(.primary),:root .player-nav .btn.primary.calme{-webkit-backdrop-filter:var(--v-flou);backdrop-filter:var(--v-flou)}
+/* Ces deux-là passent au-dessus du texte qui défile : un peu plus de fond et de flou pour rester lisibles */
+:root[data-theme="dark"] .player-nav .btn.primary.calme{background:var(--verre-clair),rgba(16,10,34,.55)}
+:root[data-theme="light"] .player-nav .btn.primary.calme{background:var(--verre-clair),rgba(250,247,255,.6)}
+:root .player-nav .btn:is(.calme,:not(.primary)){-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8)}
+:root[data-theme="dark"] .player-nav .btn:is(.calme,:not(.primary)){-webkit-backdrop-filter:blur(16px) saturate(1.8) brightness(.5);backdrop-filter:blur(16px) saturate(1.8) brightness(.5)}
+@media (max-width:999px){
+  :root[data-theme="dark"] nav.tabs::before{background-color:rgba(12,8,26,.45);-webkit-backdrop-filter:blur(20px) saturate(1.8) brightness(.42);backdrop-filter:blur(20px) saturate(1.8) brightness(.42)}
+  :root[data-theme="light"] nav.tabs::before{background-color:rgba(250,247,255,.5)}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root nav.tabs::before,:root .player-nav .btn.primary.calme{background:var(--surface)!important}
+  :root :is(.btn,.seg,.theme-btn,.icon-btn,.jump,.srch-in),:root .player-nav .btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* ================= Mes élèves : même verre que les autres cartes ================= */
+:root .eleves li{background:var(--g-corps);box-shadow:var(--g-lisere);border-color:transparent;border-radius:22px;-webkit-backdrop-filter:var(--g-flou);backdrop-filter:var(--g-flou)}
+:root .eleves select{background:var(--sheen);box-shadow:var(--shine);border-color:transparent;border-radius:22px;padding:8px 40px 8px 16px;-webkit-appearance:none;appearance:none}
+:root[data-theme="dark"] .eleves select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 12px,var(--sheen)}
+:root[data-theme="light"] .eleves select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231b1430' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 12px,var(--sheen)}
+.eleves select option{background:var(--surface);color:var(--ink)}
+@media (prefers-reduced-transparency:reduce){:root .eleves :is(li,select){background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -1163,6 +1359,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-1.8a6 6 0 0 1-5-2.7L7 19c-.3-.5-1.4-2.3-3.3-5.5a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.3L8 13"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -1172,6 +1369,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"/></symbol>
   <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
@@ -1191,11 +1389,15 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
       <button role="tab" id="tab-lexique" aria-controls="lexique" data-tab="lexique"><svg class="ico" aria-hidden="true"><use href="#i-words"/></svg><span>Lexique</span></button>
     </nav>
     <nav class="side-courses" aria-labelledby="side-t"><h2 id="side-t">Mes cours</h2><ul id="side-list"></ul></nav>
-    <div class="srch-slot"><div class="srch" id="srch" role="search">
+    <div class="head-btns">
+      <button type="button" class="theme-btn" id="account-btn" aria-label="Mon compte"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="dot" hidden></span></button>
+      <div class="srch-slot"><div class="srch" id="srch" role="search">
       <div class="srch-in"><button type="button" id="find-btn" aria-label="Chercher dans mes cours" aria-expanded="false" aria-controls="find-res"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button><input id="find-q" type="search" placeholder="Chercher" aria-label="Chercher dans mes cours" autocomplete="off" enterkeyhint="search" tabindex="-1"><button type="button" id="find-x" aria-label="Effacer ou fermer la recherche"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
       <div class="pop" id="find-res" aria-live="polite"></div>
     </div></div>
     <button type="button" class="theme-btn" id="theme-btn"></button>
+    <button type="button" class="menu-btn" id="menu-btn"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span></span></button>
+    </div>
   </header>
   <div class="sound-tip sound-bar" id="sound-bar"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><p><b>Pas de son&nbsp;?</b> Désactive le mode silencieux et monte le volume.</p><button type="button" class="close-tip" id="sound-close" aria-label="Fermer ce message">×</button></div>
 
@@ -1206,6 +1408,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
       <div class="hero" id="hero"></div>
       <div class="home-hello"><h2>Mon parcours</h2><p id="home-sub"></p></div>
       <ol class="path-list" id="course-list"></ol>
+      <p class="home-compte" id="home-compte" hidden>Tu as un compte&nbsp;? <button type="button" class="link-btn">Connecte-toi pour ouvrir tes cours</button></p>
     </div>
 
     <!-- Lecteur de cours : une étape par écran -->
@@ -1242,14 +1445,14 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
         <div class="stack">
           <span class="label">Montrer sur le clavier</span>
           <div class="row" id="c1-show">
-            <button type="button" class="btn small" data-show="g2">Groupes de 2 noires</button>
-            <button type="button" class="btn small" data-show="g3">Groupes de 3 noires</button>
-            <button type="button" class="btn small" data-show="do">Tous les Do</button>
-            <button type="button" class="btn small" data-show="fa">Tous les Fa</button>
-            <button type="button" class="btn small" data-show="all">Le nom de chaque touche</button>
+            <button type="button" class="btn small" data-show="g2">2 noires</button>
+            <button type="button" class="btn small" data-show="g3">3 noires</button>
+            <button type="button" class="btn small" data-show="do">Les Do</button>
+            <button type="button" class="btn small" data-show="fa">Les Fa</button>
+            <button type="button" class="btn small" data-show="all">Les noms</button>
             <button type="button" class="btn small" data-show="none">Effacer</button>
           </div>
-          <p class="note-muted" id="c1-caption">Clique sur une touche pour l'entendre.</p>
+          <p class="note-muted" id="c1-caption">Appuie sur une touche pour l'entendre.</p>
         </div>
       </div>
       <div id="kb-c1" class="kb-mid"></div>
@@ -1267,7 +1470,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
             <button type="button" data-v="11" aria-pressed="false">Si</button>
           </div>
         </div>
-        <div class="ex-msg" id="c1-msg" aria-live="polite">Choisis une note, puis clique sur toutes les touches qui portent ce nom.</div>
+        <div class="ex-msg" id="c1-msg" aria-live="polite">Choisis une note, puis appuie sur toutes les touches qui portent ce nom.</div>
       </div>
       <div class="exercise more sur-piano">
         <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
@@ -1286,10 +1489,6 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
           </div>
           <p class="callout">Bonne posture&nbsp;: assis au milieu du clavier, avant-bras à hauteur des touches, poignets souples, <b>doigts arrondis</b> comme si la main tenait une balle. On joue avec le bout du doigt.</p>
         </div>
-        <div class="stack stack-sm">
-          <svg class="hands" id="hands" viewBox="0 0 520 250" role="group" aria-label="Les deux mains, doigts numérotés"></svg>
-          <p class="note-muted center">Mains posées sur le clavier, vues de dessus. Clique sur un doigt.</p>
-        </div>
       </div>
       <div class="stack">
         <h4 class="h4">La position de Do</h4>
@@ -1297,14 +1496,16 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
         <b>Main gauche</b>&nbsp;: l'auriculaire (5) se pose sur le premier Do que tu trouves en partant du Do central vers la gauche, puis 4 Ré, 3 Mi, 2 Fa, et le pouce (1) sur Sol.</p>
         <div class="row">
           <div class="seg" id="c2-hand" role="group" aria-label="Main">
-            <button type="button" data-v="rh" aria-pressed="true">Main droite</button>
-            <button type="button" data-v="lh" aria-pressed="false">Main gauche</button>
+            <button type="button" data-v="rh" aria-pressed="true">Droite</button>
+            <button type="button" data-v="lh" aria-pressed="false">Gauche</button>
             <button type="button" data-v="both" aria-pressed="false">Les deux</button>
           </div>
-          <button type="button" class="btn primary" id="c2-play">Écouter Do Ré Mi Fa Sol</button>
         </div>
       </div>
       <div id="kb-c2" class="kb-mid"></div>
+      <div class="row">
+        <button type="button" class="btn primary" id="c2-play">Écouter Do Ré Mi Fa Sol</button>
+      </div>
       <div class="exercise more sur-piano">
         <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
         <p>Main droite en position de Do&nbsp;: joue Do Ré Mi Fa Sol lentement, puis reviens jusqu'à Do. Fais pareil avec la main gauche.</p>
@@ -1322,7 +1523,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
       </div>
       <p class="callout"><b>Attention&nbsp;: on ne compte pas la touche de départ.</b> «&nbsp;+ 4 touches&nbsp;», c'est avancer de 4 touches. Depuis Do&nbsp;: Do♯ (1), Ré (2), Ré♯ (3), <b>Mi (4)</b>. Puis depuis Mi&nbsp;: Fa (1), Fa♯ (2), <b>Sol (3)</b>. Do, Mi, Sol&nbsp;: voilà l'accord de Do majeur.</p>
       <div class="row between">
-        <span class="label">Clique sur une touche pour choisir la fondamentale</span>
+        <span class="label">Appuie sur une touche pour choisir la fondamentale</span>
         <button type="button" class="btn primary" id="c3-play">Écouter</button>
       </div>
       <div id="kb-c3" class="kb-mid"></div>
@@ -1337,7 +1538,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
           <button type="button" class="btn" id="c3a-next">Accord suivant</button>
           <button type="button" class="btn wide" id="c3a-names">Afficher le nom des touches</button>
         </div>
-        <div class="ex-msg" id="c3a-msg" aria-live="polite">Clique sur trois touches pour former l'accord, puis appuie sur Vérifier.</div>
+        <div class="ex-msg" id="c3a-msg" aria-live="polite">Choisis trois touches pour former l'accord, puis appuie sur Vérifier.</div>
       </div>
       <h4 class="h4">Jouer les trois notes ensemble</h4>
       <ol class="gestes-accord">
@@ -1363,7 +1564,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
       </div>
       <p class="callout">Entre Do majeur (Do, Mi, Sol) et Do mineur (Do, Mi♭, Sol), <b>seule la note du milieu change</b>&nbsp;: elle descend d'une touche, vers la gauche. Mi♭ est la même touche que Ré♯, vue à l'étape 3&nbsp;: dans Do mineur, on l'appelle Mi♭. Appuie sur «&nbsp;Comparer&nbsp;» pour entendre la différence.</p>
       <div class="row between">
-        <span class="label">Clique sur une touche pour choisir la fondamentale</span>
+        <span class="label">Appuie sur une touche pour choisir la fondamentale</span>
         <div class="row">
           <button type="button" class="btn" id="c3m-play">Écouter</button>
           <button type="button" class="btn primary" id="c3m-compare">Comparer avec le majeur</button>
@@ -1385,24 +1586,24 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
           <button type="button" class="btn" id="c3-next">Accord suivant</button>
           <button type="button" class="btn wide" id="c3-names">Afficher le nom des touches</button>
         </div>
-        <div class="ex-msg" id="c3-msg" aria-live="polite">Clique sur trois touches pour former l'accord, puis appuie sur Vérifier.</div>
+        <div class="ex-msg" id="c3-msg" aria-live="polite">Choisis trois touches pour former l'accord, puis appuie sur Vérifier.</div>
       </div>
       <details class="exercise more">
-        <summary>Pour aller plus loin&nbsp;: les tons et les demi-tons</summary>
-        <p>Compter «&nbsp;4 touches&nbsp;» ou «&nbsp;3 touches&nbsp;» est la façon la plus simple de construire un accord. En théorie musicale, on dit la même chose avec les <b>tons</b> et les <b>demi-tons</b>.</p>
+        <summary>Pour aller plus loin&nbsp;: les tons et les <span class="nb">demi-tons</span></summary>
+        <p>Compter «&nbsp;4 touches&nbsp;» ou «&nbsp;3 touches&nbsp;» est la façon la plus simple de construire un accord. En théorie musicale, on dit la même chose avec les <b>tons</b> et les <b><span class="nb">demi-tons</span></b>.</p>
         <ul>
-          <li><b>1 demi-ton</b>&nbsp;: on passe d'une touche à la touche juste à côté, blanche ou noire. Compter 1 touche, c'est avancer d'un demi-ton.</li>
-          <li><b>1 ton</b> = 2 demi-tons. Par exemple, de Do à Ré, il y a 1 ton, car on passe par la touche noire entre les deux.</li>
-          <li>Entre <b>Mi et Fa</b> et entre <b>Si et Do</b>, il n'y a pas de touche noire&nbsp;: ces touches blanches ne sont séparées que d'un demi-ton.</li>
+          <li><b>1 <span class="nb">demi-ton</span></b>&nbsp;: on passe d'une touche à la touche juste à côté, blanche ou noire. Compter 1 touche, c'est avancer d'un <span class="nb">demi-ton</span>.</li>
+          <li><b>1 ton</b> = 2 <span class="nb">demi-tons</span>. Par exemple, de Do à Ré, il y a 1 ton, car on passe par la touche noire entre les deux.</li>
+          <li>Entre <b>Mi et Fa</b> et entre <b>Si et Do</b>, il n'y a pas de touche noire&nbsp;: ces touches blanches ne sont séparées que d'un <span class="nb">demi-ton</span>.</li>
         </ul>
         <div class="recipes">
           <div class="recipe">
             <h4>Accord majeur</h4>
-            <p>+ 4 touches = 4 demi-tons = <b>2 tons</b><br>+ 3 touches = 3 demi-tons = <b>1 ton et demi</b></p>
+            <p>+ 4 touches = 4 <span class="nb">demi-tons</span> = <b>2 tons</b><br>+ 3 touches = 3 <span class="nb">demi-tons</span> = <b>1 ton et demi</b></p>
           </div>
           <div class="recipe">
             <h4>Accord mineur</h4>
-            <p>+ 3 touches = 3 demi-tons = <b>1 ton et demi</b><br>+ 4 touches = 4 demi-tons = <b>2 tons</b></p>
+            <p>+ 3 touches = 3 <span class="nb">demi-tons</span> = <b>1 ton et demi</b><br>+ 4 touches = 4 <span class="nb">demi-tons</span> = <b>2 tons</b></p>
           </div>
         </div>
       </details>
@@ -1420,7 +1621,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
           <h4>À retenir</h4>
           <ul>
             <li><b>Do</b> est juste à gauche des 2 touches noires. <b>Fa</b> est juste à gauche des 3 touches noires.</li>
-            <li><b>♯ dièse</b>&nbsp;: la touche juste à droite. <b>♭ bémol</b>&nbsp;: la touche juste à gauche.</li>
+            <li><b>♯&nbsp;dièse</b>&nbsp;: la touche juste à droite. <b>♭&nbsp;bémol</b>&nbsp;: la touche juste à gauche.</li>
             <li>Les doigts&nbsp;: pouce 1, index 2, majeur 3, annulaire 4, auriculaire 5.</li>
             <li><b>Accord majeur</b> = fondamentale + 4 touches + 3 touches.</li>
             <li><b>Accord mineur</b> = fondamentale + 3 touches + 4 touches.</li>
@@ -1446,522 +1647,17 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
                 <div id="kb-c4v" class="kb-small" hidden></div>
               </div></li>
           </ul>
-          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée sur cet appareil.</p>
+          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée.</p>
         </div>
       </div>
     </article>
     </div>
 
-    <!-- COURS 2 : LES ARPÈGES ET LES GAMMES -->
-    <div class="cours-set" id="cours-2" data-cours="2" data-titre="Les arpèges et les gammes" hidden>
-    <div class="panel-head intro">
-      <div>
-        <h2>Deuxième cours&nbsp;: les arpèges et les gammes</h2>
-        <p>Trois étapes&nbsp;: jouer un accord en arpège, enchaîner Do – Sol – La m – Fa avec les deux mains, puis retrouver les tons et les demi-tons dans une gamme. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
-        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre&nbsp;: le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
-      </div>
-    </div>
+    <div class="cours-set" id="cours-2" data-cours="2" hidden></div>
 
-    <article class="card lesson" id="a1" data-phrase="Un arpège, c'est un accord joué note par note&nbsp;: Do – Mi – Sol – Mi – Do.">
-      <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>L'arpège&nbsp;: un accord note par note</h3></div>
-      <p>Au premier cours, tu jouais les trois notes d'un accord <b>ensemble</b>. Dans un <b>arpège</b>, on joue les mêmes notes <b>l'une après l'autre</b>. C'est toujours le même accord, mais le son devient plus doux et plus fluide.</p>
-      <ul>
-        <li><b>On monte</b>&nbsp;: <b>Do – Mi – Sol</b>.</li>
-        <li><b>On redescend</b>&nbsp;: <b>Mi – Do</b>.</li>
-        <li><b>Doigts de la main droite</b>&nbsp;: 1 – 3 – 5 – 3 – 1 (pouce, majeur, auriculaire). La main ne bouge pas&nbsp;: elle reste posée comme pour l'accord.</li>
-      </ul>
-      <p class="callout">Ça marche sur <b>tous les accords</b>, majeurs et mineurs. Clique sur une touche pour choisir la fondamentale, puis écoute l'arpège.</p>
-      <div class="row"><span class="label">Clique sur une touche pour choisir la fondamentale</span></div>
-      <div class="row">
-        <div class="seg" id="a1-type" role="group" aria-label="Majeur ou mineur">
-          <button type="button" data-v="M" aria-pressed="true">Majeur</button>
-          <button type="button" data-v="m" aria-pressed="false">Mineur</button>
-        </div>
-      </div>
-      <div class="row">
-        <button type="button" class="btn primary" id="a1-play">Écouter l'arpège</button>
-        <span class="note-muted" id="a1-title" aria-live="polite"></span>
-      </div>
-      <div class="strip arp-notes" id="a1-notes"></div>
-      <div id="kb-a1" class="kb-mid"></div>
-      <div class="exercise more sur-piano">
-        <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
-        <p>Main droite, joue l'arpège de Do&nbsp;: Do – Mi – Sol – Mi – Do, doigts 1 – 3 – 5 – 3 – 1. Garde la main posée et laisse le même temps entre les notes.</p>
-        <p class="pret"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Passe à la suite quand tu le joues cinq fois de suite sans erreur.</span></p>
-      </div>
-    </article>
+    <div class="cours-set" id="cours-3" data-cours="3" hidden></div>
 
-    <article class="card lesson" id="a2" data-phrase="Joue chaque accord deux fois en arpège&nbsp;: d'abord la main droite seule, puis avec la basse à la main gauche.">
-      <div class="lesson-head"><span class="step-tag">Étape 2</span><h3>Ton exercice&nbsp;: <span class="nb">Do – Sol – La m – Fa</span></h3></div>
-      <p>Chaque accord se joue <b>deux fois</b> en arpège, puis on passe au suivant. Après Fa, on recommence depuis Do. Cette suite de 4 accords s'appelle une <b>grille</b>.</p>
-      <p>Le site fait entendre des clics réguliers&nbsp;: c'est la <b>pulsation</b>. Chaque clic est un <b>temps</b>, et tu joues <b>une note par clic</b>. Le <b>tempo</b>, c'est la vitesse&nbsp;: à 50, il y a 50 clics par minute.</p>
-      <ul>
-        <li><b>Main gauche</b>&nbsp;: avant chaque arpège, elle joue la <b>basse</b>, c'est-à-dire la fondamentale de l'accord, <b>seule, sur un temps</b>, avec le doigt 5. Elle la tient pendant l'arpège.</li>
-        <li><b>Main droite</b>&nbsp;: au temps suivant, l'arpège en montant puis en descendant. On fait tout cela deux fois&nbsp;: basse, arpège, basse, arpège.</li>
-      </ul>
-      <ul class="arp-list">
-        <li><b>Do</b><span>Do – Mi – Sol – Mi – Do</span></li>
-        <li><b>Sol</b><span>Sol – Si – Ré – Si – Sol</span></li>
-        <li><b>La m</b><span>La – Do – Mi – Do – La</span></li>
-        <li><b>Fa</b><span>Fa – La – Do – La – Fa</span></li>
-      </ul>
-      <p class="callout">Commence lentement, à 50. Accélère seulement quand tu enchaînes les 4 accords sans t'arrêter. Pendant les deux dernières notes d'un accord, pense déjà au suivant.</p>
-      <p><b>Jouer sur mon piano</b>&nbsp;: tu n'entends que les clics, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b>&nbsp;: le site joue l'exercice pour que tu entendes le résultat.</p>
-      <div class="row between setup">
-        <div class="seg" id="a2-hands" role="group" aria-label="Mains">
-          <button type="button" data-v="1" aria-pressed="true">Main droite seule</button>
-          <button type="button" data-v="2" aria-pressed="false">Les deux mains</button>
-        </div>
-        <div class="row">
-          <div class="tempo"><span class="label" aria-hidden="true">Tempo</span><div class="seg" id="a2-tempo" role="group" aria-label="Tempo">
-            <button type="button" data-v="50" aria-pressed="true">50</button>
-            <button type="button" data-v="60" aria-pressed="false">60</button>
-            <button type="button" data-v="70" aria-pressed="false">70</button>
-            <button type="button" data-v="80" aria-pressed="false">80</button>
-          </div></div>
-          <div class="play-row"><button type="button" class="btn" id="a2-listen">Écouter</button>
-          <button type="button" class="btn primary" id="a2-play">Jouer sur mon piano</button></div>
-        </div>
-      </div>
-      <div class="row"><span class="bigcount" id="a2-count" aria-hidden="true"></span><span class="note-muted" id="a2-cap" aria-live="polite">Appuie sur «&nbsp;Jouer sur mon piano&nbsp;»&nbsp;: 4 clics pour te préparer, puis c'est parti. Un accord te résiste&nbsp;? Touche-le ci-dessous pour le répéter en boucle.</span></div>
-      <div class="grille" id="a2-grille"></div>
-      <div class="strip arp-notes" id="a2-notes"></div>
-      <div id="kb-a2" class="kb-mid kb-fit"></div>
-      <h4 class="h4">Déplacer la main droite</h4>
-      <ol class="gestes-accord">
-        <li><b>Do</b>&nbsp;: pose le pouce sur le Do central.</li>
-        <li><b>Sol</b>&nbsp;: déplace le pouce de 3 touches blanches vers la gauche.</li>
-        <li><b>La m</b>&nbsp;: 1 touche blanche vers la droite.</li>
-        <li><b>Fa</b>&nbsp;: 2 touches blanches vers la gauche.</li>
-        <li><b>Retour à Do</b>&nbsp;: 4 touches blanches vers la droite.</li>
-      </ol>
-      <p>La main garde la même forme, doigts 1 – 3 – 5&nbsp;: c'est tout le bras qui se déplace. À la main gauche, le doigt 5 joue la même note que ton pouce droit, 7 touches blanches plus à gauche.</p>
-      <div class="exercise more sur-piano">
-        <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
-        <p>Joue la grille à la main droite seule, avec «&nbsp;Jouer sur mon piano&nbsp;» à 50. Quand elle est facile, choisis «&nbsp;Les deux mains&nbsp;».</p>
-        <p class="pret"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Passe à la suite quand tu joues la grille entière trois fois sans t'arrêter, main droite seule. La main gauche se travaille ensuite, dans les devoirs.</span></p>
-      </div>
-    </article>
-
-    <article class="card lesson" id="a3" data-phrase="Deux touches voisines&nbsp;: un demi-ton. Une touche entre les deux&nbsp;: un ton.">
-      <div class="lesson-head"><span class="step-tag">Étape 3</span><h3>Les tons et les <span class="nb">demi-tons</span> dans une gamme</h3></div>
-      <p>Un <b>demi-ton</b>, c'est l'écart entre deux touches voisines, blanches ou noires. Un <b>ton</b>, c'est 2 demi-tons.</p>
-      <ul>
-        <li>Entre Do et Ré, il y a une touche, Do♯&nbsp;: c'est un <b>ton</b>.</li>
-        <li>Entre <b>Mi et Fa</b>, et entre <b>Si et Do</b>, il n'y a aucune touche, ni blanche ni noire&nbsp;: c'est un <b>demi-ton</b>.</li>
-        <li>Entre Ré♯ et Fa, il y a une touche blanche, Mi&nbsp;: c'est aussi un <b>ton</b>.</li>
-      </ul>
-      <p>Une <b>gamme</b>, ce sont les notes rangées dans l'ordre, d'une note jusqu'à la même note une octave plus haut. Toutes les gammes majeures suivent la même formule&nbsp;:</p>
-      <div class="formula"><span class="n">ton</span><span class="n">ton</span><span class="n">½</span><span class="n">ton</span><span class="n">ton</span><span class="n">ton</span><span class="n">½</span></div>
-      <p class="note-muted">En comptant les touches comme pour les accords&nbsp;: +2 +2 +1 +2 +2 +2 +1.</p>
-      <p class="callout">La gamme de Do majeur, ce sont toutes les touches blanches de Do à Do&nbsp;: les deux demi-tons tombent pile sur Mi – Fa et Si – Do. Sur une autre note, la formule fait apparaître des touches noires. Écoute les 12 gammes majeures&nbsp;: elles ont toutes la même couleur, seule la hauteur change.</p>
-      <div class="row">
-        <span class="label">Choisis une gamme majeure et écoute-la</span>
-        <div class="scale-pick" id="a3-start" role="group" aria-label="Note de départ de la gamme">
-          <button type="button" data-v="60" data-l="0" aria-pressed="true">Do</button>
-          <button type="button" data-v="61" data-l="1" aria-pressed="false">Ré♭</button>
-          <button type="button" data-v="62" data-l="1" aria-pressed="false">Ré</button>
-          <button type="button" data-v="63" data-l="2" aria-pressed="false">Mi♭</button>
-          <button type="button" data-v="64" data-l="2" aria-pressed="false">Mi</button>
-          <button type="button" data-v="65" data-l="3" aria-pressed="false">Fa</button>
-          <button type="button" data-v="66" data-l="3" aria-pressed="false">Fa♯</button>
-          <button type="button" data-v="67" data-l="4" aria-pressed="false">Sol</button>
-          <button type="button" data-v="68" data-l="5" aria-pressed="false">La♭</button>
-          <button type="button" data-v="69" data-l="5" aria-pressed="false">La</button>
-          <button type="button" data-v="70" data-l="6" aria-pressed="false">Si♭</button>
-          <button type="button" data-v="71" data-l="6" aria-pressed="false">Si</button>
-        </div>
-        <button type="button" class="btn primary" id="a3-play">Écouter la gamme</button>
-      </div>
-      <div class="strip scale-notes" id="a3-scale"></div>
-      <div class="row" id="a3-note" hidden><span class="note-muted">Mi♯ est la même touche que Fa. Dans cette gamme, on l'appelle Mi♯ pour utiliser chaque nom de note une seule fois.</span></div>
-      <div id="kb-a3" class="kb-mid"></div>
-      <div class="exercise">
-        <span class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>À toi de jouer&nbsp;: ton ou demi-ton&nbsp;?</span>
-        <p id="a3-q" style="font-size:18px"></p>
-        <div id="kb-a3q" class="kb-small"></div>
-        <div class="row ex-actions">
-          <button type="button" class="btn" id="a3-ton">Un ton</button>
-          <button type="button" class="btn" id="a3-demi">Un demi-ton</button>
-          <button type="button" class="btn" id="a3-next">Question suivante</button>
-        </div>
-        <div class="ex-msg" id="a3-msg" aria-live="polite">Regarde les deux touches sur le clavier&nbsp;: y a-t-il une touche entre elles&nbsp;? Quand ta réponse est juste, la question suivante arrive toute seule.</div>
-      </div>
-      <h4 class="h4">Jouer la gamme de Do, main droite</h4>
-      <ol class="gestes-accord">
-        <li>Do, Ré, Mi avec les doigts 1, 2, 3.</li>
-        <li>Le pouce passe <b>sous</b> le doigt 3 et joue Fa.</li>
-        <li>Sol, La, Si, Do avec les doigts 2, 3, 4, 5.</li>
-        <li>Pour redescendre&nbsp;: 5, 4, 3, 2, 1 jusqu'à Fa. Le doigt 3 passe <b>par-dessus</b> le pouce et joue Mi, puis 2 et 1.</li>
-      </ol>
-      <div class="exercise more sur-piano">
-        <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
-        <p>Main droite, joue la gamme de Do en montant, lentement&nbsp;: 1 – 2 – 3, le pouce passe, 1 – 2 – 3 – 4 – 5. Puis redescends.</p>
-        <p class="pret"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Passe à la suite quand tu montes et redescends trois fois de suite sans te tromper de doigt.</span></p>
-      </div>
-    </article>
-
-    <article class="card lesson" id="a4">
-      <div class="lesson-head"><span class="step-tag">Pour finir</span><h3>À retenir et à travailler</h3></div>
-      <div class="recipes">
-        <div class="recipe">
-          <h4>À retenir</h4>
-          <ul>
-            <li>Un <b>arpège</b>, ce sont les notes d'un accord jouées l'une après l'autre.</li>
-            <li>Arpège de Do&nbsp;: <b>Do – Mi – Sol</b> en montant, <b>Mi – Do</b> en redescendant. Doigts 1 – 3 – 5 – 3 – 1.</li>
-            <li>La main gauche joue la <b>basse</b>, la fondamentale de l'accord, un temps avant chaque arpège, et la tient.</li>
-            <li><b>Demi-ton</b> = touche voisine, blanche ou noire. <b>Ton</b> = 2 demi-tons.</li>
-            <li>Gamme majeure&nbsp;: ton, ton, demi-ton, ton, ton, ton, demi-ton (+2 +2 +1 +2 +2 +2 +1).</li>
-            <li>Gamme de Do, main droite&nbsp;: 1 – 2 – 3, le pouce passe dessous, 1 – 2 – 3 – 4 – 5.</li>
-          </ul>
-        </div>
-        <div class="recipe">
-          <h4>À travailler avant le prochain cours</h4>
-          <ul class="todo">
-            <li><label><input type="checkbox" id="c2atodo1"><span>Chaque jour, à ton piano&nbsp;: l'arpège de Do à la main droite, en montant et en descendant, 5 fois de suite sans erreur.</span></label></li>
-            <li><label><input type="checkbox" id="c2atodo2"><span>Do – Sol – La m – Fa en arpèges, main droite seule, avec «&nbsp;Jouer sur mon piano&nbsp;» à 50.</span></label></li>
-            <li><label><input type="checkbox" id="c2atodo3"><span>Le même exercice avec la basse à la main gauche.</span></label></li>
-            <li><label><input type="checkbox" id="c2atodo4"><span>Quand tu joues la grille entière 3 fois sans t'arrêter, passe à 60.</span></label></li>
-            <li><label><input type="checkbox" id="c2atodo5"><span>Joue la gamme de Do à la main droite, avec les bons doigts, en disant à voix haute «&nbsp;ton&nbsp;» ou «&nbsp;demi-ton&nbsp;» entre chaque note.</span></label></li>
-          </ul>
-          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée sur cet appareil.</p>
-        </div>
-      </div>
-    </article>
-    </div>
-
-    <!-- COURS 3 : LE 1ER RENVERSEMENT -->
-    <div class="cours-set" id="cours-3" data-cours="3" data-titre="Le 1er renversement" hidden>
-    <div class="panel-head intro">
-      <div>
-        <h2>Troisième cours&nbsp;: le 1er renversement</h2>
-        <p>Deux étapes&nbsp;: comprendre ce qu'est un renversement, puis reprendre ton exercice Do – Sol – La m – Fa en 1er renversement. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
-        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre&nbsp;: le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
-      </div>
-    </div>
-
-    <article class="card lesson" id="b1" data-phrase="Prends la note du bas et monte-la d'une octave&nbsp;: c'est le 1er renversement.">
-      <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>Un accord, plusieurs positions</h3></div>
-      <p>On peut jouer les notes d'un accord dans un autre ordre&nbsp;: ce sont toujours les mêmes notes, et c'est toujours le même accord. On appelle ça un <b>renversement</b>.</p>
-      <p>À quoi ça sert&nbsp;? Au cours 4, les renversements te serviront à passer d'un accord à l'autre presque sans bouger la main.</p>
-      <ul>
-        <li><b>Position fondamentale</b>&nbsp;: la fondamentale est en bas. <b>Do – Mi – Sol</b>, comme au cours 2.</li>
-        <li><b>1er renversement</b>&nbsp;: la fondamentale passe en haut, une octave plus haut. Do – Mi – Sol devient <b>Mi – Sol – Do</b>.</li>
-        <li><b>Doigts de la main droite</b> pour le 1er renversement&nbsp;: 1 – 2 – 5 (pouce, index, auriculaire). L'écart est plus grand en haut, entre Sol et Do&nbsp;: le doigt 2 joue la note du milieu, et le 5 va chercher la note du haut.</li>
-        <li><b>Le nom ne change pas</b>&nbsp;: il vient de la fondamentale, pas de la note du bas. La – Do – Mi devient Do – Mi – La, et c'est toujours La mineur.</li>
-      </ul>
-      <p class="callout">Le truc&nbsp;: pars de l'accord en position fondamentale, puis monte seulement la note du bas d'une octave&nbsp;: va à la touche suivante du même nom, vers la droite. La basse à la main gauche ne change pas&nbsp;: c'est toujours la fondamentale.</p>
-      <div class="row"><span class="label">Clique sur une touche pour choisir la fondamentale</span></div>
-      <div class="row">
-        <div class="seg" id="b1-type" role="group" aria-label="Majeur ou mineur">
-          <button type="button" data-v="M" aria-pressed="true">Majeur</button>
-          <button type="button" data-v="m" aria-pressed="false">Mineur</button>
-        </div>
-        <div class="seg" id="b1-pos" role="group" aria-label="Position de l'accord">
-          <button type="button" data-v="0" aria-pressed="true">Fondamentale</button>
-          <button type="button" data-v="1" aria-pressed="false">1er renversement</button>
-        </div>
-      </div>
-      <div class="row">
-        <button type="button" class="btn primary" id="b1-play">Écouter l'arpège</button>
-        <button type="button" class="btn" id="b1-compare" aria-label="Comparer la position fondamentale et le 1er renversement">Comparer</button>
-        <span class="note-muted" id="b1-title" aria-live="polite"></span>
-      </div>
-      <div class="strip arp-notes" id="b1-notes"></div>
-      <div id="kb-b1" class="kb-mid"></div>
-      <div class="exercise">
-        <span class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>À toi de jouer&nbsp;: le 1er renversement</span>
-        <p id="b1x-ex-q" class="ex-q" aria-live="polite"></p>
-        <div id="kb-b1xex" class="kb-small"></div>
-        <div class="row ex-actions">
-          <button type="button" class="btn primary" id="b1x-check">Vérifier</button>
-          <button type="button" class="btn" id="b1x-sol">Voir la solution</button>
-          <button type="button" class="btn" id="b1x-next">Accord suivant</button>
-          <button type="button" class="btn wide" id="b1x-names">Afficher le nom des touches</button>
-        </div>
-        <div class="ex-msg" id="b1x-msg" aria-live="polite">Clique sur trois touches pour former l'accord, puis appuie sur Vérifier.</div>
-      </div>
-      <div class="exercise more sur-piano">
-        <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
-        <p>Main droite, joue Do – Mi – Sol ensemble, doigts 1 – 3 – 5. Puis joue Mi – Sol – Do ensemble, doigts 1 – 2 – 5.</p>
-        <p class="pret"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Passe à la suite quand tu vas de l'un à l'autre cinq fois sans t'arrêter.</span></p>
-      </div>
-    </article>
-
-    <article class="card lesson" id="b2" data-phrase="Le même exercice qu'au cours 2, avec la main droite en 1er renversement.">
-      <div class="lesson-head"><span class="step-tag">Étape 2</span><h3>Ton exercice en 1er renversement</h3></div>
-      <p>Le même exercice qu'au cours 2, mais la main droite joue chaque accord en <b>1er renversement</b>. La main gauche ne change pas&nbsp;: une basse avant chaque arpège, aux mêmes touches qu'avant, et tu la tiens.</p>
-      <ul class="arp-list">
-        <li><b>Do</b><span>Mi – Sol – Do – Sol – Mi</span></li>
-        <li><b>Sol</b><span>Si – Ré – Sol – Ré – Si</span></li>
-        <li><b>La m</b><span>Do – Mi – La – Mi – Do</span></li>
-        <li><b>Fa</b><span>La – Do – Fa – Do – La</span></li>
-      </ul>
-      <p class="callout">Doigts&nbsp;: 1 – 2 – 5 – 2 – 1. Commence à 50. Si tu hésites, révise d'abord l'exercice du cours 2 en position fondamentale.</p>
-      <p><b>Jouer sur mon piano</b>&nbsp;: tu n'entends que les clics, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b>&nbsp;: le site joue l'exercice pour que tu entendes le résultat.</p>
-      <div class="row between setup">
-        <div class="seg" id="b2-hands" role="group" aria-label="Mains">
-          <button type="button" data-v="1" aria-pressed="true">Main droite seule</button>
-          <button type="button" data-v="2" aria-pressed="false">Les deux mains</button>
-        </div>
-        <div class="row">
-          <div class="tempo"><span class="label" aria-hidden="true">Tempo</span><div class="seg" id="b2-tempo" role="group" aria-label="Tempo">
-            <button type="button" data-v="50" aria-pressed="true">50</button>
-            <button type="button" data-v="60" aria-pressed="false">60</button>
-            <button type="button" data-v="70" aria-pressed="false">70</button>
-            <button type="button" data-v="80" aria-pressed="false">80</button>
-          </div></div>
-          <div class="play-row"><button type="button" class="btn" id="b2-listen">Écouter</button>
-          <button type="button" class="btn primary" id="b2-play">Jouer sur mon piano</button></div>
-        </div>
-      </div>
-      <div class="row"><span class="bigcount" id="b2-count" aria-hidden="true"></span><span class="note-muted" id="b2-cap" aria-live="polite">Appuie sur «&nbsp;Jouer sur mon piano&nbsp;»&nbsp;: 4 clics pour te préparer, puis c'est parti. Un accord te résiste&nbsp;? Touche-le ci-dessous pour le répéter en boucle.</span></div>
-      <div class="grille" id="b2-grille"></div>
-      <div class="strip arp-notes" id="b2-notes"></div>
-      <div id="kb-b2" class="kb-mid kb-fit"></div>
-      <h4 class="h4">Déplacer la main droite</h4>
-      <ol class="gestes-accord">
-        <li><b>Do</b>&nbsp;: pose le pouce sur Mi, 2 touches blanches à droite du Do central.</li>
-        <li><b>Sol</b>&nbsp;: déplace le pouce de 3 touches blanches vers la gauche, sur Si.</li>
-        <li><b>La m</b>&nbsp;: 1 touche blanche vers la droite, sur Do.</li>
-        <li><b>Fa</b>&nbsp;: 2 touches blanches vers la gauche, sur La.</li>
-        <li><b>Retour à Do</b>&nbsp;: 4 touches blanches vers la droite, sur Mi.</li>
-      </ol>
-      <p>Ce sont les mêmes déplacements qu'au cours 2. Seul le point de départ change.</p>
-      <div class="exercise more sur-piano">
-        <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
-        <p>Joue la grille en 1er renversement à la main droite seule, avec «&nbsp;Jouer sur mon piano&nbsp;» à 50. Quand elle est facile, choisis «&nbsp;Les deux mains&nbsp;».</p>
-        <p class="pret"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Passe à la suite quand tu joues la grille entière trois fois sans t'arrêter, main droite seule. La main gauche se travaille ensuite, dans les devoirs.</span></p>
-      </div>
-    </article>
-
-    <article class="card lesson" id="b3">
-      <div class="lesson-head"><span class="step-tag">Pour finir</span><h3>À retenir et à travailler</h3></div>
-      <div class="recipes">
-        <div class="recipe">
-          <h4>À retenir</h4>
-          <ul>
-            <li>Un <b>renversement</b>, ce sont les mêmes notes de l'accord dans un autre ordre.</li>
-            <li><b>1er renversement</b>&nbsp;: la fondamentale passe en haut. Do – Mi – Sol devient Mi – Sol – Do.</li>
-            <li>Doigts du 1er renversement, main droite&nbsp;: 1 – 2 – 5.</li>
-            <li>Le nom de l'accord vient de la fondamentale, pas de la note du bas.</li>
-            <li>La basse à la main gauche reste la fondamentale.</li>
-          </ul>
-        </div>
-        <div class="recipe">
-          <h4>À travailler avant le prochain cours</h4>
-          <ul class="todo">
-            <li><label><input type="checkbox" id="c3todo1"><span>Trouver le 1er renversement de Do, Sol, La m et Fa sur ton piano, et jouer les trois notes ensemble (on dit «&nbsp;accord plaqué&nbsp;»).</span></label>
-              <div class="verif-accord">
-                <p class="note-muted">Cherche d'abord sur ton piano, puis vérifie ici.</p>
-                <div class="row" id="b3-verif" role="group" aria-label="Voir et écouter un 1er renversement">
-                  <button type="button" class="btn" data-a="60M" aria-pressed="false">Do majeur</button>
-                  <button type="button" class="btn" data-a="67M" aria-pressed="false">Sol majeur</button>
-                  <button type="button" class="btn" data-a="69m" aria-pressed="false">La mineur</button>
-                  <button type="button" class="btn" data-a="65M" aria-pressed="false">Fa majeur</button>
-                </div>
-                <div id="kb-b3v" class="kb-small" hidden></div>
-              </div></li>
-            <li><label><input type="checkbox" id="c3todo2"><span>L'exercice en 1er renversement, main droite seule, avec «&nbsp;Jouer sur mon piano&nbsp;» à 50&nbsp;: la grille entière 3 fois sans t'arrêter.</span></label></li>
-            <li><label><input type="checkbox" id="c3todo3"><span>Le même exercice avec la basse à la main gauche, 3 fois sans t'arrêter.</span></label></li>
-            <li><label><input type="checkbox" id="c3todo4"><span>Réviser l'exercice du cours 2 en position fondamentale, une fois par jour.</span></label></li>
-          </ul>
-          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée sur cet appareil.</p>
-        </div>
-      </div>
-    </article>
-    </div>
-
-    <!-- COURS 4 : LE 2E RENVERSEMENT -->
-    <div class="cours-set" id="cours-4" data-cours="4" data-titre="Le 2e renversement" hidden>
-    <div class="panel-head intro">
-      <div>
-        <h2>Quatrième cours&nbsp;: le 2e renversement</h2>
-        <p>Trois étapes&nbsp;: le 2e renversement, ton exercice dans cette position, puis enchaîner les accords sans sauter grâce aux renversements. À la fin, tu trouveras ce qu'il faut retenir et travailler.</p>
-        <p class="sound-tip sound-tip-top"><b>Installe-toi à ton piano.</b> Pose ton téléphone ou ton ordinateur sur le pupitre&nbsp;: le site donne la pulsation et t'allume ce qu'il faut jouer, et toi, tu joues sur ton vrai piano.</p>
-      </div>
-    </div>
-
-    <article class="card lesson" id="d1" data-phrase="Pars du 1er renversement et monte encore la note du bas d'une octave.">
-      <div class="lesson-head"><span class="step-tag">Étape 1</span><h3>Le 2e renversement</h3></div>
-      <p>Tu connais la position fondamentale et le 1er renversement. Il reste une dernière position&nbsp;: le <b>2e renversement</b>.</p>
-      <ul>
-        <li>On repart du 1er renversement (Mi – Sol – Do) et on monte encore la note du bas d'une octave&nbsp;: <b>Sol – Do – Mi</b>.</li>
-        <li>Cette fois, la fondamentale est au milieu.</li>
-        <li><b>Doigts de la main droite</b>&nbsp;: 1 – 3 – 5 (pouce, majeur, auriculaire). L'écart est maintenant plus grand en bas, entre Sol et Do.</li>
-      </ul>
-      <p class="callout">Un accord de 3 notes a donc 3 positions&nbsp;: chaque note peut se retrouver en bas. La basse à la main gauche reste la fondamentale.</p>
-      <div class="row"><span class="label">Clique sur une touche pour choisir la fondamentale</span></div>
-      <div class="row">
-        <div class="seg" id="d1-type" role="group" aria-label="Majeur ou mineur">
-          <button type="button" data-v="M" aria-pressed="true">Majeur</button>
-          <button type="button" data-v="m" aria-pressed="false">Mineur</button>
-        </div>
-        <div class="seg" id="d1-pos" role="group" aria-label="Position de l'accord">
-          <button type="button" data-v="0" aria-pressed="true">Fondamentale</button>
-          <button type="button" data-v="1" aria-pressed="false">1er</button>
-          <button type="button" data-v="2" aria-pressed="false">2e</button>
-        </div>
-      </div>
-      <div class="row">
-        <button type="button" class="btn primary" id="d1-play">Écouter l'arpège</button>
-        <button type="button" class="btn" id="d1-compare" aria-label="Comparer les trois positions">Comparer</button>
-        <span class="note-muted" id="d1-title" aria-live="polite"></span>
-      </div>
-      <div class="strip arp-notes" id="d1-notes"></div>
-      <div id="kb-d1" class="kb-mid kb-fit"></div>
-      <div class="exercise">
-        <span class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>À toi de jouer&nbsp;: le 2e renversement</span>
-        <p id="d1x-ex-q" class="ex-q" aria-live="polite"></p>
-        <div id="kb-d1xex" class="kb-small kb-fit"></div>
-        <div class="row ex-actions">
-          <button type="button" class="btn primary" id="d1x-check">Vérifier</button>
-          <button type="button" class="btn" id="d1x-sol">Voir la solution</button>
-          <button type="button" class="btn" id="d1x-next">Accord suivant</button>
-          <button type="button" class="btn wide" id="d1x-names">Afficher le nom des touches</button>
-        </div>
-        <div class="ex-msg" id="d1x-msg" aria-live="polite">Clique sur trois touches pour former l'accord, puis appuie sur Vérifier.</div>
-      </div>
-      <div class="exercise more sur-piano">
-        <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
-        <p>Main droite, joue les trois positions de Do, les notes ensemble&nbsp;: Do – Mi – Sol (1 – 3 – 5), Mi – Sol – Do (1 – 2 – 5), Sol – Do – Mi (1 – 3 – 5). Puis redescends.</p>
-        <p class="pret"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Passe à la suite quand tu montes et redescends trois fois sans t'arrêter.</span></p>
-      </div>
-    </article>
-
-    <article class="card lesson" id="d2" data-phrase="Toujours le même exercice, avec la main droite en 2e renversement.">
-      <div class="lesson-head"><span class="step-tag">Étape 2</span><h3>Ton exercice en 2e renversement</h3></div>
-      <p>Toujours le même exercice, cette fois en <b>2e renversement</b>. La main gauche ne change pas&nbsp;: une basse avant chaque arpège, aux mêmes touches qu'avant, et tu la tiens.</p>
-      <ul class="arp-list">
-        <li><b>Do</b><span>Sol – Do – Mi – Do – Sol</span></li>
-        <li><b>Sol</b><span>Ré – Sol – Si – Sol – Ré</span></li>
-        <li><b>La m</b><span>Mi – La – Do – La – Mi</span></li>
-        <li><b>Fa</b><span>Do – Fa – La – Fa – Do</span></li>
-      </ul>
-      <p class="callout">Doigts&nbsp;: 1 – 3 – 5 – 3 – 1. Commence à 50.</p>
-      <p><b>Jouer sur mon piano</b>&nbsp;: tu n'entends que les clics, la note à jouer s'allume, et c'est toi qui joues. <b>Écouter</b>&nbsp;: le site joue l'exercice pour que tu entendes le résultat.</p>
-      <div class="row between setup">
-        <div class="seg" id="d2-hands" role="group" aria-label="Mains">
-          <button type="button" data-v="1" aria-pressed="true">Main droite seule</button>
-          <button type="button" data-v="2" aria-pressed="false">Les deux mains</button>
-        </div>
-        <div class="row">
-          <div class="tempo"><span class="label" aria-hidden="true">Tempo</span><div class="seg" id="d2-tempo" role="group" aria-label="Tempo">
-            <button type="button" data-v="50" aria-pressed="true">50</button>
-            <button type="button" data-v="60" aria-pressed="false">60</button>
-            <button type="button" data-v="70" aria-pressed="false">70</button>
-            <button type="button" data-v="80" aria-pressed="false">80</button>
-          </div></div>
-          <div class="play-row"><button type="button" class="btn" id="d2-listen">Écouter</button>
-          <button type="button" class="btn primary" id="d2-play">Jouer sur mon piano</button></div>
-        </div>
-      </div>
-      <div class="row"><span class="bigcount" id="d2-count" aria-hidden="true"></span><span class="note-muted" id="d2-cap" aria-live="polite">Appuie sur «&nbsp;Jouer sur mon piano&nbsp;»&nbsp;: 4 clics pour te préparer, puis c'est parti. Un accord te résiste&nbsp;? Touche-le ci-dessous pour le répéter en boucle.</span></div>
-      <div class="grille" id="d2-grille"></div>
-      <div class="strip arp-notes" id="d2-notes"></div>
-      <div id="kb-d2" class="kb-mid kb-fit"></div>
-      <h4 class="h4">Déplacer la main droite</h4>
-      <ol class="gestes-accord">
-        <li><b>Do</b>&nbsp;: pose le pouce sur Sol, 3 touches blanches à gauche du Do central.</li>
-        <li><b>Sol</b>&nbsp;: déplace le pouce de 4 touches blanches vers la droite, sur Ré.</li>
-        <li><b>La m</b>&nbsp;: 1 touche blanche vers la droite, sur Mi.</li>
-        <li><b>Fa</b>&nbsp;: 2 touches blanches vers la gauche, sur Do.</li>
-        <li><b>Retour à Do</b>&nbsp;: 3 touches blanches vers la gauche, sur Sol.</li>
-      </ol>
-      <p>Attention, de Do à Sol la main monte. Aux cours 2 et 3, elle descendait.</p>
-      <div class="exercise more sur-piano">
-        <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
-        <p>Joue la grille en 2e renversement à la main droite seule, avec «&nbsp;Jouer sur mon piano&nbsp;» à 50. Quand elle est facile, choisis «&nbsp;Les deux mains&nbsp;».</p>
-        <p class="pret"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Passe à la suite quand tu joues la grille entière trois fois sans t'arrêter, main droite seule.</span></p>
-      </div>
-    </article>
-
-    <article class="card lesson" id="d3" data-phrase="Passe d'un accord à l'autre en bougeant la main le moins possible.">
-      <div class="lesson-head"><span class="step-tag">Étape 3</span><h3>Enchaîner les accords sans sauter</h3></div>
-      <p>Jusqu'ici, ta main droite sautait d'un accord à l'autre. Avec les renversements, tu choisis pour chaque accord la position la plus proche du précédent&nbsp;: la main bouge à peine, et le son est plus lié.</p>
-      <p>Ici, plus d'arpèges&nbsp;: tu joues les trois notes de l'accord <b>ensemble</b>, et tu les tiens pendant 4 clics. Ces 4 temps s'appellent une <b>mesure</b>.</p>
-      <ul>
-        <li>Le principe&nbsp;: quand deux accords ont une note en commun, le doigt reste dessus. Les autres doigts vont à la touche la plus proche.</li>
-        <li><b>Do</b> (Do Mi Sol) → <b>Sol</b> en 1er renversement (Si Ré Sol) → <b>La m</b> en 1er renversement (Do Mi La) → <b>Fa</b> en 2e renversement (Do Fa La).</li>
-        <li>La main gauche joue toujours la basse&nbsp;: Do, Sol, La, Fa.</li>
-      </ul>
-      <p class="callout">Écoute les deux versions. «&nbsp;Qui saute&nbsp;» rejoue chaque accord en position fondamentale. «&nbsp;Renversements proches&nbsp;» enchaîne presque sans bouger la main.</p>
-      <div class="row between setup">
-        <div class="seg" id="d3-hands" role="group" aria-label="Mains">
-          <button type="button" data-v="1" aria-pressed="true">Main droite seule</button>
-          <button type="button" data-v="2" aria-pressed="false">Les deux mains</button>
-        </div>
-        <div class="seg" id="d3-mode" role="group" aria-label="Version">
-          <button type="button" data-v="proche" aria-pressed="true">Renversements proches</button>
-          <button type="button" data-v="saute" aria-pressed="false">Qui saute</button>
-        </div>
-        <div class="row">
-          <div class="tempo"><span class="label" aria-hidden="true">Tempo</span><div class="seg" id="d3-tempo" role="group" aria-label="Tempo">
-            <button type="button" data-v="50" aria-pressed="true">50</button>
-            <button type="button" data-v="60" aria-pressed="false">60</button>
-            <button type="button" data-v="70" aria-pressed="false">70</button>
-          </div></div>
-          <div class="play-row"><button type="button" class="btn" id="d3-listen">Écouter</button>
-          <button type="button" class="btn primary" id="d3-play">Jouer sur mon piano</button></div>
-        </div>
-      </div>
-      <div class="row"><span class="bigcount" id="d3-count" aria-hidden="true"></span><span class="note-muted" id="d3-cap" aria-live="polite">Joue l'accord au premier clic, puis tiens-le jusqu'au quatrième. À deux mains, la basse se joue en même temps que l'accord.</span></div>
-      <div class="grille" id="d3-grille"></div>
-      <div id="kb-d3" class="kb-mid kb-fit"></div>
-      <h4 class="h4">Quels doigts bougent</h4>
-      <ol class="gestes-accord">
-        <li><b>Do</b>&nbsp;: Do – Mi – Sol, doigts 1 – 3 – 5. Le pouce est sur le Do central.</li>
-        <li><b>Do vers Sol</b>&nbsp;: le 5 reste sur Sol. Le pouce descend sur Si, et le doigt 2 joue Ré.</li>
-        <li><b>Sol vers La m</b>&nbsp;: aucune note en commun. Toute la main monte d'une touche blanche&nbsp;: Do – Mi – La, doigts 1 – 2 – 5.</li>
-        <li><b>La m vers Fa</b>&nbsp;: Do et La restent. Seule la note du milieu change&nbsp;: Mi devient Fa, avec le doigt 3.</li>
-        <li><b>Fa vers Do</b>&nbsp;: le pouce reste sur Do. Le 3 descend sur Mi, et le 5 sur Sol.</li>
-      </ol>
-      <div class="exercise more sur-piano">
-        <h4 class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>Maintenant, sur ton piano</h4>
-        <p>Main droite seule, enchaîne Do, Sol, La m, Fa sans le site, lentement. Regarde quel doigt reste en place. Puis joue avec «&nbsp;Jouer sur mon piano&nbsp;» à 50.</p>
-        <p class="pret"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tu as réussi quand tu enchaînes la grille quatre fois sans t'arrêter et sans soulever les doigts qui restent en place.</span></p>
-      </div>
-    </article>
-
-    <article class="card lesson" id="d4">
-      <div class="lesson-head"><span class="step-tag">Pour finir</span><h3>À retenir et à travailler</h3></div>
-      <div class="recipes">
-        <div class="recipe">
-          <h4>À retenir</h4>
-          <ul>
-            <li><b>2e renversement</b>&nbsp;: Sol – Do – Mi. Doigts 1 – 3 – 5.</li>
-            <li>Un accord de 3 notes a 3 positions&nbsp;: fondamentale, 1er renversement, 2e renversement.</li>
-            <li>Pour enchaîner, on garde les notes communes, quand il y en a, et on bouge le moins possible.</li>
-            <li>La grille en renversements proches&nbsp;: Do Mi Sol → Si Ré Sol → Do Mi La → Do Fa La.</li>
-          </ul>
-        </div>
-        <div class="recipe">
-          <h4>À travailler avant le prochain cours</h4>
-          <ul class="todo">
-            <li><label><input type="checkbox" id="c4todo1"><span>Les 3 positions de Do, Sol, La m et Fa, en accord plaqué (les trois notes ensemble), en montant puis en descendant.</span></label>
-              <div class="verif-accord">
-                <p class="note-muted">Cherche d'abord sur ton piano, puis vérifie ici.</p>
-                <div class="seg" id="d4-pos" role="group" aria-label="Position de l'accord">
-                  <button type="button" data-v="0" aria-pressed="true">Fondamentale</button>
-                  <button type="button" data-v="1" aria-pressed="false">1er</button>
-                  <button type="button" data-v="2" aria-pressed="false">2e</button>
-                </div>
-                <div class="row" id="d4-verif" role="group" aria-label="Voir et écouter un accord">
-                  <button type="button" class="btn" data-a="60M" aria-pressed="false">Do majeur</button>
-                  <button type="button" class="btn" data-a="67M" aria-pressed="false">Sol majeur</button>
-                  <button type="button" class="btn" data-a="69m" aria-pressed="false">La mineur</button>
-                  <button type="button" class="btn" data-a="65M" aria-pressed="false">Fa majeur</button>
-                </div>
-                <div id="kb-d4v" class="kb-small kb-fit" hidden></div>
-              </div></li>
-            <li><label><input type="checkbox" id="c4todo2"><span>L'exercice en 2e renversement avec «&nbsp;Jouer sur mon piano&nbsp;» à 50&nbsp;: main droite seule d'abord, puis les deux mains, 3 fois sans t'arrêter.</span></label></li>
-            <li><label><input type="checkbox" id="c4todo3"><span>La grille en renversements proches, deux mains, 4 fois sans t'arrêter.</span></label></li>
-          </ul>
-          <p class="note-muted">Coche ce que tu as fait&nbsp;: ta liste reste enregistrée sur cet appareil.</p>
-        </div>
-      </div>
-    </article>
-    </div>
+    <div class="cours-set" id="cours-4" data-cours="4" hidden></div>
 
       <div class="stop-bar"><button type="button" class="btn primary" id="stop-play">Arrêter</button></div>
       <div class="player-nav">
@@ -1982,12 +1678,17 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
     </div>
   </div>
 
+  <!-- MON COMPTE : rempli par la partie « Comptes » du script -->
+  <section class="panel" id="compte" aria-label="Mon compte" hidden>
+    <div class="compte" id="compte-box" aria-live="polite"></div>
+  </section>
+
   <!-- CLAVIER -->
   <section class="panel" id="clavier" role="tabpanel" aria-labelledby="tab-clavier" hidden>
     <div class="panel-head">
       <div>
         <h2>Clavier</h2>
-        <p>Joue librement à la souris, au doigt ou avec le clavier de l'ordinateur. Le nom de chaque note jouée s'affiche en grand.</p>
+        <p>Joue librement. Le nom de la note s'affiche en grand.</p>
       </div>
       <div class="row">
         <div class="field"><span class="label">Noms des notes</span>
@@ -2067,33 +1768,7 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
         <div><dt>Fondamentale</dt><dd>La note de départ d’un accord, celle qui lui donne son nom. Dans «&nbsp;Fa majeur&nbsp;», c’est Fa.</dd></div>
         <div><dt>Accord majeur</dt><dd>Fondamentale + 4 touches + 3 touches. Son lumineux. Exemple&nbsp;: Do, Mi, Sol.</dd></div>
         <div><dt>Accord mineur</dt><dd>Fondamentale + 3 touches + 4 touches. Son plus sombre. Exemple&nbsp;: Do, Mi♭, Sol.</dd></div>
-        <div><dt>Demi-ton et ton</dt><dd>Un demi-ton, c’est l’écart entre deux touches voisines, blanches ou noires. Un ton = 2 demi-tons.</dd></div>
-      </dl>
-    </div>
-    <div class="lex-group" data-cours="2">
-      <h3>Cours 2 · Les arpèges et les gammes</h3>
-      <dl class="lex">
-        <div><dt>Arpège</dt><dd>Les notes d’un accord jouées l’une après l’autre, au lieu d’ensemble. Arpège de Do&nbsp;: Do – Mi – Sol – Mi – Do.</dd></div>
-        <div><dt>Basse</dt><dd>La note la plus grave, jouée à la main gauche. Dans l’exercice du cours 2, c’est la fondamentale de l’accord.</dd></div>
-        <div><dt>Tempo</dt><dd>La vitesse à laquelle on joue. À 50, il y a 50 temps par minute&nbsp;: un temps, c’est un clic du site.</dd></div>
-        <div><dt>La m</dt><dd>«&nbsp;La mineur&nbsp;». Le «&nbsp;m&nbsp;» après le nom d’un accord veut dire mineur.</dd></div>
-        <div><dt>Gamme</dt><dd>Les notes rangées dans l’ordre, d’une note jusqu’à la même note une octave plus haut.</dd></div>
-        <div><dt>Gamme majeure</dt><dd>Ton, ton, demi-ton, ton, ton, ton, demi-ton. En comptant les touches&nbsp;: +2 +2 +1 +2 +2 +2 +1.</dd></div>
-      </dl>
-    </div>
-    <div class="lex-group" data-cours="3">
-      <h3>Cours 3 · Le 1er renversement</h3>
-      <dl class="lex">
-        <div><dt>Renversement</dt><dd>Les mêmes notes d’un accord, dans un autre ordre. C’est toujours le même accord.</dd></div>
-        <div><dt>Position fondamentale</dt><dd>La fondamentale est en bas&nbsp;: Do – Mi – Sol.</dd></div>
-        <div><dt>1er renversement</dt><dd>La fondamentale passe en haut&nbsp;: Mi – Sol – Do. Doigts 1 – 2 – 5.</dd></div>
-      </dl>
-    </div>
-    <div class="lex-group" data-cours="4">
-      <h3>Cours 4 · Le 2e renversement</h3>
-      <dl class="lex">
-        <div><dt>2e renversement</dt><dd>Sol – Do – Mi&nbsp;: la fondamentale est au milieu. Doigts 1 – 3 – 5.</dd></div>
-        <div><dt>Renversements proches</dt><dd>Choisir pour chaque accord la position la plus proche du précédent, pour bouger la main le moins possible.</dd></div>
+        <div><dt><span class="nb">Demi-ton</span> et ton</dt><dd>Un <span class="nb">demi-ton</span>, c’est l’écart entre deux touches voisines, blanches ou noires. Un ton = 2 <span class="nb">demi-tons</span>.</dd></div>
       </dl>
     </div>
       </div>
@@ -2106,9 +1781,10 @@ html.couche :is(#d1-play,#d1-compare){flex:1 1 0;min-width:0;padding-inline:8px;
   <div class="ctip" id="ctip" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status"><span></span><button type="button" id="toast-undo">Annuler</button></div>
 
-  <footer>Nthlkeys · support des cours de piano</footer>
+  <footer>Nthlkeys · apprendre le piano · <a href="confidentialite.html">Confidentialité</a></footer>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
 <script>
 (() => {
 /* ---------- Téléphone couché : la page est retournée pour rester droite par rapport au téléphone ---------- */
@@ -2148,7 +1824,7 @@ function boite(el){
 // Sur ordinateur elles s'affichent côte à côte ; sur téléphone l'une sous l'autre.
 // Les cours s'écrivent donc simplement à la suite, le rangement se fait ici.
 const isPractice = el => el.matches('[id^="kb-"], .exercise:not(.more), .strip, .grille, .ode, .pulse-box, .row, #r4-cap');
-document.querySelectorAll('.lesson').forEach(les=>{
+const rangerEtapes = zone => zone.querySelectorAll('.lesson').forEach(les=>{
   const text=document.createElement('div'); text.className='l-text';
   const practice=document.createElement('div'); practice.className='l-practice';
   [...les.children].forEach(ch=>{
@@ -2169,9 +1845,30 @@ document.querySelectorAll('.lesson').forEach(les=>{
     carte.append(ch);
   });
   practice.querySelectorAll('.pratique').forEach(c=>{ if(c.querySelector('.play-row')) c.insertAdjacentHTML('afterbegin','<div class="ex-title"><span class="ex-ico" aria-hidden="true"><svg class="ico"><use href="#i-hand"/></svg></span>À toi de jouer</div>'); });
-  if(practice.children.length){ les.append(practice); les.classList.add('split'); }
+  if(practice.children.length){ les.append(practice); les.classList.add('split'); practice.querySelectorAll('.pratique').forEach(replier); }
   les.append(text);
 });
+rangerEtapes(document);
+
+// Téléphone : un bouton résume les réglages de l'exercice et les ouvre. Sur ordinateur, il n'est pas affiché.
+function replier(carte){
+  const kb=carte.querySelector(':scope > .kb, :scope > [id^="kb-"]'), segs=[...carte.querySelectorAll('.seg, .scale-pick')], jouer=carte.querySelector('.btn.primary');
+  if(!kb || !segs.length || !jouer || kb.id==='kb-c2') return;
+  carte.classList.add('repliable');
+  [...carte.children].forEach(x=>{ if(!x.matches('.row')) return; if(x.querySelector('.seg, .scale-pick, .btn')) x.classList.add('commandes'); else if(x.querySelector('.label')) x.classList.add('consigne'); });
+  const tempo=carte.querySelector('.tempo');
+  [...segs, tempo, ...carte.querySelectorAll('.play-row .btn:not(.primary)')].forEach(x=>{ if(x && !(tempo && x!==tempo && tempo.contains(x))) x.classList.add('option'); });
+  carte.querySelectorAll('.commandes > .btn:not(.primary), .commandes > .note-muted').forEach(x=>x.classList.add('apres'));
+  const b=document.createElement('button'); b.type='button'; b.className='btn regler'; b.setAttribute('aria-expanded','false');
+  b.innerHTML='<span></span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>'; carte.prepend(b);
+  const COURT={'Main droite seule':'Droite','Les deux mains':'2 mains','Fondamentale':'fond.','1er renversement':'1er renv.','1er':'1er renv.','2e':'2e renv.','Renversements proches':'','Qui saute':''};
+  const dire=()=>{ const t=segs.concat(tempo&&!segs.some(s=>tempo.contains(s))?[tempo]:[]).map(s=>s.querySelector('[aria-pressed="true"]')?.textContent.trim()).filter(Boolean).map(x=>COURT[x]??x).filter(Boolean).join(', ');
+    b.firstChild.textContent=t; b.setAttribute('aria-label','Réglages : '+t); };
+  const ouvrir=o=>{ carte.classList.toggle('ouvert',o); b.setAttribute('aria-expanded',o); };
+  b.addEventListener('click',()=>ouvrir(!carte.classList.contains('ouvert')));
+  jouer.addEventListener('click',()=>ouvrir(false));
+  new MutationObserver(dire).observe(carte,{subtree:true,attributes:true,attributeFilter:['aria-pressed']}); dire();
+}
 
 /* ================= Théorie ================= */
 const LETTERS = ['Do','Ré','Mi','Fa','Sol','La','Si'];
@@ -2331,20 +2028,26 @@ function Keyboard(el, {from, to, onPress, labels='fr', hints={}, pressable=false
   };
 }
 
+let onStoreSet=null;  // branché par la partie « Comptes » pour enregistrer aussi en ligne
 const store = {
   get(k,d){ try{ const v=localStorage.getItem('atelier-piano:'+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
-  set(k,v){ try{ localStorage.setItem('atelier-piano:'+k, JSON.stringify(v)); }catch(e){} }
+  set(k,v){ try{ localStorage.setItem('atelier-piano:'+k, JSON.stringify(v)); }catch(e){} if(onStoreSet) onStoreSet(k,v); },
+  remove(k){ try{ localStorage.removeItem('atelier-piano:'+k); }catch(e){} },
+  keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith('atelier-piano:')) out.push(k.slice(14)); } }catch(e){} return out; }
 };
 
 /* ================= Onglets ================= */
-const TABS=['cours','clavier','lexique'];
+const TABS=['cours','clavier','lexique','compte'];
 let current='clavier';
 function showTab(id){
   if(!TABS.includes(id)) id='cours';
   current=id; stopPulse();
-  document.querySelectorAll('nav.tabs button').forEach(b=>{ b.setAttribute('aria-selected', b.dataset.tab===id); b.tabIndex = b.dataset.tab===id ? 0 : -1; });
+  const tabBtns=[...document.querySelectorAll('nav.tabs button')];
+  tabBtns.forEach(b=>{ b.setAttribute('aria-selected', b.dataset.tab===id); b.tabIndex = b.dataset.tab===id ? 0 : -1; });
+  if(!tabBtns.some(b=>b.dataset.tab===id)) tabBtns[0].tabIndex=0;  // page « Mon compte » : la barre d'onglets reste atteignable au clavier
+  document.getElementById('account-btn').setAttribute('aria-current', id==='compte' ? 'page' : 'false');
   TABS.forEach(t=>document.getElementById(t).hidden = t!==id);
-  store.set('onglet', id);
+  if(id!=='compte') store.set('onglet', id);
 }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{ showTab(b.dataset.tab); try{history.replaceState(null,'','#'+b.dataset.tab);}catch(e){} }));
 document.querySelector('.skip').addEventListener('click', e=>{ e.preventDefault(); const h=[...document.querySelectorAll('.panel h2,.panel .lesson-head h3')].find(x=>x.getClientRects().length); if(h){ h.tabIndex=-1; h.focus(); } });
@@ -2408,12 +2111,12 @@ document.querySelectorAll('#c1-show button').forEach(b=>b.addEventListener('clic
   kbC1.setMarks(marks);
   cap.textContent = {g2:'Les touches noires vont par deux…',g3:'…puis par trois. Le motif se répète sur tout le clavier.',
     do:'Chaque Do est juste à gauche d’un groupe de 2 noires.',fa:'Chaque Fa est juste à gauche d’un groupe de 3 noires.',
-    all:'Do, Ré, Mi, Fa, Sol, La, Si, puis ça recommence. D’un Do au Do suivant, on appelle ça une octave.',none:'Clique sur une touche pour l’entendre.'}[v];
+    all:'Do, Ré, Mi, Fa, Sol, La, Si, puis ça recommence. D’un Do au Do suivant, on appelle ça une octave.',none:'Appuie sur une touche pour l’entendre.'}[v];
 }));
 bindSeg('c1-target', v=>{
   c1Effacer.hidden=true; c1Target=Number(v); c1Found=new Set(); kbC1.setLabels('none'); kbC1.setMarks({});
   const msg=document.getElementById('c1-msg'); msg.className='ex-msg';
-  msg.textContent=`Clique sur tous les ${LETTERS[PC_LETTER[c1Target]]} du clavier.`;
+  msg.textContent=`Appuie sur tous les ${LETTERS[PC_LETTER[c1Target]]} du clavier.`;
   document.getElementById('c1-caption').textContent='Exercice en cours.';
 });
 
@@ -2425,39 +2128,20 @@ function c2Marks(){
   const marks={};
   ['rh','lh'].forEach(h=>{ if(c2Hand===h||c2Hand==='both') Object.entries(FINGER_KEYS[h]).forEach(([f,m])=>marks[m]={cls:'mark', finger:f}); });
   kbC2.setMarks(marks);
+  document.querySelectorAll('.main-posee').forEach(m=>m.toggleAttribute('hidden', c2Hand!=='both' && m.dataset.main!==c2Hand));
 }
-function drawHands(){
-  const svg=document.getElementById('hands');
-  // doigts de la main droite, du pouce à l'auriculaire : x, sommet, longueur
-  const F=[{f:1,x:48,top:112,h:92,rot:-42},{f:2,x:70,top:40,h:110},{f:3,x:106,top:22,h:126},{f:4,x:142,top:36,h:112},{f:5,x:178,top:66,h:84}];
-  const W=230, w=32;
-  let s='';
-  [['lh',10,true,'Main gauche'],['rh',280,false,'Main droite']].forEach(([hand,ox,mir,cap])=>{
-    const X = x => mir ? ox + (W - x - w) : ox + x;
-    s+=`<rect class="skin" x="${ox+(mir?W-58-150:58)}" y="120" width="150" height="100" rx="34"/>`;
-    F.forEach(d=>{
-      const x=X(d.x), rot=mir?-(d.rot||0):(d.rot||0);
-      const cx=x+w/2, base=d.top+d.h;
-      s+=`<g class="finger" tabindex="0" role="button" aria-label="${cap}, doigt ${d.f}" data-hand="${hand}" data-f="${d.f}" transform="rotate(${rot} ${cx} ${base})">`
-        +`<rect class="skin" x="${x}" y="${d.top}" width="${w}" height="${d.h}" rx="16"/>`
-        +`<circle class="num-bg" cx="${cx}" cy="${d.top+18}" r="12"/>`
-        +`<text class="num" x="${cx}" y="${d.top+18}" transform="rotate(${-rot} ${cx} ${d.top+18})">${d.f}</text></g>`;
-    });
-    s+=`<text class="cap" x="${ox+W/2}" y="244">${cap}</text>`;
-  });
-  svg.innerHTML=s;
-  svg.querySelectorAll('.finger').forEach(g=>{
-    const act=()=>{
-      const h=g.dataset.hand, f=g.dataset.f, m=FINGER_KEYS[h][f];
-      svg.querySelectorAll('.finger').forEach(x=>x.classList.toggle('on', x===g));
-      if(c2Hand!=='both' && c2Hand!==h){ c2Hand=h; document.querySelectorAll('#c2-hand button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===h)); c2Marks(); }
-      kbC2.flash(m,500); playNote(m);
-    };
-    g.addEventListener('click',act);
-    g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
-  });
+// La main posée sur Do Ré Mi Fa Sol : une main par registre, un doigt par touche blanche
+const MAIN_POSEE='<path class="peau" d="M68.2 356.7C68.1 355.2 67.8 350.7 67.6 347.7C67.5 344.7 67.3 341.6 67.1 338.8C67.0 336.0 66.9 333.7 66.7 331.0C66.5 328.2 66.4 325.0 66.0 322.3C65.6 319.6 65.1 317.2 64.4 314.9C63.7 312.6 62.7 310.6 61.8 308.5C60.8 306.5 59.7 304.5 58.7 302.6C57.7 300.6 56.7 298.6 55.7 296.6C54.7 294.6 53.7 292.6 52.8 290.5C51.8 288.5 50.9 286.3 50.1 284.2C49.2 282.1 48.3 280.0 47.5 277.8C46.7 275.6 46.1 273.2 45.4 270.9C44.6 268.7 43.9 266.4 43.1 264.2C42.3 262.0 41.5 259.8 40.7 257.6C39.8 255.5 39.0 253.3 38.1 251.2C37.2 249.1 36.3 247.0 35.4 244.9C34.5 242.8 33.5 240.8 32.6 238.7C31.7 236.6 30.8 234.5 29.8 232.5C28.9 230.4 28.0 228.3 27.1 226.2C26.1 224.2 25.2 222.1 24.1 220.1C23.1 218.2 21.9 216.4 21.0 214.3C20.1 212.2 19.4 210.0 18.7 207.6C18.0 205.3 17.5 202.8 16.8 200.4C16.2 198.1 15.4 195.9 14.7 193.6C13.9 191.3 13.2 189.1 12.5 186.8C11.7 184.6 11.0 182.2 10.3 180.0C9.5 177.8 8.6 175.7 7.8 173.5C7.0 171.3 6.0 169.3 5.5 166.9C5.0 164.4 5.0 161.4 4.7 158.7C4.4 156.0 4.1 153.3 3.7 150.6C3.4 147.9 2.8 145.2 2.6 142.6C2.4 140.1 2.1 137.6 2.6 135.4C3.1 133.3 4.2 131.2 5.7 129.7C7.2 128.3 9.4 127.0 11.6 126.6C13.9 126.3 17.2 126.7 19.3 127.5C21.3 128.4 22.8 130.0 24.0 131.8C25.2 133.6 25.8 136.0 26.6 138.2C27.4 140.4 28.0 142.7 28.8 145.0C29.5 147.3 30.3 149.5 31.1 151.7C31.9 153.9 32.9 155.9 33.7 158.1C34.5 160.3 35.2 162.6 36.1 164.7C36.9 166.9 37.8 169.0 38.6 171.1C39.5 173.3 40.4 175.4 41.4 177.4C42.4 179.4 43.5 182.4 44.7 183.0C45.8 183.6 47.8 182.7 48.3 181.0C48.9 179.2 48.2 175.0 47.9 172.3C47.7 169.5 47.3 167.1 46.9 164.5C46.6 161.9 46.2 159.2 45.8 156.5C45.5 153.8 45.1 151.0 44.8 148.4C44.4 145.8 44.1 143.3 43.6 140.7C43.2 138.2 42.4 135.8 42.1 133.0C41.8 130.3 41.8 127.0 41.6 124.2C41.5 121.4 41.4 119.1 41.2 116.3C40.9 113.6 40.6 110.6 40.3 107.9C40.0 105.2 39.3 102.8 39.3 100.1C39.2 97.5 39.7 94.7 39.9 92.0C40.2 89.3 40.3 86.3 40.8 83.8C41.3 81.3 41.7 78.8 42.9 77.0C44.1 75.1 45.8 73.6 48.0 72.9C50.1 72.3 53.6 72.2 55.8 72.9C58.0 73.5 59.8 75.0 61.0 76.8C62.2 78.6 62.7 81.2 63.2 83.7C63.7 86.2 63.7 89.1 64.0 91.8C64.4 94.5 64.8 97.3 65.1 100.0C65.5 102.6 65.6 105.1 66.0 107.7C66.4 110.3 66.8 112.9 67.3 115.4C67.8 117.9 68.4 120.4 69.0 122.9C69.5 125.3 70.0 127.7 70.4 130.3C70.8 132.9 71.0 135.8 71.4 138.5C71.8 141.1 72.3 143.6 72.8 146.1C73.2 148.6 73.7 151.3 74.3 153.6C74.9 155.9 75.7 159.5 76.3 160.1C76.9 160.7 77.5 159.0 77.8 157.1C78.1 155.1 78.0 151.2 78.0 148.2C78.0 145.2 77.9 142.1 77.8 139.2C77.7 136.2 77.6 133.1 77.5 130.3C77.4 127.6 77.1 125.3 76.9 122.5C76.8 119.8 76.5 116.6 76.5 113.7C76.5 110.7 77.0 107.7 77.1 104.7C77.2 101.7 77.3 98.7 77.2 95.7C77.2 92.7 76.9 89.6 76.9 86.7C76.9 83.8 77.1 81.2 77.4 78.4C77.6 75.7 77.9 72.8 78.3 70.2C78.7 67.6 78.7 64.8 79.6 62.7C80.5 60.6 81.8 58.8 83.7 57.7C85.5 56.6 88.5 55.8 90.8 56.0C93.1 56.1 95.6 57.1 97.3 58.5C99.0 59.8 100.0 61.8 100.8 64.0C101.6 66.2 101.5 69.0 101.8 71.7C102.2 74.3 102.6 77.1 102.8 79.9C103.1 82.6 103.2 85.3 103.3 88.2C103.4 91.1 103.4 94.3 103.6 97.2C103.8 100.1 104.0 102.9 104.3 105.6C104.6 108.4 105.2 110.9 105.4 113.7C105.7 116.5 105.6 119.8 105.7 122.5C105.9 125.3 106.0 127.6 106.2 130.3C106.4 133.1 106.7 136.3 106.9 139.1C107.2 141.9 107.3 145.0 107.9 146.9C108.4 148.7 109.6 150.6 110.2 150.0C110.9 149.3 111.4 145.5 111.8 142.9C112.2 140.4 112.4 137.5 112.6 134.7C112.8 131.8 112.8 128.5 113.0 125.7C113.2 123.0 113.6 120.6 113.9 118.0C114.2 115.3 114.6 112.5 114.8 109.7C115.0 107.0 115.2 104.5 115.3 101.7C115.4 98.8 115.3 95.5 115.5 92.7C115.7 89.9 116.2 87.4 116.5 84.7C116.8 82.0 116.7 78.8 117.4 76.5C118.0 74.1 118.9 71.9 120.4 70.4C121.9 68.9 124.1 67.8 126.1 67.5C128.2 67.1 130.6 67.4 132.5 68.3C134.3 69.1 136.1 70.7 137.2 72.6C138.3 74.4 138.6 76.9 139.1 79.4C139.5 81.9 139.7 85.2 140.0 87.9C140.2 90.6 140.5 93.0 140.6 95.6C140.6 98.1 140.2 100.5 140.2 103.3C140.1 106.0 140.1 109.3 140.2 112.1C140.3 114.9 140.5 117.3 140.6 120.0C140.7 122.7 140.8 125.7 140.7 128.4C140.5 131.1 140.0 133.4 139.7 136.2C139.5 139.0 139.3 142.3 139.2 145.1C139.0 147.9 138.8 150.2 138.7 152.9C138.6 155.7 138.3 158.9 138.4 161.7C138.4 164.4 138.4 168.4 139.0 169.3C139.5 170.1 140.8 168.3 141.6 166.7C142.4 165.2 143.2 162.3 143.9 160.0C144.6 157.6 145.1 155.1 145.7 152.7C146.3 150.3 146.7 147.8 147.4 145.4C148.0 143.1 148.9 141.0 149.6 138.6C150.2 136.3 150.8 133.9 151.4 131.5C152.0 129.0 152.5 126.5 153.0 124.0C153.5 121.5 153.9 118.9 154.3 116.4C154.8 113.9 155.3 111.4 155.9 109.0C156.5 106.6 156.7 103.8 157.9 102.0C159.2 100.2 161.1 98.6 163.2 98.1C165.4 97.6 168.9 97.9 170.8 98.9C172.8 99.9 174.1 101.7 174.9 103.9C175.7 106.1 175.6 109.5 175.8 112.2C176.1 114.8 176.4 117.5 176.3 120.0C176.2 122.4 175.7 124.4 175.3 126.8C174.8 129.2 174.1 131.7 173.6 134.2C173.1 136.8 172.7 139.4 172.4 142.0C172.0 144.6 171.9 147.2 171.5 149.7C171.1 152.3 170.4 154.9 169.8 157.3C169.1 159.8 168.4 161.9 167.7 164.3C167.1 166.7 166.6 169.2 166.0 171.6C165.4 174.0 164.9 176.4 164.3 178.8C163.7 181.3 163.2 183.7 162.6 186.1C162.0 188.5 161.4 190.9 160.9 193.4C160.3 195.9 159.7 198.3 159.3 200.9C158.8 203.5 158.7 206.4 158.3 209.0C157.9 211.6 157.3 213.8 156.7 216.3C156.2 218.7 155.6 221.1 155.1 223.6C154.6 226.1 154.1 228.6 153.6 231.2C153.2 233.7 152.7 236.2 152.2 238.7C151.7 241.3 151.3 243.8 150.8 246.3C150.3 248.9 149.9 251.4 149.4 254.0C149.0 256.5 148.5 259.1 148.1 261.7C147.7 264.3 147.2 266.9 146.9 269.5C146.5 272.1 146.2 274.6 145.9 277.3C145.6 280.0 145.3 282.9 145.0 285.6C144.7 288.3 144.4 291.0 143.9 293.4C143.4 295.9 142.7 298.2 142.0 300.5C141.2 302.8 140.3 304.9 139.5 307.1C138.7 309.3 137.8 311.4 137.2 313.8C136.6 316.1 136.1 318.5 135.8 321.1C135.5 323.8 135.5 326.7 135.5 329.7C135.4 332.6 135.4 335.7 135.3 338.7C135.3 341.7 135.3 344.7 135.2 347.7C135.2 350.7 135.2 355.2 135.1 356.7C135.1 358.2 135.1 356.7 135.1 356.7"/>', NUMEROS=[[14, 143], [52, 88], [90, 72], [128, 83], [166, 112]];
+function poserMains(){
+  const inner=document.querySelector('#kb-c2 .kb-inner'), n=inner.querySelectorAll('.white').length;
+  // Sous le clavier, la main dépasse : on réserve sa hauteur, qui suit la largeur
+  document.getElementById('kb-c2').style.setProperty('--sous-main', 233/190*5/n*100+'%');
+  inner.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="peau" gradientUnits="userSpaceOnUse" x1="0" y1="55" x2="0" y2="300"><stop offset="0" stop-color="#f6f1ff"/><stop offset=".66" stop-color="#c4b2f5"/><stop offset="1" stop-color="#c4b2f5" stop-opacity="0"/></linearGradient><linearGradient id="bord-main" gradientUnits="userSpaceOnUse" x1="0" y1="55" x2="0" y2="300"><stop offset=".64" stop-color="#3b2590"/><stop offset="1" stop-color="#3b2590" stop-opacity="0"/></linearGradient></defs></svg>'
+    + ['lh','rh'].map(h=>{ const g=h==='lh', k=g?0:7;
+      return `<svg class="main-posee" data-main="${h}" viewBox="-5 67 190 233" aria-hidden="true" style="left:${k/n*100}%;width:${5/n*100}%"><g${g?' transform="translate(180 0) scale(-1 1)"':''}>${MAIN_POSEE}</g>`
+        + NUMEROS.map(([x,y],i)=>`<g class="doigt" data-m="${FINGER_KEYS[h][i+1]}"><circle cx="${g?180-x:x}" cy="${y}" r="12.5"/><text x="${g?180-x:x}" y="${y+6.5}">${i+1}</text></g>`).join('') + '</svg>'; }).join(''));
 }
-drawHands(); c2Marks();
+poserMains(); c2Marks();
 bindSeg('c2-hand', v=>{ c2Hand=v; c2Marks(); });
 document.getElementById('c2-play').addEventListener('click',()=>{
   const rh=[60,62,64,65,67], lh=[48,50,52,53,55], st=0.45;
@@ -2491,7 +2175,7 @@ function ChordDemo(id, baseType){
     const label = type==='M'?'majeur':'mineur', flats = t.names.some(n=>n.includes('♭'));
     document.getElementById(id+'-strip').innerHTML =
       `<span class="label full">Accord de ${t.names[0]} ${label}</span>`+
-      `<span class="n">${t.names[0]}</span><span class="gap">+ ${t.third} touches</span><span class="n">${t.names[1]}</span><span class="gap">+ ${7-t.third} touches</span><span class="n">${t.names[2]}</span>`+
+      `<span class="n">${t.names[0]}</span><span class="gap">+ ${t.third}<span class="mot"> touches</span></span><span class="n">${t.names[1]}</span><span class="gap">+ ${7-t.third}<span class="mot"> touches</span></span><span class="n">${t.names[2]}</span>`+
       `<span class="count">On compte : ${countLine(root,t.third,t.names[1],flats)}, puis ${countLine(root+t.third,7-t.third,t.names[2],flats)}.</span>`;
   }
   function play(){ playSeq(arpThenBlock(triad(root,type).midis), kb); }
@@ -2551,7 +2235,7 @@ function newEx(){
   exSel=new Set(); exDone=false; exNextReady(false);
   const t=exTarget();
   document.getElementById(p+'-ex-q').innerHTML=inv ? `Construis le <b>${titre(t)}</b>.` : `Construis l'accord de <b>${t.nom} ${t.type==='M'?'majeur':'mineur'}</b>.`;
-  const msg=document.getElementById(p+'-msg'); msg.className='ex-msg'; msg.textContent='Clique sur trois touches pour former l’accord, puis appuie sur Vérifier.';
+  const msg=document.getElementById(p+'-msg'); msg.className='ex-msg'; msg.textContent='Choisis trois touches pour former l’accord, puis appuie sur Vérifier.';
   renderEx();
 }
 document.getElementById(p+'-check').addEventListener('click',()=>{
@@ -2594,10 +2278,9 @@ document.getElementById(p+'-names').addEventListener('click',e=>{
 });
 newEx();
 }
-document.querySelectorAll('.todo input').forEach(cb=>{
-  cb.checked = !!store.get('todo:'+cb.id, false);
-  cb.addEventListener('change',()=>store.set('todo:'+cb.id, cb.checked));
-});
+function refreshTodos(){ document.querySelectorAll('.todo input').forEach(cb=>cb.checked = !!store.get('todo:'+cb.id, false)); }
+document.addEventListener('change', e=>{ if(e.target.matches('.todo input')) store.set('todo:'+e.target.id, e.target.checked); });
+refreshTodos();
 ChordExo('c3a', {base:[[65,'M'],[67,'M'],[60,'M'],[62,'M'],[69,'M'],[64,'M']], suite:true});
 ChordExo('c3', {base:EX_NAT, plus:EX_ALT});
 // Devoirs : voir et écouter les accords à construire
@@ -2616,19 +2299,10 @@ function VerifAccords(id, kbId, inv=0, pos=''){
 VerifAccords('c4-verif', 'kb-c4v');
 
 /* ================= Accès aux cours ================= */
-// Chaque élève a un lien personnel : …/nthlkeys/?e=<code>. Le code donne le dernier cours débloqué.
-// Aucun prénom ici : le dépôt est public. Un code inconnu ou absent donne accès au cours 1.
-const ACCES = {
-  dxxat: 2,
-  profuz2xx: 99,  // le prof : tous les cours
-};
+// Le cours 1 est ouvert à tous. Les autres sont envoyés par la base aux comptes autorisés, et gardés sur l'appareil
+// pour s'ouvrir tout de suite la fois suivante, même sans réseau. MAX_COURS = le dernier cours arrivé.
 const NB_COURS = document.querySelectorAll('.cours-set').length;
-let code = (new URLSearchParams(location.search).get('e') || '').toLowerCase().replace(/[^a-z0-9]/g,'');
-if(code) store.set('code', code); else code = store.get('code', '');
-const MAX_COURS = Math.max(1, Math.min(NB_COURS, Object.prototype.hasOwnProperty.call(ACCES, code) ? ACCES[code] : 1));
-document.querySelectorAll('[data-cours]').forEach(el=>{
-  if(Number(el.dataset.cours) > MAX_COURS) el.hidden = true;
-});
+let MAX_COURS = 1;
 
 /* ================= Lecteur de cours : une étape par écran ================= */
 // Étape 0 = l'introduction du cours, puis une étape par article .lesson.
@@ -2662,7 +2336,7 @@ function goStep(k){
   next.textContent = k===0 ? 'Commencer' : k===last ? 'Terminer' : 'Étape suivante';
   if(k===0) renderToc();
   calmNext();
-  scrollTo(0,0);
+  calerBoutons(); scrollTo(0,0);
   // Pour le lecteur d'écran : on se place sur le titre de la nouvelle étape
   const h=steps[k].querySelector('h2,h3'); h.tabIndex=-1; h.focus({preventScroll:true});
 }
@@ -2719,27 +2393,50 @@ document.getElementById('step-next').addEventListener('click', ()=>{
   leavePlayer();
 });
 
+// Ordinateur : les boutons d'étape se calent sur la colonne de texte
+const calerBoutons=()=>{ const t=playerEl.querySelector('.cours-set:not([hidden]) > .split:not([hidden]) .l-tete'); if(!t) return; const r=t.getBoundingClientRect(); if(!r.width) return;
+  playerEl.style.setProperty('--col-bord', r.left+'px'); playerEl.style.setProperty('--col-texte', r.right+'px'); };
+addEventListener('resize', calerBoutons);
+
 /* ================= Accueil ================= */
 const coursInfo = n => {
   const set=sets[n-1], total=stepsOf(set).length-1, fait=store.get('fait:'+n,0), etape=store.get('etape:'+n,0);
   return {n, titre:set.dataset.titre, total, done: fait>total, etape, started: fait>0};
 };
+let sideOuvert=0;
+// Ni session ni cours reçus sur cet appareil : c'est un visiteur
+function sansCompte(){ try{ return !recus().uid && !Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)); }catch(e){ return true; } }
 function renderHome(){
   // Le cours du moment : le nouveau, sinon le dernier ouvert s'il n'est pas fini, sinon le premier pas fini
   const infos=[...Array(MAX_COURS)].map((_,i)=>coursInfo(i+1)), last=Number(store.get('cours', '1'));
-  const t = (MAX_COURS>1 && !infos[MAX_COURS-1].started ? infos[MAX_COURS-1] : null)
+  // Un seul cours de plus que la dernière fois, et le précédent est entamé : le prof vient de l'ouvrir, on le propose
+  const vus=store.get('cours-vus',0);
+  if(MAX_COURS>vus){ if(vus && MAX_COURS===vus+1) store.set('cours-neuf', MAX_COURS); store.set('cours-vus', MAX_COURS); }
+  const neuf=infos[store.get('cours-neuf',0)-1];
+  const t = (neuf && !neuf.started && infos[neuf.n-2].started ? neuf : null)
     || infos.find(c=>c.n===last && !c.done) || infos.find(c=>!c.done) || infos[infos.length-1];
   const list=document.getElementById('course-list'); list.innerHTML='';
+  const plusTard = sansCompte() ? 'avec un compte' : 'bientôt';
   const side=document.getElementById('side-list');
-  side.innerHTML=[...Array(NB_COURS)].map((_,i)=>i<MAX_COURS
-    ? `<li><button type="button" data-side="${i+1}" style="--c:${courseColor(i+1)}"><span class="n${infos[i].done?' seen':''}">${infos[i].done?icon('check'):i+1}</span><span>${infos[i].titre}${infos[i].done?'<span class="sr-only">, terminé</span>':''}</span></button></li>`
-    : `<li><p><span class="n">${icon('lock')}</span>Cours ${i+1}, bientôt</p></li>`).join('');
-  side.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ const c=infos[b.dataset.side-1]; showTab('cours'); openCours(c.n, c.done?0:undefined); }));
+  side.innerHTML=[...Array(NB_COURS)].map((_,i)=>{
+    const n=i+1, c=infos[i]; if(!c) return `<li><p><span class="n">${icon('lock')}</span><span class="nom">Cours ${n}, ${plusTard}</span></p></li>`;
+    const fait=store.get('fait:'+n,0);
+    return `<li class="ouvrable${sideOuvert===n?' ouvert':''}"><button type="button" data-side="${n}" style="--c:${courseColor(n)}"><span class="n${c.done?' seen':''}">${c.done?icon('check'):n}</span><span class="nom">${c.titre}${c.done?'<span class="sr-only">, terminé</span>':''}</span></button>`
+      +`<button type="button" class="plus" data-n="${n}" aria-label="Étapes du cours ${n}" aria-expanded="${sideOuvert===n}" aria-controls="side-${n}">${icon('chev')}</button>`
+      +`<div class="etapes" id="side-${n}"><ol>${stepsOf(sets[i]).slice(1).map((el,k)=>`<li><button type="button" data-n="${n}" data-k="${k+1}"><span class="e${fait>k?' vue':''}">${fait>k?icon('check'):k+1}</span><span>${el.querySelector('h3').textContent}${fait>k?'<span class="sr-only">, déjà vue</span>':''}</span></button></li>`).join('')}</ol></div></li>`;
+  }).join('');
+  side.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{ const c=infos[b.dataset.side-1]; showTab('cours'); openCours(c.n, c.done?0:undefined); });
+  side.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ showTab('cours'); openCours(b.dataset.n, Number(b.dataset.k)); });
+  side.querySelectorAll('.plus').forEach(b=>b.onclick=()=>{   // un seul cours déplié à la fois
+    const n=Number(b.dataset.n); sideOuvert = sideOuvert===n ? 0 : n;
+    side.querySelectorAll('.plus').forEach(x=>{ const o=Number(x.dataset.n)===sideOuvert; x.setAttribute('aria-expanded', o); x.closest('li').classList.toggle('ouvert', o); });
+    if(sideOuvert) setTimeout(()=>side.scrollTo({top:b.closest('li').offsetTop-side.offsetTop, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}), 250);
+  });
   for(let n=1;n<=NB_COURS;n++){
     const li=document.createElement('li'); li.style.setProperty('--c', courseColor(n));
     if(n>MAX_COURS){
       // Pas de titre ici : l'élève découvre le cours le jour où il est donné
-      li.className='lock'; li.innerHTML=`<p>Cours ${n}, bientôt</p>`;
+      li.className='lock'; li.innerHTML=`<p>Cours ${n}, ${plusTard}</p>`;
       list.append(li); continue;
     }
     const c=infos[n-1], mark = c.done ? icon('check') : n;
@@ -3006,7 +2703,10 @@ function makeArpEx(p, inv){
   show(0,-1);
 }
 
-// Cours 2 : l'arpège en position fondamentale
+// Le texte des cours 2 et suivants n'est pas dans cette page : la base l'envoie aux comptes autorisés.
+// Ici, seulement la mise en route de leurs exercices, une fois le texte arrivé (voir poserCours).
+const EXERCICES = {
+2(){
 makeArpDemo('a1', 0);
 makeArpEx('a2', 0);
 
@@ -3021,7 +2721,7 @@ function a3Render(){
   const names=a3Notes.map((m,k)=>spell(l+k, pcOf(m)));
   const doigts = root===60 ? [1,2,3,1,2,3,4,5] : null;  // doigté expliqué dans l'étape : gamme de Do, main droite
   document.getElementById('a3-note').hidden = !names.includes('Mi♯');
-  a3Scale.innerHTML = names.map((n,k)=>`<span class="ode-n"><b>${n}</b>${doigts?`<small>${doigts[k]}</small>`:''}</span>`+(k<7?`<span class="tt${SCALE_STEPS[k]===1?' half':''}">${SCALE_STEPS[k]===1?'½':'ton'}</span>`:'')).join('');
+  a3Scale.innerHTML = names.map((n,k)=>`<span class="ode-n" style="grid-column:${2*k+1}/span 2"><b>${n}</b>${doigts?`<small>${doigts[k]}</small>`:''}</span>`+(k<7?`<span class="tt${SCALE_STEPS[k]===1?' half':''}" style="grid-column:${2*k+2}/span 2">${SCALE_STEPS[k]===1?'demi':'ton'}</span>`:'')).join('');
   const marks={}; a3Notes.forEach((m,k)=>marks[m]={cls:'mark', label:names[k], ...(doigts && {finger:doigts[k]})});
   kbA3.setMarks(marks);
 }
@@ -3041,7 +2741,7 @@ function a3Next(){
   let n; do{ n=Math.floor(Math.random()*A3_PAIRS.length); } while(n===a3I);
   a3I=n; a3Done=false;
   const [x,y]=A3_PAIRS[n];
-  a3Q.innerHTML=`Entre <b>${frName(x)}</b> et <b>${frName(y)}</b> : un ton ou un demi-ton ?`;
+  a3Q.innerHTML=`Entre <b>${frName(x)}</b> et <b>${frName(y)}</b> : un ton ou un <span class="nb">demi-ton</span> ?`;
   a3Msg.className='ex-msg'; a3Msg.textContent='Regarde les deux touches sur le clavier : y a-t-il une touche entre elles ?';
   kbA3q.setMarks({[x]:{cls:'mark-sel', label:frName(x)}, [y]:{cls:'mark-sel', label:frName(y)}});
 }
@@ -3063,14 +2763,14 @@ document.getElementById('a3-ton').addEventListener('click',()=>a3Answer(true));
 document.getElementById('a3-demi').addEventListener('click',()=>a3Answer(false));
 document.getElementById('a3-next').addEventListener('click',a3Next);
 a3Next();
-
-// Cours 3 : le 1er renversement
+},
+3(){
 makeArpDemo('b1');
 ChordExo('b1x', {base:[[60,'M'],[65,'M'],[67,'M'],[62,'m'],[69,'m'],[64,'m']], suite:true, inv:1});
 VerifAccords('b3-verif', 'kb-b3v', 1);
 makeArpEx('b2', 1);
-
-// Cours 4 : le 2e renversement, puis enchaîner sans sauter
+},
+4(){
 makeArpDemo('d1');
 ChordExo('d1x', {base:[[60,'M'],[65,'M'],[67,'M'],[62,'m'],[69,'m'],[64,'m']], suite:true, inv:2});
 VerifAccords('d4-verif', 'kb-d4v', 0, 'd4-pos');
@@ -3114,6 +2814,8 @@ bindSeg('d3-tempo', ()=>{ const o=d3Owner(); if(o) startD3(o); });
 bindSeg('d3-hands', ()=>{ const o=d3Owner(); if(o) startD3(o); else d3Chord(0); });
 bindSeg('d3-mode', ()=>{ const o=d3Owner(); d3Render(); if(o) startD3(o); });
 d3Render();
+}
+};
 
 /* ================= Recherche, favoris et « Aller à » ================= */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -3140,11 +2842,12 @@ function makePop(btn, panel, width, onOpen){
 }
 
 // Lexique : les mots des cours débloqués, à réviser avec des cartes ou à lire en liste
-const words=[...document.querySelectorAll('.lex > div')].map(el=>{
+const lireMots = box => [...box.querySelectorAll('.lex > div')].map(el=>{
   const term=el.querySelector('dt').textContent, cours=Number(el.closest('.lex-group').dataset.cours);
   const tri=plain(term.replace(/^\d+(er|e)\s+/,''));  // « 1er renversement » se range à R
   return {term, def:el.querySelector('dd').textContent, cours, tri, letter:tri[0].toUpperCase(), key:'l:'+term};
-}).sort((a,b)=>a.tri.localeCompare(b.tri,'fr'));
+});
+const parMot=(a,b)=>a.tri.localeCompare(b.tri,'fr'), words=lireMots(document).sort(parMot);
 document.querySelectorAll('.lex-group').forEach(g=>g.remove());
 // Ce que le petit clavier montre pour un mot : les touches, le son (tout ensemble ou l'une après l'autre), les doigts.
 // Un mot absent de cette liste n'a pas de clavier : le dessin n'apprendrait rien.
@@ -3172,12 +2875,13 @@ function setFav(key, on){
   document.querySelectorAll('.heart').forEach(b=>{ if(b.dataset.key===key) b.setAttribute('aria-pressed', on); });
   filterWords();
 }
-const steps=sets.flatMap(set=>[...set.querySelectorAll('.lesson')].map((el,i)=>{
+const lireEtapes = set => [...set.querySelectorAll('.lesson')].map((el,i)=>{
   const cours=Number(set.dataset.cours), titre=el.querySelector('h3').textContent.trim(), tag=el.querySelector('.step-tag').textContent;
   const st={cours, step:i+1, titre, tag, key:`s:${cours}:${i+1}`, text:[...el.querySelectorAll('p,li,h4')].map(x=>x.textContent.replace(/\s+/g,' ').trim()).join(' ')};
   addHeart(el.querySelector('.lesson-head'), st.key, titre);
   return st;
-}));
+});
+const steps=lireEtapes(sets[0]);
 // « su » ou « revoir » : ce que l'élève a répondu, gardé sur l'appareil. Les mots à revoir reviennent en premier.
 const lexMode=()=>segStr('lex-f'), lexState=()=>store.get('lexique',{});
 const byId=id=>document.getElementById(id);
@@ -3393,13 +3097,13 @@ function bindHold(b, done){
 }
 const toast=document.getElementById('toast'); let toastT=0, undoFn=null;
 function showToast(text, undo){
-  toast.firstElementChild.textContent=text; undoFn=undo; toast.classList.add('show');
+  toast.firstElementChild.textContent=text; undoFn=undo; document.getElementById('toast-undo').hidden=!undo; toast.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>toast.classList.remove('show'),6000);
 }
 document.getElementById('toast-undo').addEventListener('click', ()=>{ undoFn && undoFn(); undoFn=null; toast.classList.remove('show'); });
 
 // Devoirs : on reste appuyé pour tout décocher, et on peut annuler
-sets.forEach(set=>{
+function boutonDecocher(set){
   const ul=set.querySelector('.todo'); if(!ul) return;
   const b=document.createElement('button'); b.type='button'; b.className='hold reset'; b.innerHTML=icon('trash')+'<span>Reste appuyé pour tout décocher</span>'; ul.after(b);
   bindHold(b, ()=>{
@@ -3407,7 +3111,23 @@ sets.forEach(set=>{
     const put=on=>was.forEach(cb=>{ cb.checked=on; store.set('todo:'+cb.id, on); });
     put(false); showToast('Devoirs décochés', ()=>put(true));
   });
-});
+}
+boutonDecocher(sets[0]);
+
+// Un cours arrivé de la base prend sa place dans la page. Les cours se posent dans l'ordre, une seule fois.
+function poserCours(c){
+  if(c.n!==MAX_COURS+1 || !EXERCICES[c.n]) return false;
+  const set=sets[c.n-1]; set.innerHTML=c.html; set.dataset.titre=c.titre; rangerEtapes(set);
+  EXERCICES[c.n]();
+  const lex=document.createElement('div'); lex.innerHTML=c.lexique;
+  words.push(...lireMots(lex)); words.sort(parMot);
+  steps.push(...lireEtapes(set)); boutonDecocher(set); refreshTodos();
+  MAX_COURS=c.n;
+  return true;
+}
+// Les cours déjà reçus sur cet appareil
+const recus=()=>store.get('cours-recus', {});
+[...(recus().cours||[])].sort((a,b)=>a.n-b.n).every(poserCours);
 
 // Pastille des onglets
 const tabsNav=document.querySelector('nav.tabs'), ind=document.getElementById('tab-ind'); let indX=null;
@@ -3499,9 +3219,305 @@ window.addEventListener('keydown', e=>{
 });
 window.addEventListener('keyup', e=>held.delete(e.code));
 
+/* ================= Comptes (Supabase) ================= */
+// Connexion par e-mail et mot de passe. La progression d'un élève connecté est aussi enregistrée en ligne,
+// et le prof (rôle « prof » dans la base) voit la liste de ses élèves.
+// La clé « publishable » est faite pour être publique : elle ne donne accès qu'à ce que les règles de la base autorisent
+// (voir supabase/schema.sql et supabase/cours.sql). Sans compte, seul le cours 1 est ouvert.
+const SB_URL='https://cvygfwywazcnlrjiwmli.supabase.co', SB_KEY='sb_publishable_jp4qRT_4Y5iCxH9ng2k5JQ_-DpiSSP0';
+const retour = new URLSearchParams(location.search.slice(1)+'&'+location.hash.slice(1));
+const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+const SITE_URL = location.origin + location.pathname, SB_SESSION='sb-'+new URL(SB_URL).hostname.split('.')[0]+'-auth-token';
+const SYNC = k => /^(etape|fait|todo):/.test(k) || ['cours','favoris','lexique'].includes(k);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let user=null, profil=null, mode='accueil', emailSaisi='', pending={}, pushTimer=0, quiet=false;
+
+// Enregistrement en ligne : on regroupe les changements et on les envoie après une courte pause.
+// Ce qui n'est pas encore confirmé par la base est gardé sur l'appareil (« a-envoyer »), puis renvoyé au retour du réseau.
+const garderAttente=()=>{ if(user && Object.keys(pending).length) store.set('a-envoyer', {uid:user.id, v:pending}); else store.remove('a-envoyer'); };
+onStoreSet=(k,v)=>{ if(!user || quiet || !SYNC(k)) return; pending[k]=v; garderAttente(); clearTimeout(pushTimer); pushTimer=setTimeout(pushNow, 800); };
+async function pushNow(){
+  if(!user) return true;
+  const envoi=Object.entries(pending); if(!envoi.length) return true;
+  let error; try{ ({error}=await sb.from('progress').upsert(envoi.map(([key,value])=>({user_id:user.id, key, value, updated_at:new Date().toISOString()})))); }catch(e){ error=e; }
+  if(error){ console.warn('Progression pas encore enregistrée en ligne :', error.message); return false; }
+  envoi.forEach(([k,v])=>{ if(pending[k]===v) delete pending[k]; });  // changé entre-temps : ce sera le prochain envoi
+  garderAttente(); return true;
+}
+addEventListener('pagehide', ()=>{ if(user) pushNow(); });
+addEventListener('online', ()=>{ if(user) pushNow(); });
+
+// À la connexion : on réunit ce qui est en ligne et ce qui est sur l'appareil.
+// Un changement pas encore envoyé l'emporte ; sinon, c'est la valeur en ligne. Pour « jusqu'où l'élève est allé », on garde le plus loin.
+// La toute première fois sur cet appareil, les favoris et les mots révisés des deux côtés s'ajoutent.
+async function pullProgress(){
+  const attente=store.get('a-envoyer', {}); if(attente.uid===user.id) pending={...attente.v, ...pending};
+  const {data,error}=await sb.from('progress').select('key,value').eq('user_id', user.id);
+  if(error){ console.warn(error.message); return; }
+  const server=new Map(data.map(r=>[r.key, r.value])), premiere=store.get('uni','')!==user.id;
+  const local=Object.fromEntries(store.keys().filter(SYNC).map(k=>[k, store.get(k)]));
+  quiet=true;
+  for(const [k,v] of server){
+    let val = k in pending ? pending[k] : v;
+    if(k.startsWith('fait:')) val=Math.max(Number(v)||0, Number(local[k])||0);
+    else if(premiere && k==='favoris') val=[...new Set([...(v||[]), ...(local[k]||[])])];
+    else if(premiere && k==='lexique') val={...local[k], ...v};
+    store.set(k, val);
+    if(JSON.stringify(val)!==JSON.stringify(v)) pending[k]=val; else delete pending[k];
+  }
+  store.set('uni', user.id);
+  quiet=false;
+  for(const k in local) if(!server.has(k)) pending[k]=local[k];
+  garderAttente(); await pushNow();
+  refreshTodos();
+  favs=store.get('favoris',[]); document.querySelectorAll('.heart').forEach(b=>b.setAttribute('aria-pressed', favs.includes(b.dataset.key))); filterWords();
+  if(playerEl.hidden) renderHome();
+}
+// La base n'envoie que les cours ouverts à ce compte : le tri se fait là-bas, pas dans cette page.
+let coursErr=false;
+async function loadProfil(){
+  const {data,error}=await sb.from('profiles').select('prenom,email,role,cours_max').eq('id', user.id).maybeSingle();
+  if(error){ coursErr=true; return; }  // pas de réseau : on garde les cours déjà reçus
+  profil=data;
+  await chargerCours();
+  if(playerEl.hidden) renderHome();
+}
+async function chargerCours(){
+  coursErr=false;
+  const avant=recus(), garde=avant.uid===user.id ? avant.cours : [];
+  const liste=await sb.from('cours').select('n,version').order('n');
+  if(liste.error){ coursErr=true; return; }
+  const manque=liste.data.filter(c=>!garde.some(g=>g.n===c.n && g.version===c.version)).map(c=>c.n);
+  let neufs=[];
+  if(manque.length){
+    const r=await sb.from('cours').select('n,titre,html,lexique,version').in('n', manque);
+    if(r.error){ coursErr=true; return; }
+    neufs=r.data;
+  }
+  const cours=liste.data.map(c=>neufs.find(x=>x.n===c.n) || garde.find(x=>x.n===c.n)).filter(Boolean);
+  store.set('cours-recus', {uid:user.id, cours});
+  // Un cours retiré, ou les cours d'une autre personne : on repart d'une page propre
+  if(MAX_COURS > 1+cours.length || (avant.uid && avant.uid!==user.id)) return location.reload();
+  cours.filter(c=>c.n>MAX_COURS).every(poserCours);
+}
+function onLogout(){
+  // Appareil partagé : on efface les cours et la progression de la personne qui vient de se déconnecter
+  quiet=true; store.keys().filter(SYNC).forEach(k=>store.remove(k)); ['cours-recus','a-envoyer','uni','cours-vus','cours-neuf'].forEach(k=>store.remove(k)); quiet=false;
+  location.reload();
+}
+
+const ERREURS = [
+  [/invalid login credentials/i, 'E-mail ou mot de passe incorrect.'],
+  [/email not confirmed/i, 'Confirme d’abord ton adresse : ouvre le lien reçu par e-mail.'],
+  [/already registered|already been registered/i, 'Un compte existe déjà avec cette adresse. Connecte-toi.'],
+  [/password should be at least|weak password/i, 'Le mot de passe doit faire au moins 8 caractères.'],
+  [/rate limit|too many/i, 'Trop de demandes d’un coup. Réessaie dans quelques minutes.'],
+  [/invalid.*email|email.*invalid/i, 'Cette adresse e-mail n’est pas valide.'],
+  [/same.*password|different from the old/i, 'Choisis un mot de passe différent de l’ancien.'],
+];
+const traduire = e => (ERREURS.find(([re])=>re.test(e?.message||''))||[])[1] || 'Ça n’a pas marché. Vérifie ta connexion et réessaie.';
+
+const quand = d => { const j=Math.floor((Date.now()-new Date(d))/864e5); return j<=0 ? 'aujourd’hui' : j===1 ? 'hier' : `il y a ${j} jours`; };
+async function listeEleves(){
+  const [pf, pr] = await Promise.all([
+    sb.from('profiles').select('id,prenom,email,role,cours_max,created_at').order('created_at'),
+    sb.from('progress').select('user_id,key,value,updated_at'),
+  ]);
+  if(pf.error || pr.error) return '<p class="form-msg no">Impossible de charger la liste des élèves.</p>';
+  const eleves=pf.data.filter(p=>p.role!=='prof');
+  if(!eleves.length) return '<p class="muted">Aucun élève inscrit pour l’instant.</p>';
+  return '<ul class="eleves">'+eleves.map(e=>{
+    const mine=pr.data.filter(r=>r.user_id===e.id), get=k=>(mine.find(r=>r.key===k)||{}).value;
+    const derniere = mine.reduce((m,r)=>r.updated_at>m?r.updated_at:m, '');
+    const lignes=[...Array(Math.min(MAX_COURS, e.cours_max))].map((_,i)=>{
+      const n=i+1, total=stepsOf(sets[n-1]).length-1, fait=Number(get('fait:'+n))||0, etape=Number(get('etape:'+n))||0;
+      const etat = fait>total ? 'Terminé' : etape ? `Étape ${etape} sur ${total}` : fait ? `Vu jusqu’à l’étape ${fait}` : 'Pas commencé';
+      return `<span class="ligne"><span>Cours ${n} · ${esc(sets[n-1].dataset.titre)}</span><b>${etat}</b></span>`;
+    }).join('');
+    return `<li><span class="nom">${esc(e.prenom||'Sans prénom')}</span><span class="mail">${esc(e.email)}</span>`
+      +`<label class="ouvert"><span>Cours ouverts</span><select data-id="${esc(e.id)}" data-nom="${esc(e.prenom||'cet élève')}" data-avant="${e.cours_max}">${[...Array(NB_COURS)].map((_,i)=>`<option value="${i+1}"${i+1===Math.min(NB_COURS,e.cours_max)?' selected':''}>${i ? `1 à ${i+1}` : 'Cours 1'}</option>`).join('')}</select></label>${lignes}`
+      +`<span class="ligne"><span>Dernière activité</span><b>${derniere ? quand(derniere) : 'aucune'}</b></span></li>`;
+  }).join('')+'</ul>';
+}
+
+// Recharge la liste ; garde le clavier sur le menu de l'élève qu'on vient de modifier
+async function afficherEleves(id){
+  const h=await listeEleves(), z=document.getElementById('c-eleves'); if(!z) return;
+  z.innerHTML=h; z.querySelectorAll('select').forEach(x=>{ x.onchange=()=>ouvrirCours(x); if(x.dataset.id===id) x.focus({preventScroll:true}); });
+}
+async function ouvrirCours(x){
+  const mettre=async n=>{ x.disabled=true; const {error}=await sb.rpc('set_cours_max', {eleve:x.dataset.id, n}); x.disabled=false; return !error; };
+  const avant=Number(x.dataset.avant), n=Number(x.value), nom=x.dataset.nom;
+  if(!await mettre(n)){ x.value=avant; return showToast('Pas enregistré. Vérifie ta connexion.'); }
+  await afficherEleves(x.dataset.id);
+  showToast(`${nom} : ${n>1 ? `cours 1 à ${n} ouverts` : 'cours 1 seulement'}`, async()=>{ if(await mettre(avant)) await afficherEleves(x.dataset.id); else showToast('Pas annulé. Vérifie ta connexion.'); });
+}
+const box=document.getElementById('compte-box');
+// Quatre groupes tirés au hasard, sans les signes qui se confondent (0 et o, 1 et l et i) : facile à recopier, impossible à deviner
+function motRobuste(){
+  const A='abcdefghjkmnpqrstuvwxyz23456789', tirer=n=>{ const o=new Uint8Array(1); do crypto.getRandomValues(o); while(o[0]>=256-256%n); return o[0]%n; };
+  for(;;){
+    const c=Array.from({length:16}, ()=>A[tirer(A.length)]), lettres=c.map((x,i)=>/[a-z]/.test(x)?i:-1).filter(i=>i>=0);
+    if(lettres.length<2 || lettres.length===16) continue;
+    const m=lettres[tirer(lettres.length)]; c[m]=c[m].toUpperCase();
+    return c.join('').replace(/(.{4})(?=.)/g,'$1-');
+  }
+}
+box.addEventListener('click', e=>{
+  const b=e.target.closest('[data-robuste]'); if(!b) return;
+  const z=document.getElementById('c-mdp'); Object.assign(z,{type:'text', value:motRobuste(), spellcheck:false, autocapitalize:'off'}); z.setAttribute('autocorrect','off'); z.dataset.vu='1';
+  document.getElementById('c-aide').textContent='Enregistre-le ou note-le avant de continuer.';
+  b.textContent='Un autre'; b.setAttribute('aria-label','Proposer un autre mot de passe'); msg('');
+});
+// Le champ redevient un vrai mot de passe pendant l'envoi : sans ça, le navigateur ne propose pas de l'enregistrer
+box.addEventListener('submit', ()=>{ const z=document.getElementById('c-mdp'); if(!z || !z.dataset.vu) return; z.type='password'; setTimeout(()=>{ if(z.isConnected) z.type='text'; }, 2500); }, true);
+async function renderCompte(){
+  if(!sb){ box.innerHTML='<h2>Mon compte</h2><p class="muted">La connexion n’est pas disponible pour le moment. Réessaie un peu plus tard.</p>'; return; }
+  if(mode==='nouveau-mdp'){
+    box.innerHTML=`<h2>Nouveau mot de passe</h2><form class="card" id="f-mdp" novalidate>
+      <div class="f"><div class="ligne"><label for="c-mdp">Nouveau mot de passe</label><button class="link-btn" type="button" data-robuste aria-label="Proposer un mot de passe robuste">M’en proposer un</button></div><input id="c-mdp" type="password" autocomplete="new-password" minlength="8" required><small id="c-aide" aria-live="polite">Au moins 8 caractères.</small></div>
+      <p class="form-msg" id="c-msg" role="status"></p><button class="btn primary big" type="submit">Enregistrer</button></form>`;
+    form('f-mdp', async ()=>{ const {error}=await sb.auth.updateUser({password:val('c-mdp')}); if(error) throw error; mode='connecte'; renderCompte(); });
+    return;
+  }
+  if(user){
+    const prenom = profil && profil.prenom ? profil.prenom : '';
+    box.innerHTML=`<h2>Bonjour${prenom ? ' '+esc(prenom) : ''}</h2>
+      <div class="card"><p class="muted">Connecté avec <b>${esc(user.email)}</b>.</p>
+      <p class="muted">Ta progression, tes devoirs, tes favoris et tes mots à revoir te suivent sur tous tes appareils.</p>
+      ${coursErr ? '<p class="form-msg no">Tes cours n’ont pas pu être chargés. Vérifie ta connexion.</p><button class="btn primary" type="button" id="c-reessayer">Réessayer</button>' : ''}
+      <p class="form-msg" id="c-msg" role="status"></p><button class="btn" type="button" id="c-logout">Se déconnecter</button></div>
+      ${profil && profil.role==='prof' ? '<h2 style="font-size:24px">Mes élèves</h2><div id="c-eleves"><p class="muted">Chargement…</p></div>' : ''}`;
+    let force=false; document.getElementById('c-logout').onclick=async e=>{ const b=e.currentTarget; clearTimeout(pushTimer);
+      if(!await pushNow() && !force){ force=true; b.textContent='Se déconnecter quand même'; return msg('Tes derniers changements ne sont pas encore enregistrés en ligne. Vérifie ta connexion, sinon ils seront perdus.', 'no'); }
+      await sb.auth.signOut({scope:'local'}); };
+    const re=document.getElementById('c-reessayer'); if(re) re.onclick=async()=>{ re.disabled=true; await loadProfil(); renderCompte(); };
+    if(profil && profil.role==='prof') await afficherEleves();
+    return;
+  }
+  if(mode==='accueil'){
+    box.innerHTML=`<div class="entree"><h2>Retrouve tes cours</h2>
+      <div class="choix">
+        <button class="via google" type="button" data-via="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuer avec Google</button>
+        <button class="btn via" type="button" id="via-mail">Continuer avec un e-mail</button>
+      </div>
+      <p class="form-msg" id="c-msg" role="status"></p>
+      <div class="suite"><button class="link-btn" type="button" id="sans-compte">Essayer le cours 1 sans compte</button><a class="link-btn discret" href="confidentialite.html">Confidentialité</a></div></div>`;
+    document.getElementById('via-mail').onclick=()=>allerA('connexion');
+    document.getElementById('sans-compte').onclick=()=>{ document.getElementById('tab-cours').click(); scrollTo(0,0); document.querySelector('.skip').click(); };
+    box.querySelectorAll('[data-via]').forEach(b=>b.onclick=()=>continuerAvec(b));
+    return;
+  }
+  const titres={connexion:'Retrouve tes cours', inscription:'Créer un compte', oubli:'Mot de passe oublié'};
+  const mailBon=m=>/^\S+@\S+\.\S+$/.test(m), agir={connexion:'Se connecter', inscription:'Créer mon compte', oubli:'Recevoir le lien'}[mode];
+  const lienOubli='<button class="link-btn" type="button" data-mode="oubli">Mot de passe oublié ?</button>';
+  const champMdp=`<div class="f"><div class="ligne"><label for="c-mdp">Mot de passe</label>${mode==='inscription'?'<button class="link-btn" type="button" data-robuste aria-label="Proposer un mot de passe robuste">M’en proposer un</button>':''}</div><input id="c-mdp" type="password" autocomplete="${mode==='inscription'?'new-password':'current-password'}" minlength="8" required>${mode==='inscription'?'<small id="c-aide" aria-live="polite">Au moins 8 caractères.</small>':''}</div>`;
+  box.innerHTML=`<div class="entree"><h2>${titres[mode]}</h2><form id="f-compte" novalidate>
+    ${mode==='inscription' ? '<div class="f"><label for="c-prenom">Prénom</label><input id="c-prenom" type="text" autocomplete="given-name" required></div>' : ''}
+    <div class="f"><label for="c-email">E-mail</label><input id="c-email" type="text" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="on" value="${esc(emailSaisi)}" required></div>
+    ${mode!=='oubli' ? (mailBon(emailSaisi) ? champMdp : '') : '<p class="muted">Tu vas recevoir un lien pour choisir un nouveau mot de passe.</p>'}
+    <p class="form-msg" id="c-msg" role="status"></p>
+    <button class="btn primary big" type="submit">${mode==='oubli' || mailBon(emailSaisi) ? agir : 'Continuer'}</button>
+  </form>
+  <div class="suite">${mode==='connexion' ? '<button class="link-btn" type="button" data-mode="inscription">Créer un compte</button>'+(mailBon(emailSaisi) ? lienOubli : '')
+    : '<button class="link-btn" type="button" data-mode="connexion">J’ai déjà un compte</button>'}
+    <button class="link-btn" type="button" data-mode="accueil">Autres façons de se connecter</button>${mode==='inscription'?'<a class="link-btn discret" href="confidentialite.html">Confidentialité</a>':''}</div></div>`;
+  const brancher=()=>box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>allerA(b.dataset.mode)); brancher();
+  form('f-compte', async ()=>{
+    const email=val('c-email').trim(), zone=document.getElementById('c-mdp'), mdp=zone ? zone.value : '';
+    if(mode==='inscription' && !val('c-prenom').trim()){ document.getElementById('c-prenom').focus(); return msg('Indique ton prénom.', 'no'); }
+    if(!mailBon(email)) throw {message:'invalid email'};
+    if(mode!=='oubli' && !zone){
+      document.getElementById('c-msg').insertAdjacentHTML('beforebegin', champMdp);
+      document.querySelector('#f-compte [type=submit]').textContent=agir;
+      if(mode==='connexion'){ box.querySelector('[data-mode=accueil]').insertAdjacentHTML('beforebegin', lienOubli); brancher(); }
+      return document.getElementById('c-mdp').focus();
+    }
+    if(mode!=='oubli' && mdp.length<8) throw {message:'password should be at least 8'};
+    if(mode==='connexion'){ const {error}=await sb.auth.signInWithPassword({email, password:mdp}); if(error) throw error; }
+    else if(mode==='inscription'){
+      const prenom=val('c-prenom').trim(); if(!prenom) return msg('Indique ton prénom.', 'no');
+      const {data,error}=await sb.auth.signUp({email, password:mdp, options:{data:{prenom}, emailRedirectTo:SITE_URL}});
+      if(error) throw error;
+      if(data.user && !data.session) msg('Compte créé ! Ouvre l’e-mail de Nthlkeys pour confirmer ton adresse. Il peut être dans les spams ou les indésirables.', 'ok');
+    } else {
+      const {error}=await sb.auth.resetPasswordForEmail(email, {redirectTo:SITE_URL}); if(error) throw error;
+      msg('C’est envoyé ! Ouvre l’e-mail de Nthlkeys. Il peut être dans les spams ou les indésirables.', 'ok');
+    }
+  });
+}
+// Passe d'un écran de connexion à l'autre en gardant l'e-mail déjà écrit
+function allerA(m){
+  const e=document.getElementById('c-email'); if(e) emailSaisi=e.value.trim();
+  mode=m; renderCompte();
+  (m==='accueil' ? document.getElementById('via-mail') : [...box.querySelectorAll('input')].find(x=>!x.value) || box.querySelector('input')).focus();
+}
+// Google : on vérifie d'abord que le service est activé dans la base, sinon l'élève tomberait sur une page d'erreur
+async function continuerAvec(b){
+  const via=b.dataset.via, nom={google:'Google'}[via], tous=box.querySelectorAll('.via');
+  tous.forEach(x=>x.disabled=true); msg('');
+  try{
+    const r=await fetch(SB_URL+'/auth/v1/settings', {headers:{apikey:SB_KEY}, signal:AbortSignal.timeout(8000)});
+    if(!r.ok) throw new Error('settings');
+    if(!(await r.json()).external[via]) msg(`La connexion avec ${nom} n’est pas encore activée. Utilise ton e-mail.`, 'no');
+    else { const {error}=await sb.auth.signInWithOAuth({provider:via, options:{redirectTo:SITE_URL}}); if(error) throw error; }
+  } catch(err){ msg(`Impossible d’ouvrir ${nom}. Vérifie ta connexion internet, puis réessaie.`, 'no'); }
+  tous.forEach(x=>x.disabled=false);
+}
+const val = id => document.getElementById(id).value;
+function msg(t, kind){ const m=document.getElementById('c-msg'); if(m){ m.textContent=t; m.className='form-msg '+(kind||''); } }
+function form(id, action){
+  const f=document.getElementById(id);
+  f.onsubmit=async e=>{
+    e.preventDefault(); const b=f.querySelector('[type=submit]'); b.disabled=true; msg('');
+    try{ await action(); } catch(err){ msg(traduire(err), 'no'); }
+    b.disabled=false;
+  };
+}
+function renderAccountBtn(){
+  const b=document.getElementById('account-btn');
+  b.querySelector('.dot').hidden = !user;
+  document.getElementById('home-compte').hidden = !sb || !!user || !!recus().uid;
+  b.setAttribute('aria-label', user ? 'Mon compte (connecté)' : 'Mon compte : se connecter');
+}
+document.querySelector('#home-compte button').addEventListener('click', ()=>document.getElementById('account-btn').click());
+document.getElementById('account-btn').addEventListener('click', ()=>{ showTab('compte'); try{history.replaceState(null,'','#compte');}catch(e){} renderCompte(); });
+if(sb) sb.auth.onAuthStateChange((event, session)=>{
+  // Pas d'appel à Supabase directement ici (recommandation de la bibliothèque) : on passe par setTimeout
+  if(event==='PASSWORD_RECOVERY'){ mode='nouveau-mdp'; setTimeout(()=>{ showTab('compte'); renderCompte(); }); }
+  const u = session ? session.user : null;
+  if(u && (!user || user.id!==u.id)){
+    user=u; if(mode!=='nouveau-mdp') mode='connecte';
+    setTimeout(async()=>{ await loadProfil(); await pullProgress(); renderCompte(); renderAccountBtn(); });
+  } else if(!u && (user || (recus().uid && !localStorage.getItem(SB_SESSION)))) onLogout();  // sans réseau, la session reste sur l'appareil : on ne touche à rien
+  renderAccountBtn();
+});
+renderCompte(); renderAccountBtn();
+
+/* ================= Menu latéral réduit (ordinateur) ================= */
+// Réduit : une colonne d'icônes. Il se déplie par-dessus la page au survol de la souris ou au clavier, puis se replie.
+{ const h=document.querySelector('header.top'), b=document.getElementById('menu-btn'), rail=document.documentElement.classList;
+  let survol=false, calme=false, attente=0;
+  const maj=()=>{ const r=rail.contains('rail'), t=r?'Garder ouvert':'Réduire le menu';
+    h.classList.toggle('mince', r && !h.querySelector('.srch.open') && (calme || !(survol || h.querySelector(':focus-visible'))));
+    b.querySelector('span').textContent=t; };
+  const plusTard=ms=>{ clearTimeout(attente); attente=setTimeout(maj, ms); };
+  b.onclick=()=>{ calme=rail.toggle('rail'); store.set('menu', calme?'rail':''); maj(); };
+  h.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse'){ survol=true; calme=false; plusTard(90); } });
+  h.addEventListener('pointerleave', ()=>{ survol=calme=false; plusTard(180); });
+  new MutationObserver(maj).observe(document.getElementById('srch'), {attributeFilter:['class']});
+  h.addEventListener('focusin', ()=>plusTard(0)); h.addEventListener('focusout', ()=>{ if(!survol) calme=false; plusTard(60); });
+  rail.toggle('rail', store.get('menu','')==='rail'); maj(); }
+
 /* ================= Démarrage ================= */
 const hash=(location.hash||'').slice(1);
 showTab(TABS.includes(hash)?hash:store.get('onglet','cours'));
+if(retour.get('error') && sb){
+  try{ history.replaceState(null,'',location.pathname+'#compte'); }catch(e){}
+  showTab('compte'); renderCompte();
+  msg(retour.get('error_code')==='otp_expired' ? 'Ce lien a expiré ou a déjà servi. Connecte-toi ou demandes-en un nouveau.'
+    : retour.get('error')==='access_denied' ? 'Connexion annulée.' : 'La connexion n’a pas abouti. Réessaie.', 'no');
+}
 
 // Fond « soie de lumière » : des voiles qui ondulent derrière l'accueil, plus discrets ailleurs, immobiles pendant un cours, éteints quand on joue
 { const cv=document.getElementById('soie'), corps=document.body.classList, repos=matchMedia('(prefers-reduced-motion: reduce)');
@@ -3560,7 +3576,7 @@ showTab(TABS.includes(hash)?hash:store.get('onglet','cours'));
     cur = MODES[v] ? v : 'auto';
     root.dataset.theme = cur==='auto' ? (mq.matches?'dark':'light') : cur;
     btn.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#i-${MODES[cur][0]}"/></svg>`;
-    btn.title=`Apparence : ${MODES[cur][1]}. Cliquer pour changer.`;
+    btn.title=`Apparence : ${MODES[cur][1]}. Appuyer pour changer.`;
     btn.setAttribute('aria-label', btn.title);
     if(meta) meta.content = dark() ? '#050409' : '#f5f3fa';
     try{ localStorage.setItem(KEY, JSON.stringify(cur)); }catch(e){}
