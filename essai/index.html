@@ -1381,7 +1381,7 @@ footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset
 .accord input:checked{background:var(--accent);border-color:var(--accent)} .accord input:checked::after{transform:rotate(45deg)}
 
 /* Présent pour le gestionnaire de mots de passe, invisible pour l'élève, sans changer la hauteur de la page */
-.entree form,#f-mdp{position:relative} .entree form .mdp-cache,#f-mdp .mdp-cache{position:absolute;left:0;right:0;top:100%;height:1px;margin:0;overflow:hidden;opacity:0;pointer-events:none}
+#f-mdp{position:relative} #f-mdp .mdp-cache{position:absolute;left:0;right:0;top:100%;height:1px;margin:0;overflow:hidden;opacity:0;pointer-events:none}
 /* Champ rempli par le téléphone : couleurs du site au lieu du jaune du navigateur */
 .f input:-webkit-autofill{-webkit-text-fill-color:var(--ink);caret-color:var(--ink);box-shadow:inset 0 0 0 60px var(--surface)}
 /* Safari et iPhone proposent eux-mêmes un mot de passe robuste et l'enregistrent. Ils n'enregistrent pas celui écrit par la page : notre bouton y est donc retiré */
@@ -3612,8 +3612,8 @@ async function renderCompte(){
   const champMdp=`<div class="f"><div class="ligne"><label for="c-mdp">Mot de passe</label>${mode==='inscription'?'<button class="link-btn" type="button" data-robuste aria-label="Proposer un mot de passe robuste">M’en proposer un</button>':''}</div><input id="c-mdp" type="password" autocomplete="${mode==='inscription'?'new-password':'current-password'}" minlength="8" required>${mode==='inscription'?'<small id="c-aide" aria-live="polite">Au moins 8 caractères.</small>':''}</div>`;
   box.innerHTML=`<div class="entree"><h2>${titres[mode]}</h2><form id="f-compte" novalidate>
     ${mode==='inscription' ? '<div class="f"><label for="c-prenom">Prénom</label><input id="c-prenom" type="text" autocomplete="given-name" required></div>' : ''}
-    <div class="f"><label for="c-email">E-mail</label><input id="c-email" type="text" name="email" autocomplete="${mode==='connexion'?'username':'email'}" inputmode="email" autocapitalize="off" autocorrect="on" value="${esc(emailSaisi)}" required></div>
-    ${mode!=='oubli' ? (mailBon(emailSaisi) ? champMdp+(mode==='inscription' ? champAge : '') : mode==='connexion' ? '<div class="mdp-cache" aria-hidden="true">'+champMdp.replace('<input ','<input tabindex="-1" ')+'</div>' : '') : '<p class="muted">Tu vas recevoir un lien pour choisir un nouveau mot de passe.</p>'}
+    <div class="f"><label for="c-email">E-mail</label><input id="c-email" type="text" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="on" value="${esc(emailSaisi)}" required></div>
+    ${mode!=='oubli' ? (mailBon(emailSaisi) ? champMdp+(mode==='inscription' ? champAge : '') : '') : '<p class="muted">Tu vas recevoir un lien pour choisir un nouveau mot de passe.</p>'}
     <p class="form-msg" id="c-msg" role="status"></p>
     <button class="btn primary big" type="submit">${mode==='oubli' || mailBon(emailSaisi) ? agir : 'Continuer'}</button>
   </form>
@@ -3621,21 +3621,14 @@ async function renderCompte(){
     : '<button class="link-btn" type="button" data-mode="connexion">J’ai déjà un compte</button>'}
     <button class="link-btn" type="button" data-mode="accueil">${mode==='inscription'?'Autres façons de s’inscrire':'Autres façons de se connecter'}</button>${mode==='inscription'?'<a class="link-btn discret" href="../confidentialite.html">Confidentialité</a>':''}</div></div>`;
   const brancher=()=>box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>allerA(b.dataset.mode)); brancher();
-  // Le champ du mot de passe existe déjà, mais caché : le téléphone peut le remplir en même temps que l'e-mail, et il apparaît alors
-  const cache=box.querySelector('.mdp-cache');
-  const devoiler=()=>{ if(!cache || !cache.classList.contains('mdp-cache')) return;
-    cache.className=''; cache.removeAttribute('aria-hidden'); document.getElementById('c-mdp').removeAttribute('tabindex');
-    document.querySelector('#f-compte [type=submit]').textContent=agir;
-    box.querySelector('[data-mode=accueil]').insertAdjacentHTML('beforebegin', lienOubli); brancher(); };
-  if(cache) for(const n of ['input','change']) document.getElementById('c-mdp').addEventListener(n, e=>{ if(e.target.value) devoiler(); });
   form('f-compte', async ()=>{
     const email=val('c-email').trim(), zone=document.getElementById('c-mdp'), mdp=zone ? zone.value : '';
     if(mode==='inscription' && !val('c-prenom').trim()){ document.getElementById('c-prenom').focus(); return msg('Indique ton prénom.', 'no'); }
     if(!mailBon(email)) throw {message:'invalid email'};
-    if(cache && cache.classList.contains('mdp-cache')){ devoiler(); if(!mdp) return zone.focus(); }
     if(mode!=='oubli' && !zone){
       document.getElementById('c-msg').insertAdjacentHTML('beforebegin', champMdp+(mode==='inscription' ? champAge : ''));
       document.querySelector('#f-compte [type=submit]').textContent=agir;
+      if(mode==='connexion'){ box.querySelector('[data-mode=accueil]').insertAdjacentHTML('beforebegin', lienOubli); brancher(); }
       return document.getElementById('c-mdp').focus();
     }
     if(mode!=='oubli' && mdp.length<8) throw {message:'password should be at least 8'};
@@ -3696,7 +3689,7 @@ async function mailEnvoye(email, pour){
 function allerA(m){
   const e=document.getElementById('c-email'); if(e) emailSaisi=e.value.trim();
   mode=m; renderCompte();
-  (m==='accueil' ? document.getElementById('via-creer') : [...box.querySelectorAll('input:not([tabindex])')].find(x=>!x.value) || box.querySelector('input')).focus();
+  (m==='accueil' ? document.getElementById('via-creer') : [...box.querySelectorAll('input')].find(x=>!x.value) || box.querySelector('input')).focus();
 }
 // Google : on vérifie d'abord que le service est activé dans la base, sinon l'élève tomberait sur une page d'erreur
 async function continuerAvec(b){
