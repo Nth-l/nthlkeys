@@ -1386,6 +1386,16 @@ footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset
 /* Safari et iPhone proposent eux-mêmes un mot de passe robuste et l'enregistrent. Ils n'enregistrent pas celui écrit par la page : notre bouton y est donc retiré */
 @supports (font:-apple-system-body){.f [data-robuste]{display:none}}
 
+/* Mon compte : informations en lignes, formulaire ouvert sur place */
+#c-moi{display:flex;flex-direction:column;gap:16px} #c-moi h3{margin:0} #c-moi .card p{margin:0}
+.info{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.info > div{display:flex;flex-direction:column;gap:4px;min-width:0} .info > div > span{color:var(--muted);font-size:.875rem} .info b{overflow-wrap:anywhere}
+.info .link-btn,#c-moi .ligne .link-btn{flex:none;text-decoration:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px} .duo .btn{justify-content:center}
+#c-moi > .link-btn.discret{align-self:center;text-decoration:underline}
+.btn.danger{color:var(--bad)} :root[data-theme="dark"] .btn.danger{color:#ffd0ca} :root[data-theme="dark"] #c-moi .card .link-btn{color:#efe8ff}
+.hors-vue{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 /* ================= Verre givré et lueurs : la couleur passe derrière, floutée par le verre ================= */
 :root[data-theme="dark"]{
   --g-corps:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 60%),rgba(140,96,255,.1);
@@ -3561,6 +3571,74 @@ box.addEventListener('click', e=>{
 });
 // Le champ redevient un vrai mot de passe pendant l'envoi : sans ça, le navigateur ne propose pas de l'enregistrer
 box.addEventListener('submit', ()=>{ const z=document.getElementById('c-mdp'); if(!z || !z.dataset.vu) return; z.type='password'; setTimeout(()=>{ if(z.isConnected) z.type='text'; }, 2500); }, true);
+// Mon compte : une ligne par information, « Modifier » ouvre le formulaire à la place de la ligne
+let ouvert='';
+function ouvrir(quoi){
+  const avant=ouvert; ouvert=quoi; renderMoi();
+  const z=quoi ? document.querySelector('#c-moi form input:not([tabindex]), #c-moi #c-garder') : document.querySelector(`#c-moi [data-ouvrir="${avant}"]`);
+  if(z) z.focus();
+}
+function renderMoi(){
+  const z=document.getElementById('c-moi'), prenom=profil && profil.prenom || '', prof=profil && profil.role==='prof';
+  // Compte Google : pas de mot de passe Nthlkeys à changer
+  const parMail=!user.identities || user.identities.some(x=>x.provider==='email');
+  const ligne=(nom,valeur,quoi)=>`<div class="info"><div><span>${nom}</span><b>${valeur}</b></div>${quoi ? `<button class="link-btn" type="button" data-ouvrir="${quoi}" aria-label="Modifier : ${nom.toLowerCase()}">Modifier</button>` : ''}</div>`;
+  const pied='<p class="form-msg" id="c-msg" role="status"></p><div class="duo"><button class="btn" type="button" data-ouvrir="">Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form>';
+  z.innerHTML=`<h2>Bonjour${prenom ? ' '+esc(prenom) : ''}</h2>
+    ${ouvert==='efface' ? `<div class="card"><h3>Supprimer ton compte ?</h3>
+      <p>Ton compte, ta progression, tes devoirs cochés et tes favoris seront effacés. <b>C’est définitif</b> : personne ne pourra les récupérer.</p>
+      <p class="form-msg" id="c-msg" role="status"></p>
+      <button class="btn" type="button" id="c-garder" data-ouvrir="">Garder mon compte</button><button class="btn danger" type="button" id="c-effacer">Supprimer définitivement</button></div>`
+    : `<div class="card">
+      ${ouvert==='prenom' ? `<form id="f-prenom" novalidate><div class="f"><label for="c-prenom">Prénom</label><input id="c-prenom" autocomplete="given-name" maxlength="40" value="${esc(prenom)}" required></div>${pied}`
+        : ligne('Prénom', prenom ? esc(prenom) : 'Pas encore indiqué', profil ? 'prenom' : '')}
+      ${ligne('E-mail', esc(user.email), '')}
+      ${!parMail ? ligne('Connexion', 'Avec Google', '')
+        : ouvert==='mdp' ? `<form id="f-mdp" novalidate><input class="mdp-cache" type="text" autocomplete="username" value="${esc(user.email)}" tabindex="-1" aria-hidden="true" readonly>
+          <div class="f"><div class="ligne"><label for="c-actuel">Mot de passe actuel</label><button class="link-btn" type="button" id="c-oublie">Oublié ?</button></div><input id="c-actuel" type="password" autocomplete="current-password" required></div>
+          <div class="f"><div class="ligne"><label for="c-mdp">Nouveau mot de passe</label><button class="link-btn" type="button" data-robuste aria-label="Proposer un mot de passe robuste">M’en proposer un</button></div><input id="c-mdp" type="password" autocomplete="new-password" minlength="8" required><small id="c-aide" aria-live="polite">Au moins 8 caractères.</small></div>${pied}`
+        : ligne('Mot de passe', '<span aria-hidden="true">••••••••</span><span class="hors-vue">Masqué</span>', 'mdp')}
+      ${coursErr ? '<p class="form-msg no">Tes cours n’ont pas pu être chargés. Vérifie ta connexion.</p><button class="btn primary" type="button" id="c-reessayer">Réessayer</button>' : ''}
+      ${ouvert ? '' : '<p class="form-msg" id="c-msg" role="status"></p><button class="btn" type="button" id="c-logout">Se déconnecter</button>'}</div>
+      ${ouvert || prof || !profil ? '' : '<button class="link-btn discret" type="button" data-ouvrir="efface">Supprimer mon compte</button>'}`}`;
+  z.querySelectorAll('[data-ouvrir]').forEach(b=>b.onclick=()=>ouvrir(b.dataset.ouvrir));
+  const el=id=>document.getElementById(id);
+  let force=false; if(el('c-logout')) el('c-logout').onclick=async e=>{ const b=e.currentTarget; clearTimeout(pushTimer);
+    if(!await pushNow() && !force){ force=true; b.textContent='Se déconnecter quand même'; return msg('Tes derniers changements ne sont pas encore enregistrés en ligne. Vérifie ta connexion, sinon ils seront perdus.', 'no'); }
+    await sb.auth.signOut({scope:'local'}); };
+  if(el('c-reessayer')) el('c-reessayer').onclick=async e=>{ e.currentTarget.disabled=true; await loadProfil(); renderCompte(); };
+  if(el('f-prenom')) form('f-prenom', async()=>{
+    const p=val('c-prenom').trim(); if(!p){ el('c-prenom').focus(); return msg('Indique ton prénom.', 'no'); }
+    const {data,error}=await sb.from('profiles').update({prenom:p}).eq('id', user.id).select('prenom').maybeSingle();
+    if(error || !data) throw error || {};
+    profil.prenom=data.prenom; ouvrir(''); showToast('Prénom enregistré.');
+  });
+  if(ouvert==='mdp'){
+    form('f-mdp', async()=>{
+      const actuel=val('c-actuel'), neuf=val('c-mdp');
+      if(!actuel){ el('c-actuel').focus(); return msg('Écris ton mot de passe actuel.', 'no'); }
+      if(neuf.length<8){ el('c-mdp').focus(); throw {message:'password should be at least 8'}; }
+      if(neuf===actuel){ el('c-mdp').focus(); throw {message:'same password'}; }
+      // On vérifie le mot de passe actuel : un téléphone laissé ouvert ne suffit pas pour prendre le compte
+      const v=await sb.auth.signInWithPassword({email:user.email, password:actuel});
+      if(v.error){ if(!/invalid login/i.test(v.error.message)) throw v.error; el('c-actuel').focus(); return msg('Ton mot de passe actuel est incorrect.', 'no'); }
+      const {error}=await sb.auth.updateUser({password:neuf}); if(error) throw error;
+      ouvrir(''); showToast('Mot de passe changé.');
+    });
+    el('c-oublie').onclick=async e=>{ const b=e.currentTarget; b.disabled=true; msg('');
+      try{ const {error}=await sb.auth.resetPasswordForEmail(user.email, {redirectTo:SITE_URL}); if(error) throw error; msg('E-mail envoyé. Touche le bouton du message pour choisir un nouveau mot de passe.', 'ok'); }
+      catch(err){ msg(traduire(err), 'no'); b.disabled=false; } };
+  }
+  if(el('c-effacer')) el('c-effacer').onclick=async()=>{
+    const tous=z.querySelectorAll('button'); tous.forEach(b=>b.disabled=true); msg('Suppression en cours…');
+    clearTimeout(pushTimer);
+    let error; try{ ({error}=await sb.rpc('supprimer_mon_compte')); }catch(e){ error=e; }
+    if(error){ tous.forEach(b=>b.disabled=false); return msg('Ton compte n’a pas été supprimé. Vérifie ta connexion et réessaie.', 'no'); }
+    pending={}; try{ sessionStorage.setItem('compte-efface', 1); }catch(e){}
+    try{ await sb.auth.signOut({scope:'local'}); }catch(e){}
+    if(localStorage.getItem(SB_SESSION)){ localStorage.removeItem(SB_SESSION); onLogout(); }  // sans réseau à cet instant : on nettoie l'appareil nous-mêmes
+  };
+}
 async function renderCompte(){
   if(!sb){ box.innerHTML='<h2>Mon compte</h2><p class="muted">La connexion n’est pas disponible pour le moment. Réessaie un peu plus tard.</p>'; return; }
   if(mode==='nouveau-mdp'){
@@ -3571,17 +3649,9 @@ async function renderCompte(){
     return;
   }
   if(user){
-    const prenom = profil && profil.prenom ? profil.prenom : '';
-    box.innerHTML=`<h2>Bonjour${prenom ? ' '+esc(prenom) : ''}</h2>
-      <div class="card"><p class="muted">Connecté avec <b>${esc(user.email)}</b>.</p>
-      <p class="muted">Ta progression, tes devoirs, tes favoris et tes mots à revoir te suivent sur tous tes appareils.</p>
-      ${coursErr ? '<p class="form-msg no">Tes cours n’ont pas pu être chargés. Vérifie ta connexion.</p><button class="btn primary" type="button" id="c-reessayer">Réessayer</button>' : ''}
-      <p class="form-msg" id="c-msg" role="status"></p><button class="btn" type="button" id="c-logout">Se déconnecter</button></div>
-      ${profil && profil.role==='prof' ? '<h2 style="font-size:24px">Mes élèves</h2><div id="c-eleves"><p class="muted">Chargement…</p></div>' : ''}`;
-    let force=false; document.getElementById('c-logout').onclick=async e=>{ const b=e.currentTarget; clearTimeout(pushTimer);
-      if(!await pushNow() && !force){ force=true; b.textContent='Se déconnecter quand même'; return msg('Tes derniers changements ne sont pas encore enregistrés en ligne. Vérifie ta connexion, sinon ils seront perdus.', 'no'); }
-      await sb.auth.signOut({scope:'local'}); };
-    const re=document.getElementById('c-reessayer'); if(re) re.onclick=async()=>{ re.disabled=true; await loadProfil(); renderCompte(); };
+    ouvert='';
+    box.innerHTML=`<div id="c-moi"></div>${profil && profil.role==='prof' ? '<h2 style="font-size:24px">Mes élèves</h2><div id="c-eleves"><p class="muted">Chargement…</p></div>' : ''}`;
+    renderMoi();
     if(profil && profil.role==='prof') await afficherEleves();
     return;
   }
@@ -3754,6 +3824,8 @@ const hash=(location.hash||'').slice(1);
 // Sans compte, on arrive sur la page de compte, sauf si la personne a déjà choisi d'essayer ou revient d'un lien de connexion
 const arrivee = sb && visiteur && !store.get('essai-libre',0) && !['access_token','code','error'].some(k=>retour.has(k));
 showTab(TABS.includes(hash) ? hash : arrivee ? 'compte' : store.get('onglet','cours'));
+// Retour après une suppression : la personne arrive sur la page d'entrée, avec la confirmation
+try{ if(sessionStorage.getItem('compte-efface')){ sessionStorage.removeItem('compte-efface'); store.remove('essai-libre'); showTab('compte'); renderCompte(); msg('Ton compte est supprimé.', 'ok'); } }catch(e){}
 if(retour.get('error') && sb){
   try{ history.replaceState(null,'',location.pathname+'#compte'); }catch(e){}
   showTab('compte'); renderCompte();
