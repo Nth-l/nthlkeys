@@ -3692,6 +3692,7 @@ async function renderCompte(){
     <button class="link-btn" type="button" data-mode="accueil">${mode==='inscription'?'Autres façons de s’inscrire':'Autres façons de se connecter'}</button>${mode==='inscription'?'<a class="link-btn discret" href="../confidentialite.html">Confidentialité</a>':''}</div></div>`;
   const brancher=()=>box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>allerA(b.dataset.mode)); brancher();
   form('f-compte', async ()=>{
+    if(user) return;  // déjà connecté, la page est en train de changer : un second appui ne doit rien envoyer
     const email=val('c-email').trim(), zone=document.getElementById('c-mdp'), mdp=zone ? zone.value : '';
     if(mode==='inscription' && !val('c-prenom').trim()){ document.getElementById('c-prenom').focus(); return msg('Indique ton prénom.', 'no'); }
     if(!mailBon(email)) throw {message:'invalid email'};
@@ -3703,7 +3704,9 @@ async function renderCompte(){
     }
     if(mode!=='oubli' && mdp.length<8) throw {message:'password should be at least 8'};
     if(mode==='inscription' && !document.getElementById('c-age').checked){ document.getElementById('c-age').focus(); return msg('Coche la case : à moins de 15 ans, il faut l’accord d’un parent.', 'no'); }
-    if(mode==='connexion'){ const {error}=await sb.auth.signInWithPassword({email, password:mdp}); if(error) throw error; }
+    if(mode==='connexion'){ const {error}=await sb.auth.signInWithPassword({email, password:mdp}); if(error) throw error;
+      // Le temps que les cours arrivent, plus aucun bouton ne répond
+      box.querySelectorAll('button').forEach(x=>x.disabled=true); document.querySelector('#f-compte [type=submit]').textContent='Connexion…'; return true; }
     else if(mode==='inscription'){
       const prenom=val('c-prenom').trim(); if(!prenom) return msg('Indique ton prénom.', 'no');
       const {data,error}=await sb.auth.signUp({email, password:mdp, options:{data:{prenom}, emailRedirectTo:SITE_URL}});
@@ -3711,7 +3714,7 @@ async function renderCompte(){
       // Adresse déjà inscrite : la base ne renvoie pas d'erreur et n'envoie rien, seule la liste vide le montre
       if(data.user && data.user.identities && !data.user.identities.length) throw {message:'already registered'};
       if(data.user && !data.session) await mailEnvoye(email, 'inscription');
-    } else {
+    } else if(mode==='oubli'){
       const {error}=await sb.auth.resetPasswordForEmail(email, {redirectTo:SITE_URL}); if(error) throw error;
       await mailEnvoye(email, 'oubli');
     }
@@ -3732,6 +3735,7 @@ const ENVELOPPE=`<svg class="pli" viewBox="0 0 220 184" aria-hidden="true"><defs
   <g class="pli-sceau"><circle cx="110" cy="128" r="21" fill="#fff"/><path transform="translate(110 128) scale(.165) translate(-30.5 -86.6)" d="${document.querySelector('.wm-keys').getAttribute('d')}" fill="#5a2dc8" stroke="#5a2dc8" stroke-width="5"/></g></g></svg>`;
 let compte60=0;
 async function mailEnvoye(email, pour){
+  if(user) return;  // connecté entre-temps : on ne remplace pas la page de compte
   const calme=matchMedia('(prefers-reduced-motion: reduce)').matches, e=box.querySelector('.entree');
   if(e && !calme){ e.classList.add('part'); await new Promise(r=>setTimeout(r,200)); }
   if(document.activeElement) document.activeElement.blur();
@@ -3779,8 +3783,8 @@ function form(id, action){
   const f=document.getElementById(id);
   f.onsubmit=async e=>{
     e.preventDefault(); const b=f.querySelector('[type=submit]'); b.disabled=true; msg('');
-    try{ await action(); } catch(err){ msg(traduire(err), 'no'); }
-    b.disabled=false;
+    let fini; try{ fini=await action(); } catch(err){ msg(traduire(err), 'no'); }
+    if(!fini) b.disabled=false;
   };
 }
 function renderAccountBtn(){
