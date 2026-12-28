@@ -22,9 +22,9 @@
 var t='dark'; try{ t=JSON.parse(localStorage.getItem('atelier-essai:ambiance'))||'dark'; }catch(e){}
 document.documentElement.dataset.theme = t==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : t;
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="preload" href="../polices/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../polices/atkinson-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../polices/polices.css">
 <style>
 [hidden]{display:none!important}
 /* Layout : une barre d'onglets, puis un atelier par onglet ; le clavier est toujours l'objet central, pleine largeur. */
@@ -1350,6 +1350,126 @@ footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset
 :root[data-theme="light"] .eleves select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231b1430' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 12px,var(--sheen)}
 .eleves select option{background:var(--surface);color:var(--ink)}
 @media (prefers-reduced-transparency:reduce){:root .eleves :is(li,select){background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ================= Inscription : page d'arrivée et mail envoyé ================= */
+.home-compte:not([hidden]){display:flex;flex-direction:column;gap:12px;text-align:center} .home-compte .btn{min-height:52px;justify-content:center} .home-compte p{margin:0;text-wrap:balance}
+.entree.part{opacity:0;transform:translateY(-8px);transition:opacity .2s ease-in,transform .2s ease-in}
+.envoi{text-align:center;align-items:center} .envoi p{margin:0;text-wrap:pretty;overflow-wrap:anywhere} .envoi h2:focus{outline:none}
+.envoi .suite{gap:8px;width:100%} .envoi .suite .btn{width:100%;min-height:52px;justify-content:center;font-variant-numeric:tabular-nums} .envoi .suite .btn:disabled{opacity:.7}
+.pli{width:220px;height:184px;overflow:visible} .pli-lettre path{stroke-width:6;stroke-linecap:round;fill:none}
+.pli-bas{filter:drop-shadow(0 -2px 4px rgba(40,12,120,.4))} .pli-rabat{filter:drop-shadow(0 4px 6px rgba(40,12,120,.5))} .pli-sceau{filter:drop-shadow(0 3px 6px rgba(40,12,120,.45))}
+:root[data-theme="light"] .pli-tout{filter:drop-shadow(0 16px 22px rgba(80,45,180,.3))} :root[data-theme="dark"] .pli-tout{filter:drop-shadow(0 18px 36px rgba(120,75,255,.45))}
+.pli-haut{transform-origin:110px 62px;transform:scaleY(0)} .pli-rabat{transform-origin:110px 58px} .pli-sceau{transform-origin:110px 128px}
+@media (prefers-reduced-motion:no-preference){
+  .pli-tout{animation:pli-entre .4s cubic-bezier(.2,.9,.3,1) both}
+  .pli-lettre{animation:pli-glisse .55s cubic-bezier(.5,0,.25,1) .3s both}
+  .pli-haut{animation:pli-leve .16s ease-in .85s both} .pli-rabat{animation:pli-ferme .24s cubic-bezier(.2,.9,.3,1) 1.01s both}
+  .pli-sceau{animation:pli-coche .42s cubic-bezier(.3,1.5,.5,1) 1.2s both}
+  .envoi > :not(svg){animation:pli-texte .4s cubic-bezier(.2,.9,.3,1) .12s both}
+}
+@keyframes pli-entre{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes pli-glisse{from{transform:translateY(-88px)}}
+@keyframes pli-leve{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes pli-ferme{from{transform:scaleY(0)}}
+@keyframes pli-coche{from{opacity:0;transform:scale(1.7)}}
+@keyframes pli-texte{from{opacity:0;transform:translateY(8px)}}
+
+/* ================= Accord d'un parent ================= */
+.accord{display:flex;align-items:center;gap:12px;min-height:44px;text-align:left;line-height:1.4;cursor:pointer}
+.accord input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;display:grid;place-items:center;border-radius:8px;border:2px solid var(--muted);background:var(--sheen);cursor:pointer;transition:background .15s ease-out,border-color .15s ease-out}
+.accord input::after{content:"";width:6px;height:11px;margin-top:-2px;border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .2s var(--spring)}
+.accord input:checked{background:var(--accent);border-color:var(--accent)} .accord input:checked::after{transform:rotate(45deg)}
+
+/* ================= Verre givré et lueurs : la couleur passe derrière, floutée par le verre ================= */
+:root[data-theme="dark"]{
+  --g-corps:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 60%),rgba(140,96,255,.1);
+  --g-lisere:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.4);
+  --g-flou:blur(26px) saturate(1.7) brightness(1.08); --v-flou:blur(16px) saturate(1.7);
+  --sheen:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 60%),rgba(140,96,255,.12);
+  --shine:inset 0 0 0 1px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.45);
+  --lueurs:radial-gradient(circle at 88% 40%,rgba(150,84,255,.62),transparent 32%),radial-gradient(circle at 8% 60%,rgba(64,72,255,.6),transparent 34%),radial-gradient(circle at 78% 88%,rgba(180,72,255,.42),transparent 34%);
+}
+:root[data-theme="light"]{
+  --g-corps:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.36) 60%),rgba(255,255,255,.14);
+  --g-lisere:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 .5px rgba(100,66,200,.22);
+  --g-flou:blur(26px) saturate(1.6); --v-flou:blur(16px) saturate(1.6);
+  --sheen:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.45) 60%);
+  --shine:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 .5px rgba(100,66,200,.3),0 8px 18px -12px rgba(70,38,160,.45);
+  --lueurs:radial-gradient(circle at 88% 38%,rgba(178,132,255,.62),transparent 34%),radial-gradient(circle at 6% 60%,rgba(124,146,255,.55),transparent 36%),radial-gradient(circle at 80% 90%,rgba(226,150,255,.45),transparent 36%);
+}
+.aura::after{content:"";position:absolute;inset:0;background:var(--lueurs);transition:opacity .5s ease}
+/* Pendant un cours, les lueurs baissent pour lire ; quand on joue, elles s'éteignent */
+body.in-player .aura::after{opacity:.55} body.playing .aura::after{opacity:0}
+@media (min-width:1000px){.aura::after{opacity:.8}}
+/* Le menu de gauche porte beaucoup de petits textes : même verre, plus sombre la nuit */
+@media (min-width:1000px){
+  :root[data-theme="dark"] header.top{-webkit-backdrop-filter:blur(26px) saturate(1.5) brightness(.5);backdrop-filter:blur(26px) saturate(1.5) brightness(.42)}
+  :root[data-theme="dark"] header.top :is(.srch-in,.icon-btn,.theme-btn,#theme-btn){-webkit-backdrop-filter:none;backdrop-filter:none}
+  :root[data-theme="dark"] header.top .srch:not(.open) .srch-in{background:rgba(255,255,255,.08)}
+}
+:root .srch-in input::placeholder{color:var(--muted);opacity:1}
+@media (max-width:999px){
+  :root[data-theme] nav.tabs::before{background:var(--g-corps);box-shadow:var(--g-lisere)}
+  :root[data-theme="dark"] nav.tabs::before{-webkit-backdrop-filter:blur(24px) saturate(1.7) brightness(.6);backdrop-filter:blur(24px) saturate(1.7) brightness(.6)}
+  :root[data-theme="light"] nav.tabs::before{-webkit-backdrop-filter:blur(24px) saturate(1.6) brightness(1.06);backdrop-filter:blur(24px) saturate(1.6) brightness(1.06)}
+}
+
+/* ================= Gestes et matières ================= */
+/* Le rebond est réservé à ce que le doigt a lancé : un panneau qui s'ouvre se pose sans dépasser */
+:root{--spring:cubic-bezier(.22,1,.36,1)}
+/* L'appui répond tout de suite, le relâchement revient en douceur */
+nav.tabs button .ico,.via,.pop button.item{transition:transform .25s var(--spring)}
+nav.tabs button:active .ico{transform:scale(.88)} .via:active,.pop button.item:active{transform:scale(.98)}
+:root :is(.btn,.toc button,.icon-btn,.theme-btn,.heart,.path-row,.via,.lex-words button,.pop button.item,.fav-list .go,.side-courses button):active,nav.tabs button:active .ico{transition:transform .1s ease-out}
+/* La définition repart vers le mot d'où elle vient */
+.lex-def:not([open]){transform:translate(var(--dx,0px),var(--dy,14px)) scale(var(--ds,.97))}
+.lex-def{transition:opacity .2s ease-in,transform .24s cubic-bezier(.4,0,.6,1),display .24s allow-discrete,overlay .24s allow-discrete}
+/* Au doigt : la définition se tire vers le bas pour la fermer */
+@media (pointer:coarse){
+  .lex-def::before{content:"";flex:none;align-self:center;width:36px;height:4px;margin:-12px 0 -4px;border-radius:999px;background:var(--ink);opacity:.35}
+  html.couche .lex-def::before{display:none}
+  .lex-def-top{touch-action:none}
+}
+.lex-def.tire{animation:none;transition:none} .lex-def.tire::backdrop{animation:none;transition:none;opacity:var(--voile-def,1)}
+/* Moins de transparence ou plus de contraste : surfaces pleines, sans lueurs */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  :root[data-theme]{--g-corps:var(--surface);--g-flou:none;--v-flou:none;--sheen:linear-gradient(var(--surface),var(--surface));--lueurs:none}
+  .aura{display:none}
+  :root[data-theme] nav.tabs::before,:root[data-theme] header.top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root[data-theme] header.top .srch:not(.open) .srch-in{background:var(--surface)}
+}
+@media (prefers-contrast:more){
+  :root[data-theme]{--muted:var(--ink);--line:var(--line-strong);--g-lisere:inset 0 0 0 1.5px var(--ink);--shine:inset 0 0 0 1.5px var(--ink)}
+}
+/* Moins de mouvement : un fondu court à la place du déplacement, pour voir quand même ce qui change */
+@media (prefers-reduced-motion:reduce){
+  .lex-def,.pop{transform:none!important}
+  .lex-def{transition:opacity .2s ease,display .2s allow-discrete,overlay .2s allow-discrete!important} .lex-def[open]{animation:fondu .2s ease!important}
+  .pop{transition:opacity .2s ease,visibility 0s .2s!important} .pop.open{transition:opacity .2s ease!important}
+}
+@keyframes fondu{from{opacity:0}}
+
+/* ================= Le nom des doigts ================= */
+.noms-doigts{gap:8px;margin-top:8px}
+.noms-doigts .h4,.noms-doigts p{margin:0} .noms-doigts p{color:var(--muted)}
+.noms-doigts svg{display:block;width:100%;max-width:400px;height:auto;margin-inline:auto}
+.noms-doigts .peau{fill:url(#peau-noms);stroke:url(#bord-noms);stroke-width:1.4;stroke-linejoin:round}
+.noms-doigts text{text-anchor:middle} .noms-doigts .n{font:800 13px var(--f-body);fill:#2b1a6b} .noms-doigts .t{font:700 9.6px var(--f-body);fill:var(--ink)}
+
+/* ================= Boutons violets : verre teinté ================= */
+:root[data-theme="dark"]{--verre-violet:linear-gradient(168deg,rgba(255,255,255,.18),rgba(255,255,255,.01) 38%,rgba(230,212,255,.12)),rgba(98,54,226,.5);--b-flou:blur(16px) saturate(1.7) brightness(.68);--b-texte:#fff;--b-rond:rgba(255,255,255,.18)}
+:root[data-theme="light"]{--verre-violet:linear-gradient(168deg,rgba(255,255,255,.6),rgba(255,255,255,.05) 42%,rgba(255,255,255,.25)),rgba(122,78,245,.3);--b-flou:blur(16px) saturate(1.7);--b-texte:#32148a;--b-rond:rgba(104,62,215,.14)}
+:root[data-theme] .btn.primary:not(.calme){color:var(--b-texte);background:var(--verre-violet);-webkit-backdrop-filter:var(--b-flou);backdrop-filter:var(--b-flou)}
+:root[data-theme] .hero .path-now .btn.primary .ico{background:var(--b-rond)}
+/* Ceux du bas de leçon passent au-dessus du texte qui défile : un peu plus de fond pour rester lisibles */
+:root[data-theme="dark"] :is(.player-nav,.stop-bar) .btn.primary:not(.calme){background:linear-gradient(168deg,rgba(255,255,255,.26),rgba(255,255,255,.02) 42%,rgba(230,212,255,.12)),rgba(92,50,214,.62)}
+:root[data-theme="light"] :is(.player-nav,.stop-bar) .btn.primary:not(.calme){background:linear-gradient(168deg,rgba(255,255,255,.6),rgba(255,255,255,.05) 42%,rgba(255,255,255,.25)),rgba(203,184,255,.74)}
+/* Google n'autorise que ses propres couleurs : blanc le jour, presque noir la nuit */
+:root[data-theme="dark"] .via.google{background:#131314;color:#e3e3e3;box-shadow:inset 0 0 0 1px #8e918f}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  :root[data-theme]{--b-texte:var(--accent-ink);--b-rond:transparent}
+  :root[data-theme] .btn.primary:not(.calme){background:var(--accent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
 </style>
 </head>
 <body>
@@ -1408,9 +1528,10 @@ footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset
     <!-- Accueil : reprendre là où on s'était arrêté, puis la liste des cours -->
     <div class="home" id="home">
       <div class="hero" id="hero"></div>
+      <div class="home-compte" id="home-compte" hidden><p>Avec un compte, ta progression te suit sur tous tes appareils.</p><button type="button" class="btn">Créer un compte ou me connecter</button></div>
       <div class="home-hello"><h2>Mon parcours</h2><p id="home-sub"></p></div>
       <ol class="path-list" id="course-list"></ol>
-      <p class="home-compte" id="home-compte" hidden>Tu as un compte&nbsp;? <button type="button" class="link-btn">Connecte-toi pour ouvrir tes cours</button></p>
+      
     </div>
 
     <!-- Lecteur de cours : une étape par écran -->
@@ -1485,9 +1606,10 @@ footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset
       <div class="lesson-head"><span class="step-tag">Étape 2</span><h3>Le placement des doigts</h3></div>
       <div class="lesson-grid">
         <div class="stack">
-          <p>Au piano, chaque doigt porte un <b>numéro</b>, le même pour les deux mains. Le pouce est toujours le 1.</p>
-          <div class="finger-names">
-            <div><b>1</b>pouce</div><div><b>2</b>index</div><div><b>3</b>majeur</div><div><b>4</b>annulaire</div><div><b>5</b>auriculaire</div>
+          <div class="pratique noms-doigts">
+            <h4 class="h4">Le nom des doigts</h4>
+            <svg id="noms-doigts" viewBox="-14 40 210 178" role="img" aria-label="Main droite vue de dessus : pouce 1, index 2, majeur 3, annulaire 4, auriculaire 5."></svg>
+            <p>Les mêmes numéros pour la main gauche&nbsp;: le pouce reste le 1.</p>
           </div>
           <p class="callout">Bonne posture&nbsp;: assis au milieu du clavier, avant-bras à hauteur des touches, poignets souples, <b>doigts arrondis</b> comme si la main tenait une balle. On joue avec le bout du doigt.</p>
         </div>
@@ -1786,7 +1908,7 @@ footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset
   <footer>Nthlkeys · apprendre le piano · <a href="../confidentialite.html">Confidentialité</a></footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+<script src="../code/supabase-2.49.4.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
 <script>
 (() => {
 /* ---------- Téléphone couché : la page est retournée pour rester droite par rapport au téléphone ---------- */
@@ -1838,6 +1960,7 @@ const rangerEtapes = zone => zone.querySelectorAll('.lesson').forEach(les=>{
   const tete=document.createElement('div'); tete.className='l-tete';
   tete.append(text.querySelector('.lesson-head'));
   if(les.dataset.phrase) tete.insertAdjacentHTML('beforeend', `<p class="phrase">${les.dataset.phrase}</p>`);
+  const noms=text.querySelector('.noms-doigts'); if(noms) tete.append(noms);
   if(les.dataset.phrase && practice.children.length) text.insertAdjacentHTML('afterbegin', '<h4 class="l-titre">Comment faire</h4>');
   les.append(tete);
   let carte=null;
@@ -2144,6 +2267,11 @@ function poserMains(){
         + NUMEROS.map(([x,y],i)=>`<g class="doigt" data-m="${FINGER_KEYS[h][i+1]}"><circle cx="${g?180-x:x}" cy="${y}" r="12.5"/><text x="${g?180-x:x}" y="${y+6.5}">${i+1}</text></g>`).join('') + '</svg>'; }).join(''));
 }
 poserMains(); c2Marks();
+// La même main, en grand, avec le nom de chaque doigt au-dessus de son bout
+document.getElementById('noms-doigts').innerHTML='<defs>'
+  + [['peau-noms','#f6f1ff','#c4b2f5'],['bord-noms','#3b2590','#3b2590']].map(([id,a,b])=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="55" x2="0" y2="218"><stop offset="0" stop-color="${a}"/><stop offset=".66" stop-color="${b}"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></linearGradient>`).join('')
+  + '</defs>' + MAIN_POSEE
+  + NUMEROS.map(([x,y],i)=>`<text class="n" x="${x}" y="${y+5}">${i+1}</text><text class="t" x="${i===4?x+3:x}" y="${y-(i===2?22:21)}">${['Pouce','Index','Majeur','Annulaire','Auriculaire'][i]}</text>`).join('');
 bindSeg('c2-hand', v=>{ c2Hand=v; c2Marks(); });
 document.getElementById('c2-play').addEventListener('click',()=>{
   const rh=[60,62,64,65,67], lh=[48,50,52,53,55], st=0.45;
@@ -2943,6 +3071,17 @@ const kbDef=Keyboard(byId('kb-def'), {from:48, to:72, labels:'none', onPress:m=>
 let shown=null, lexLetter='', listed=[];
 const defBox=byId('lex-def');
 const markWord=()=>document.querySelectorAll('#lex-words button').forEach(b=>b.setAttribute('aria-pressed', !!shown && b.dataset.k===shown.key));
+// Le cadre autour du mot, au retour, ne sert qu'à ceux qui naviguent au clavier
+let auClavier=false; addEventListener('keydown', ()=>{auClavier=true}, true); addEventListener('pointerdown', ()=>{auClavier=false}, true);
+// La définition part du mot affiché et y retourne. Téléphone couché : la page est tournée, on garde le mouvement simple
+function viserMot(){
+  const b=shown && [...document.querySelectorAll('#lex-words button')].find(x=>x.dataset.k===shown.key), r=b && b.getClientRects().length && !couche.matches && b.getBoundingClientRect();
+  ['--dx','--dy','--ds'].forEach(p=>defBox.style.removeProperty(p));
+  if(r){ const x=defBox.offsetLeft+defBox.offsetWidth/2, y=defBox.offsetTop+defBox.offsetHeight/2;
+    defBox.style.setProperty('--dx', r.left+r.width/2-x+'px'); defBox.style.setProperty('--dy', r.top+r.height/2-y+'px'); defBox.style.setProperty('--ds', Math.max(.2, r.width/defBox.offsetWidth)); }
+}
+const fermerDef=()=>{ viserMot(); defBox.close(); };
+defBox.addEventListener('cancel', viserMot);
 function showWord(w){
   shown=w; stopSeq(); markWord();
   byId('def-term').textContent=w.term; byId('def-text').textContent=w.def; byId('def-cours').textContent='Cours '+w.cours;
@@ -2954,11 +3093,8 @@ function showWord(w){
   }
   if(!defBox.open){
     defBox.showModal();
-    // La définition part du mot touché. Téléphone couché : la page est tournée, on garde l'arrivée simple
-    const b=[...document.querySelectorAll('#lex-words button')].find(x=>x.dataset.k===w.key), r=b && b.getClientRects().length && !couche.matches && b.getBoundingClientRect();
-    ['--dx','--dy','--ds'].forEach(p=>defBox.style.removeProperty(p));
-    if(r){ const x=defBox.offsetLeft+defBox.offsetWidth/2, y=defBox.offsetTop+defBox.offsetHeight/2;
-      defBox.style.setProperty('--dx', r.left+r.width/2-x+'px'); defBox.style.setProperty('--dy', r.top+r.height/2-y+'px'); defBox.style.setProperty('--ds', Math.max(.2, r.width/defBox.offsetWidth)); }
+    viserMot();
+    defBox.style.touchAction = defBox.scrollHeight>defBox.clientHeight ? '' : 'none';
   }
 }
 byId('def-play').addEventListener('click', ()=>{
@@ -2969,13 +3105,58 @@ byId('lex-words').addEventListener('click', e=>{ const b=e.target.closest('butto
 const stepWord=d=>{ const n=listed.length, i=listed.indexOf(shown); if(n) showWord(listed[(i+d+n)%n]); };
 byId('def-prev').addEventListener('click', ()=>stepWord(-1));
 byId('def-next').addEventListener('click', ()=>stepWord(1));
-byId('def-close').addEventListener('click', ()=>defBox.close());
+byId('def-close').addEventListener('click', fermerDef);
 // Un appui sur la partie floue referme ; Échap aussi (géré par le navigateur)
-defBox.addEventListener('click', e=>{ if(e.target!==defBox) return; const r=defBox.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) defBox.close(); });
+defBox.addEventListener('click', e=>{ if(e.target!==defBox) return; const r=defBox.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) fermerDef(); });
 defBox.addEventListener('close', ()=>{
   const k=shown && shown.key; shown=null; stopSeq(); markWord();
-  const b=[...document.querySelectorAll('#lex-words button')].find(x=>x.dataset.k===k); b && b.focus({preventScroll:true});
+  const b=[...document.querySelectorAll('#lex-words button')].find(x=>x.dataset.k===k); b && b.focus({preventScroll:true, focusVisible:auClavier});
 });
+// Tirer la définition vers le bas la ferme : elle suit le doigt, garde son élan, et se rattrape à tout moment
+{ let id=null, x0=0, y0=0, base=0, y=0, v=0, pts=[], tire=false, raf=0, fin=0;
+  const poser=n=>{ y=n; defBox.style.transform=`translateY(${n}px)`; defBox.style.setProperty('--voile-def', Math.max(0, 1-Math.max(0,n)/defBox.offsetHeight)); };
+  const ranger=()=>{ cancelAnimationFrame(raf); raf=0; tire=false; id=null; y=v=0; defBox.classList.remove('tire'); defBox.style.removeProperty('transform'); defBox.style.removeProperty('--voile-def'); };
+  // Ressort : amorti 1 = se pose sans rebond, 0,8 = léger rebond après un geste lancé
+  const ressort=(but, amorti, reponse, apres)=>{
+    cancelAnimationFrame(raf); const w=2*Math.PI/reponse; let t=performance.now();
+    const pas=now=>{
+      let dt=Math.min(.064,Math.max(0,(now-t)/1000)); t=now;
+      for(; dt>0; dt-=.004){ const h=Math.min(.004,dt); v+=(-2*amorti*w*v-w*w*(y-but))*h; y+=v*h; }
+      if(apres ? y>=but-1 : Math.abs(y-but)<.5 && Math.abs(v)<10){ raf=0; return apres ? apres() : ranger(); }
+      poser(y); raf=requestAnimationFrame(pas);
+    };
+    raf=requestAnimationFrame(pas);
+  };
+  const lacher=()=>{
+    if(id===null) return; id=null;
+    if(!tire){ if(raf===0 && defBox.classList.contains('tire')) ressort(0,1,.3); return; }
+    tire=false; fin=performance.now();
+    const p=pts.filter(q=>fin-q.t<100), a=p[0], b=p[p.length-1]; v=a && b.t>a.t ? (b.y-a.y)/(b.t-a.t)*1000 : 0;
+    const loin=innerHeight-defBox.offsetTop+20, arrivee=y+v/1000*.99/(1-.99);
+    if(arrivee>defBox.offsetHeight/2 && v>-50) calm.matches ? defBox.close() : ressort(loin,1,.3,()=>defBox.close());
+    else calm.matches ? ranger() : ressort(0, Math.abs(v)>300 ? .8 : 1, .3);
+  };
+  defBox.addEventListener('pointerdown', e=>{
+    if(e.pointerType==='mouse' || id!==null || couche.matches || e.target.closest('.kb-inner') || defBox.scrollTop>0) return;
+    if(e.target!==defBox || defBox.classList.contains('tire')){ cancelAnimationFrame(raf); raf=0; id=e.pointerId; x0=e.clientX; y0=e.clientY; base=y; v=0; pts=[{t:performance.now(),y:e.clientY}]; }
+  });
+  defBox.addEventListener('pointermove', e=>{
+    if(e.pointerId!==id) return; const d=e.clientY-y0;
+    if(!tire){
+      if(Math.hypot(e.clientX-x0,d)<10) return;
+      if(Math.abs(e.clientX-x0)>Math.abs(d)){ lacher(); return; }
+      tire=true; y0=e.clientY; defBox.setPointerCapture(id); defBox.classList.add('tire'); poser(base); return;
+    }
+    pts.push({t:performance.now(),y:e.clientY}); if(pts.length>8) pts.shift();
+    const n=base+d, H=defBox.offsetHeight; poser(n<0 ? n*H*.55/(H-.55*n) : n);
+  });
+  ['pointerup','pointercancel'].forEach(t=>defBox.addEventListener(t, e=>{ if(e.pointerId===id) lacher(); }));
+  // Le doigt qui se lève après avoir tiré n'est pas un appui
+  defBox.addEventListener('click', e=>{ if(performance.now()-fin<80){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  defBox.addEventListener('close', ranger);
+}
+// Safari sur iPhone n'applique :active que si la page écoute le toucher
+document.addEventListener('touchstart', ()=>{}, {passive:true});
 byId('lex-letters').addEventListener('click', e=>{
   const b=e.target.closest('button'); if(!b) return;
   lexLetter=b.textContent; filterWords();
@@ -3228,6 +3409,7 @@ window.addEventListener('keyup', e=>held.delete(e.code));
 // (voir supabase/schema.sql et supabase/cours.sql). Sans compte, seul le cours 1 est ouvert.
 const SB_URL='https://cvygfwywazcnlrjiwmli.supabase.co', SB_KEY='sb_publishable_jp4qRT_4Y5iCxH9ng2k5JQ_-DpiSSP0';
 const retour = new URLSearchParams(location.search.slice(1)+'&'+location.hash.slice(1));
+const visiteur = sansCompte();  // personne n'était connecté à l'ouverture de la page
 const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
 const SITE_URL = location.origin + location.pathname, SB_SESSION='sb-'+new URL(SB_URL).hostname.split('.')[0]+'-auth-token';
 const SYNC = k => /^(etape|fait|todo):/.test(k) || ['cours','favoris','lexique'].includes(k);
@@ -3313,7 +3495,7 @@ const ERREURS = [
   [/email not confirmed/i, 'Confirme d’abord ton adresse : ouvre le lien reçu par e-mail.'],
   [/already registered|already been registered/i, 'Un compte existe déjà avec cette adresse. Connecte-toi.'],
   [/password should be at least|weak password/i, 'Le mot de passe doit faire au moins 8 caractères.'],
-  [/rate limit|too many/i, 'Trop de demandes d’un coup. Réessaie dans quelques minutes.'],
+  [/rate limit|too many|only request this after/i, 'Trop de demandes d’un coup. Réessaie dans quelques minutes.'],
   [/invalid.*email|email.*invalid/i, 'Cette adresse e-mail n’est pas valide.'],
   [/same.*password|different from the old/i, 'Choisis un mot de passe différent de l’ancien.'],
 ];
@@ -3397,17 +3579,24 @@ async function renderCompte(){
     if(profil && profil.role==='prof') await afficherEleves();
     return;
   }
+  const champAge='<label class="accord"><input type="checkbox" id="c-age"><span>J’ai 15 ans ou plus, ou un parent est d’accord.</span></label>';
   if(mode==='accueil'){
-    box.innerHTML=`<div class="entree"><h2>Retrouve tes cours</h2>
+    box.innerHTML=`<div class="entree"><h2>Tes cours de piano</h2>
       <div class="choix">
+        <button class="btn primary via" type="button" id="via-creer">Créer un compte</button>
         <button class="via google" type="button" data-via="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuer avec Google</button>
-        <button class="btn via" type="button" id="via-mail">Continuer avec un e-mail</button>
       </div>
       <p class="form-msg" id="c-msg" role="status"></p>
-      <div class="suite"><button class="link-btn" type="button" id="sans-compte">Essayer le cours 1 sans compte</button><a class="link-btn discret" href="../confidentialite.html">Confidentialité</a></div></div>`;
+      <div class="suite"><button class="link-btn" type="button" id="via-mail">J’ai déjà un compte</button><button class="link-btn" type="button" id="sans-compte">Essayer le cours 1 sans compte</button><a class="link-btn discret" href="../confidentialite.html">Confidentialité</a></div></div>`;
     document.getElementById('via-mail').onclick=()=>allerA('connexion');
-    document.getElementById('sans-compte').onclick=()=>{ document.getElementById('tab-cours').click(); scrollTo(0,0); document.querySelector('.skip').click(); };
-    box.querySelectorAll('[data-via]').forEach(b=>b.onclick=()=>continuerAvec(b));
+    document.getElementById('via-creer').onclick=()=>allerA('inscription');
+    document.getElementById('sans-compte').onclick=()=>{ store.set('essai-libre', 1); document.getElementById('tab-cours').click(); scrollTo(0,0); document.querySelector('.skip').click(); };
+    box.querySelectorAll('[data-via]').forEach(b=>b.onclick=()=>{
+      const c=document.getElementById('c-age');
+      if(c && c.checked) return continuerAvec(b);
+      if(!c){ b.insertAdjacentHTML('afterend', champAge); document.getElementById('c-age').onchange=()=>msg(''); }
+      document.getElementById('c-age').focus(); msg('Coche la case, puis continue avec Google.', 'no');
+    });
     return;
   }
   const titres={connexion:'Retrouve tes cours', inscription:'Créer un compte', oubli:'Mot de passe oublié'};
@@ -3417,7 +3606,7 @@ async function renderCompte(){
   box.innerHTML=`<div class="entree"><h2>${titres[mode]}</h2><form id="f-compte" novalidate>
     ${mode==='inscription' ? '<div class="f"><label for="c-prenom">Prénom</label><input id="c-prenom" type="text" autocomplete="given-name" required></div>' : ''}
     <div class="f"><label for="c-email">E-mail</label><input id="c-email" type="text" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="on" value="${esc(emailSaisi)}" required></div>
-    ${mode!=='oubli' ? (mailBon(emailSaisi) ? champMdp : '') : '<p class="muted">Tu vas recevoir un lien pour choisir un nouveau mot de passe.</p>'}
+    ${mode!=='oubli' ? (mailBon(emailSaisi) ? champMdp+(mode==='inscription' ? champAge : '') : '') : '<p class="muted">Tu vas recevoir un lien pour choisir un nouveau mot de passe.</p>'}
     <p class="form-msg" id="c-msg" role="status"></p>
     <button class="btn primary big" type="submit">${mode==='oubli' || mailBon(emailSaisi) ? agir : 'Continuer'}</button>
   </form>
@@ -3430,29 +3619,70 @@ async function renderCompte(){
     if(mode==='inscription' && !val('c-prenom').trim()){ document.getElementById('c-prenom').focus(); return msg('Indique ton prénom.', 'no'); }
     if(!mailBon(email)) throw {message:'invalid email'};
     if(mode!=='oubli' && !zone){
-      document.getElementById('c-msg').insertAdjacentHTML('beforebegin', champMdp);
+      document.getElementById('c-msg').insertAdjacentHTML('beforebegin', champMdp+(mode==='inscription' ? champAge : ''));
       document.querySelector('#f-compte [type=submit]').textContent=agir;
       if(mode==='connexion'){ box.querySelector('[data-mode=accueil]').insertAdjacentHTML('beforebegin', lienOubli); brancher(); }
       return document.getElementById('c-mdp').focus();
     }
     if(mode!=='oubli' && mdp.length<8) throw {message:'password should be at least 8'};
+    if(mode==='inscription' && !document.getElementById('c-age').checked){ document.getElementById('c-age').focus(); return msg('Coche la case : à moins de 15 ans, il faut l’accord d’un parent.', 'no'); }
     if(mode==='connexion'){ const {error}=await sb.auth.signInWithPassword({email, password:mdp}); if(error) throw error; }
     else if(mode==='inscription'){
       const prenom=val('c-prenom').trim(); if(!prenom) return msg('Indique ton prénom.', 'no');
       const {data,error}=await sb.auth.signUp({email, password:mdp, options:{data:{prenom}, emailRedirectTo:SITE_URL}});
       if(error) throw error;
-      if(data.user && !data.session) msg('Compte créé ! Ouvre l’e-mail de Nthlkeys pour confirmer ton adresse. Il peut être dans les spams ou les indésirables.', 'ok');
+      // Adresse déjà inscrite : la base ne renvoie pas d'erreur et n'envoie rien, seule la liste vide le montre
+      if(data.user && data.user.identities && !data.user.identities.length) throw {message:'already registered'};
+      if(data.user && !data.session) await mailEnvoye(email, 'inscription');
     } else {
       const {error}=await sb.auth.resetPasswordForEmail(email, {redirectTo:SITE_URL}); if(error) throw error;
-      msg('C’est envoyé ! Ouvre l’e-mail de Nthlkeys. Il peut être dans les spams ou les indésirables.', 'ok');
+      await mailEnvoye(email, 'oubli');
     }
   });
+}
+// Le mail est parti : les cases s'effacent, une enveloppe se ferme, et on dit quoi faire ensuite
+const ENVELOPPE=`<svg class="pli" viewBox="0 0 220 184" aria-hidden="true"><defs>
+  <linearGradient id="pli-a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9caff"/><stop offset="1" stop-color="#9a74ff"/></linearGradient>
+  <linearGradient id="pli-b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a583ff"/><stop offset="1" stop-color="#7443ea"/></linearGradient>
+  <linearGradient id="pli-c" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7d50ee"/><stop offset=".5" stop-color="#6535d8"/><stop offset="1" stop-color="#7d50ee"/></linearGradient>
+  <clipPath id="pli-d"><rect x="10" y="60" width="200" height="120" rx="16"/></clipPath></defs>
+  <g class="pli-tout"><rect x="10" y="60" width="200" height="120" rx="16" fill="#4a22b4"/>
+  <path class="pli-haut" d="M18 64 98 7q12-8 24 0l80 57z" fill="#5a2dc8"/>
+  <g class="pli-lettre"><rect x="28" y="70" width="164" height="104" rx="10" fill="#fff"/><path d="M46 92h52" stroke="#8a5cff"/><path d="M46 110h128M46 126h104" stroke="#d9d0f2"/></g>
+  <g clip-path="url(#pli-d)"><path d="M10 60 114 126 10 184zM210 60 106 126 210 184z" fill="url(#pli-c)"/>
+    <path class="pli-bas" d="M4 184 97 113q13-10 26 0l93 71z" fill="url(#pli-b)"/>
+    <path class="pli-rabat" d="M6 57 97 126q13 9 26 0l91-69z" fill="url(#pli-a)"/></g>
+  <g class="pli-sceau"><circle cx="110" cy="128" r="21" fill="#fff"/><path transform="translate(110 128) scale(.165) translate(-30.5 -86.6)" d="${document.querySelector('.wm-keys').getAttribute('d')}" fill="#5a2dc8" stroke="#5a2dc8" stroke-width="5"/></g></g></svg>`;
+let compte60=0;
+async function mailEnvoye(email, pour){
+  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches, e=box.querySelector('.entree');
+  if(e && !calme){ e.classList.add('part'); await new Promise(r=>setTimeout(r,200)); }
+  if(document.activeElement) document.activeElement.blur();
+  box.innerHTML=`<div class="entree envoi">${ENVELOPPE}<h2 tabindex="-1">Regarde tes e-mails</h2>
+    <p>Ouvre le message envoyé à <b>${esc(email)}</b> et touche le bouton pour ${pour==='oubli' ? 'choisir un nouveau mot de passe' : 'confirmer ton adresse'}.</p>
+    <p class="muted">Rien reçu ? Regarde dans les spams ou les indésirables.</p>
+    <p class="form-msg" id="c-msg" role="status"></p>
+    <div class="suite"><button class="btn" type="button" id="c-renvoi">Renvoyer l’e-mail</button><button class="link-btn" type="button" id="c-corriger">Changer d’adresse</button></div></div>`;
+  scrollTo(0,0); box.querySelector('h2').focus({preventScroll:true});
+  document.getElementById('c-corriger').onclick=()=>{ emailSaisi=''; allerA(pour); };
+  const b=document.getElementById('c-renvoi');
+  // La base refuse deux envois en moins d'une minute : le bouton le dit au lieu d'échouer
+  const attendre=()=>{ clearInterval(compte60); const fin=Date.now()+60000;
+    const voir=()=>{ const n=Math.ceil((fin-Date.now())/1000); if(!b.isConnected || n<=0) clearInterval(compte60); b.disabled=n>0; b.textContent=n>0 ? `Renvoyer dans ${n} s` : 'Renvoyer l’e-mail'; };
+    voir(); compte60=setInterval(voir, 1000); };
+  b.onclick=async()=>{ b.disabled=true; msg('');
+    try{
+      const {error}=pour==='oubli' ? await sb.auth.resetPasswordForEmail(email, {redirectTo:SITE_URL}) : await sb.auth.resend({type:'signup', email, options:{emailRedirectTo:SITE_URL}});
+      if(error) throw error;
+      msg('E-mail renvoyé.', 'ok'); attendre();
+    } catch(err){ msg(traduire(err), 'no'); b.disabled=false; } };
+  attendre();
 }
 // Passe d'un écran de connexion à l'autre en gardant l'e-mail déjà écrit
 function allerA(m){
   const e=document.getElementById('c-email'); if(e) emailSaisi=e.value.trim();
   mode=m; renderCompte();
-  (m==='accueil' ? document.getElementById('via-mail') : [...box.querySelectorAll('input')].find(x=>!x.value) || box.querySelector('input')).focus();
+  (m==='accueil' ? document.getElementById('via-creer') : [...box.querySelectorAll('input')].find(x=>!x.value) || box.querySelector('input')).focus();
 }
 // Google : on vérifie d'abord que le service est activé dans la base, sinon l'élève tomberait sur une page d'erreur
 async function continuerAvec(b){
@@ -3490,7 +3720,9 @@ if(sb) sb.auth.onAuthStateChange((event, session)=>{
   const u = session ? session.user : null;
   if(u && (!user || user.id!==u.id)){
     user=u; if(mode!=='nouveau-mdp') mode='connecte';
-    setTimeout(async()=>{ await loadProfil(); await pullProgress(); renderCompte(); renderAccountBtn(); });
+    setTimeout(async()=>{ await loadProfil(); await pullProgress(); renderCompte(); renderAccountBtn();
+      // Connexion faite depuis la page d'arrivée : l'élève va droit à ses cours, le prof reste sur « Mes élèves »
+      if(visiteur && current==='compte' && mode==='connecte' && !coursErr && profil && profil.role!=='prof') document.getElementById('tab-cours').click(); });
   } else if(!u && (user || (recus().uid && !localStorage.getItem(SB_SESSION)))) onLogout();  // sans réseau, la session reste sur l'appareil : on ne touche à rien
   renderAccountBtn();
 });
@@ -3513,7 +3745,9 @@ renderCompte(); renderAccountBtn();
 
 /* ================= Démarrage ================= */
 const hash=(location.hash||'').slice(1);
-showTab(TABS.includes(hash)?hash:store.get('onglet','cours'));
+// Sans compte, on arrive sur la page de compte, sauf si la personne a déjà choisi d'essayer ou revient d'un lien de connexion
+const arrivee = sb && visiteur && !store.get('essai-libre',0) && !['access_token','code','error'].some(k=>retour.has(k));
+showTab(TABS.includes(hash) ? hash : arrivee ? 'compte' : store.get('onglet','cours'));
 if(retour.get('error') && sb){
   try{ history.replaceState(null,'',location.pathname+'#compte'); }catch(e){}
   showTab('compte'); renderCompte();
