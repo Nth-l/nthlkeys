@@ -1397,6 +1397,14 @@ footer a{color:inherit;display:inline-block;padding:12px 0;text-underline-offset
 .btn.danger{color:var(--bad)} :root[data-theme="dark"] .btn.danger{color:#ffd0ca} :root[data-theme="dark"] #c-moi .card .link-btn{color:#efe8ff}
 .hors-vue{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+/* Signaler un problème */
+#account-btn .dot.alerte{background:var(--bad)}
+.f textarea{min-height:120px;padding:12px 16px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;line-height:1.5;resize:vertical}
+.f textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+#c-ajout{overflow-wrap:anywhere}
+.probleme p{margin:8px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere} .probleme .btn{justify-self:start;align-self:flex-start}
+#c-problemes-titre:focus{outline:none}
+
 /* ================= Verre givré et lueurs : la couleur passe derrière, floutée par le verre ================= */
 :root[data-theme="dark"]{
   --g-corps:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 60%),rgba(140,96,255,.1);
@@ -3572,11 +3580,43 @@ box.addEventListener('click', e=>{
 });
 // Le champ redevient un vrai mot de passe pendant l'envoi : sans ça, le navigateur ne propose pas de l'enregistrer
 box.addEventListener('submit', ()=>{ const z=document.getElementById('c-mdp'); if(!z || !z.dataset.vu) return; z.type='password'; setTimeout(()=>{ if(z.isConnected) z.type='text'; }, 2500); }, true);
+// Signaler un problème : ce que le site ajoute au message. La personne le voit avant d'envoyer.
+let derniereErreur='', aRegler=0;
+addEventListener('error', e=>{ if(e.message) derniereErreur=String(e.message).slice(0,120); });
+addEventListener('unhandledrejection', e=>{ derniereErreur=String(e.reason && e.reason.message || e.reason).slice(0,120); });
+function appareil(){
+  const u=navigator.userAgent, os=/iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints>1) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Autre appareil';
+  const nav=/Edg/.test(u) ? 'Edge' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'navigateur inconnu';
+  return `${os}, ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'icône de l’écran d’accueil' : nav}`;
+}
+function contexte(){
+  const o=store.get('onglet','cours'), page=o==='clavier' ? 'Clavier' : o==='lexique' ? 'Lexique' : !playerEl.hidden ? `Cours ${curCours}, étape ${store.get('etape:'+curCours,0)||1}` : 'Accueil';
+  return `${appareil()} · ${page}${derniereErreur ? ' · erreur : '+derniereErreur : ''}`;
+}
+const lienProbleme=()=>`<a class="link-btn discret" href="mailto:nthlmusic@gmail.com?subject=${encodeURIComponent('Problème sur Nthlkeys')}&body=${encodeURIComponent('Ce qui s’est passé :\n\n\n\nMon appareil : '+appareil())}">Signaler un problème</a>`;
+// Côté prof : les messages pas encore réglés, et un point rouge sur l'icône du compte
+async function lireProblemes(){
+  const r=await sb.from('signalements').select('id,user_id,message,contexte,created_at').eq('regle', false).order('created_at', {ascending:false});
+  if(!r.error){ aRegler=r.data.length; renderAccountBtn(); }
+  return r;
+}
+async function afficherProblemes(){
+  const [r,pf]=await Promise.all([lireProblemes(), sb.from('profiles').select('id,prenom')]), z=document.getElementById('c-problemes'); if(!z) return;
+  if(r.error){ z.innerHTML='<p class="form-msg no">Impossible de charger les messages.</p>'; return; }
+  const nom=id=>((pf.data||[]).find(p=>p.id===id)||{}).prenom||'Sans prénom';
+  z.innerHTML=r.data.length ? '<ul class="eleves">'+r.data.map(m=>`<li class="probleme"><span class="nom">${esc(nom(m.user_id))}</span><span class="mail">${quand(m.created_at)} · ${esc(m.contexte||'')}</span><p>${esc(m.message)}</p><button class="btn" type="button" data-regle="${esc(String(m.id))}" aria-label="Réglé : message de ${esc(nom(m.user_id))}">Réglé</button></li>`).join('')+'</ul>'
+    : '<p class="muted">Aucun problème signalé.</p>';
+  const regler=async(id,v)=>{ const {data,error}=await sb.from('signalements').update({regle:v}).eq('id', id).select('id'); return !error && data.length>0; };
+  z.querySelectorAll('[data-regle]').forEach(b=>b.onclick=async()=>{ b.disabled=true; const id=b.dataset.regle;
+    if(!await regler(id,true)){ b.disabled=false; return showToast('Pas enregistré. Vérifie ta connexion.'); }
+    await afficherProblemes(); const t=document.getElementById('c-problemes-titre'); if(t) t.focus({preventScroll:true});
+    showToast('Message réglé.', async()=>{ if(await regler(id,false)) afficherProblemes(); else showToast('Pas annulé. Vérifie ta connexion.'); }); });
+}
 // Mon compte : une ligne par information, « Modifier » ouvre le formulaire à la place de la ligne
 let ouvert='';
 function ouvrir(quoi){
   const avant=ouvert; ouvert=quoi; renderMoi();
-  const z=quoi ? document.querySelector('#c-moi form input:not([tabindex]), #c-moi #c-garder') : document.querySelector(`#c-moi [data-ouvrir="${avant}"]`);
+  const z=quoi ? document.querySelector('#c-moi form input:not([tabindex]), #c-moi form textarea, #c-moi #c-garder') : document.querySelector(`#c-moi [data-ouvrir="${avant}"]`);
   if(z) z.focus();
 }
 function renderMoi(){
@@ -3590,6 +3630,10 @@ function renderMoi(){
       <p>Ton compte, ta progression, tes devoirs cochés et tes favoris seront effacés. <b>C’est définitif</b> : personne ne pourra les récupérer.</p>
       <p class="form-msg" id="c-msg" role="status"></p>
       <button class="btn" type="button" id="c-garder" data-ouvrir="">Garder mon compte</button><button class="btn danger" type="button" id="c-effacer">Supprimer définitivement</button></div>`
+    : ouvert==='probleme' ? `<form class="card" id="f-probleme" novalidate><h3>Signaler un problème</h3>
+      <div class="f"><label for="c-probleme">Qu’est-ce qui s’est passé ?</label><textarea id="c-probleme" rows="5" maxlength="2000" aria-describedby="c-ajout" required></textarea>
+        <small id="c-ajout">Ton prof verra aussi : ${esc(contexte())}.</small></div>
+      <p class="form-msg" id="c-msg" role="status"></p><div class="duo"><button class="btn" type="button" data-ouvrir="">Annuler</button><button class="btn primary" type="submit">Envoyer</button></div></form>`
     : `<div class="card">
       ${ouvert==='prenom' ? `<form id="f-prenom" novalidate><div class="f"><label for="c-prenom">Prénom</label><input id="c-prenom" autocomplete="given-name" maxlength="40" value="${esc(prenom)}" required></div>${pied}`
         : ligne('Prénom', prenom ? esc(prenom) : 'Pas encore indiqué', profil ? 'prenom' : '')}
@@ -3601,7 +3645,7 @@ function renderMoi(){
         : ligne('Mot de passe', '<span aria-hidden="true">••••••••</span><span class="hors-vue">Masqué</span>', 'mdp')}
       ${coursErr ? '<p class="form-msg no">Tes cours n’ont pas pu être chargés. Vérifie ta connexion.</p><button class="btn primary" type="button" id="c-reessayer">Réessayer</button>' : ''}
       ${ouvert ? '' : '<p class="form-msg" id="c-msg" role="status"></p><button class="btn" type="button" id="c-logout">Se déconnecter</button>'}</div>
-      ${ouvert || prof || !profil ? '' : '<button class="link-btn discret" type="button" data-ouvrir="efface">Supprimer mon compte</button>'}`}`;
+      ${ouvert || prof || !profil ? '' : '<button class="link-btn discret" type="button" data-ouvrir="probleme">Signaler un problème</button><button class="link-btn discret" type="button" data-ouvrir="efface">Supprimer mon compte</button>'}`}`;
   z.querySelectorAll('[data-ouvrir]').forEach(b=>b.onclick=()=>ouvrir(b.dataset.ouvrir));
   const el=id=>document.getElementById(id);
   let force=false; if(el('c-logout')) el('c-logout').onclick=async e=>{ const b=e.currentTarget; clearTimeout(pushTimer);
@@ -3614,6 +3658,12 @@ function renderMoi(){
     if(error || !data) throw error || {};
     profil.prenom=data.prenom; ouvrir(''); showToast('Prénom enregistré.');
   });
+  if(el('f-probleme')){ const ajout=contexte(); form('f-probleme', async()=>{
+    const m=val('c-probleme').trim(); if(!m){ el('c-probleme').focus(); return msg('Écris ce qui s’est passé.', 'no'); }
+    const {error}=await sb.from('signalements').insert({message:m, contexte:ajout.slice(0,300)});
+    if(error) return msg(error.code==='42501' ? 'Tu as déjà envoyé plusieurs messages aujourd’hui. Réessaie demain.' : 'Pas envoyé. Ton texte est toujours là : vérifie ta connexion et réessaie.', 'no');
+    ouvrir(''); showToast('Message envoyé à ton prof. Merci !');
+  }); }
   if(ouvert==='mdp'){
     form('f-mdp', async()=>{
       const actuel=val('c-actuel'), neuf=val('c-mdp');
@@ -3651,9 +3701,9 @@ async function renderCompte(){
   }
   if(user){
     ouvert='';
-    box.innerHTML=`<div id="c-moi"></div>${profil && profil.role==='prof' ? '<h2 style="font-size:24px">Mes élèves</h2><div id="c-eleves"><p class="muted">Chargement…</p></div>' : ''}`;
+    box.innerHTML=`<div id="c-moi"></div>${profil && profil.role==='prof' ? '<h2 style="font-size:24px">Mes élèves</h2><div id="c-eleves"><p class="muted">Chargement…</p></div><h2 style="font-size:24px" id="c-problemes-titre" tabindex="-1">Problèmes signalés</h2><div id="c-problemes"><p class="muted">Chargement…</p></div>' : ''}`;
     renderMoi();
-    if(profil && profil.role==='prof') await afficherEleves();
+    if(profil && profil.role==='prof') await Promise.all([afficherEleves(), afficherProblemes()]);
     return;
   }
   const champAge='<label class="accord"><input type="checkbox" id="c-age"><span>J’ai 15 ans ou plus, ou un parent est d’accord.</span></label>';
@@ -3664,7 +3714,7 @@ async function renderCompte(){
         <button class="via google" type="button" data-via="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuer avec Google</button>
       </div>
       <p class="form-msg" id="c-msg" role="status"></p>
-      <div class="suite"><button class="link-btn" type="button" id="via-mail">J’ai déjà un compte</button><button class="link-btn" type="button" id="sans-compte">Essayer le cours 1 sans compte</button><a class="link-btn discret" href="../confidentialite.html">Confidentialité</a></div></div>`;
+      <div class="suite"><button class="link-btn" type="button" id="via-mail">J’ai déjà un compte</button><button class="link-btn" type="button" id="sans-compte">Essayer le cours 1 sans compte</button>${lienProbleme()}<a class="link-btn discret" href="../confidentialite.html">Confidentialité</a></div></div>`;
     document.getElementById('via-mail').onclick=()=>allerA('connexion');
     document.getElementById('via-creer').onclick=()=>allerA('inscription');
     document.getElementById('sans-compte').onclick=()=>{ store.set('essai-libre', 1); document.getElementById('tab-cours').click(); scrollTo(0,0); document.querySelector('.skip').click(); };
@@ -3689,7 +3739,7 @@ async function renderCompte(){
   </form>
   <div class="suite">${mode==='connexion' ? '<button class="link-btn" type="button" data-mode="inscription">Créer un compte</button>'+(mailBon(emailSaisi) ? lienOubli : '')
     : '<button class="link-btn" type="button" data-mode="connexion">J’ai déjà un compte</button>'}
-    <button class="link-btn" type="button" data-mode="accueil">${mode==='inscription'?'Autres façons de s’inscrire':'Autres façons de se connecter'}</button>${mode==='inscription'?'<a class="link-btn discret" href="../confidentialite.html">Confidentialité</a>':''}</div></div>`;
+    <button class="link-btn" type="button" data-mode="accueil">${mode==='inscription'?'Autres façons de s’inscrire':'Autres façons de se connecter'}</button>${mode==='inscription'?'<a class="link-btn discret" href="../confidentialite.html">Confidentialité</a>':lienProbleme()}</div></div>`;
   const brancher=()=>box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>allerA(b.dataset.mode)); brancher();
   form('f-compte', async ()=>{
     if(user) return;  // déjà connecté, la page est en train de changer : un second appui ne doit rien envoyer
@@ -3789,9 +3839,9 @@ function form(id, action){
 }
 function renderAccountBtn(){
   const b=document.getElementById('account-btn');
-  b.querySelector('.dot').hidden = !user;
+  b.querySelector('.dot').hidden = !user; b.querySelector('.dot').classList.toggle('alerte', aRegler>0);
   document.getElementById('home-compte').hidden = !sb || !!user || !!recus().uid;
-  b.setAttribute('aria-label', user ? 'Mon compte (connecté)' : 'Mon compte : se connecter');
+  b.setAttribute('aria-label', user ? aRegler ? `Mon compte (${aRegler} problème${aRegler>1?'s':''} signalé${aRegler>1?'s':''})` : 'Mon compte (connecté)' : 'Mon compte : se connecter');
 }
 document.querySelector('#home-compte button').addEventListener('click', ()=>document.getElementById('account-btn').click());
 document.getElementById('account-btn').addEventListener('click', ()=>{ showTab('compte'); try{history.replaceState(null,'','#compte');}catch(e){} renderCompte(); });
